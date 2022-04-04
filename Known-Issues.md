@@ -6,7 +6,7 @@ MPICH tests for Fortran 2008 support using `ISO_Fortran_Binding.h`, but this hea
 
 ### FMS does not build with MPICH built with GCC-10/11
 
-There is a bug in GCC 10.x, 11.x when used with MPICH. It is fixed with GCC 11.2.0. When using MPICH GCC 11.2+ or 9.x should be used.
+There is a bug in GCC 10.x, 11.x when used with MPICH. It is fixed with GCC 11.2.0. When using MPICH, GCC 11.2+ or 9.x should be used.
 
 ### Numpy does not support Python 3.10
 
