@@ -8,8 +8,8 @@ A test installation of spack-stack is provided on Hera at:
 
 ```
 module use <>
-module load stack-intel
-module load stack-intel-oneapi-mpi
+module load stack-intel/2022.1.2
+module load stack-intel-oneapi-mpi/2022.1.2
 module load stack-python
 ```
 
@@ -20,6 +20,10 @@ A more permanent installation will soon be provided.
 ### Meta-Modules
 
 The `hpc-` meta modules are replaced with `stack-` meta-modules for the compiler and Python, and The `hpc` module has been removed.
+
+### Versions
+
+spack-stack is utilizing newer versions of many packages such as NetCDF 4.8.1 and HDF5 1.12.1. We have tested many applications and expect all newer versions to be compatible.
 
 ### NetCDF
 
