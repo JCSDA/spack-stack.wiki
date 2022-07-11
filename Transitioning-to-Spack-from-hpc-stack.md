@@ -17,15 +17,7 @@ A more permanent installation will soon be provided.
 
 ## Changes
 
-### Meta-Modules
-
-The `hpc-` meta modules are replaced with `stack-` meta-modules for the compiler and Python, and The `hpc` module has been removed.
-
-### Versions
-
-spack-stack is utilizing newer versions of many packages such as NetCDF 4.8.1 and HDF5 1.12.1. We have tested many applications and expect all newer versions to be compatible.
-
-# New Packages
+### New Packages
 
 Some notable packages included are:
 
@@ -33,6 +25,14 @@ Some notable packages included are:
 * METIS/ParMETIS for WW3
 * Python packages
 * And many more...
+
+### Meta-Modules
+
+The `hpc-` meta modules are replaced with `stack-` meta-modules for the compiler and Python, and The `hpc` module has been removed.
+
+### Versions
+
+spack-stack is utilizing newer versions of many packages such as NetCDF 4.8.1 and HDF5 1.12.1. We have tested many applications and expect all newer versions to be compatible.
 
 ### NetCDF
 
