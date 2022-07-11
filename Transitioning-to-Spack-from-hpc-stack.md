@@ -1,5 +1,3 @@
-# Transitoning from hpc-stack to Spack
-
 Spack is an open-source HPC package manager that is intended to replace hpc-stack. Spack offers many benefits over hpc-stack and has a large developer community that we can benefit from. Packages are easier to create because they are written in Python, and we can utilize the thousands of packages already available in Spack.
 
 From a user point-of-view transitioning to Spack is just a matter of loading the necessary modules.
