@@ -25,6 +25,15 @@ The `hpc-` meta modules are replaced with `stack-` meta-modules for the compiler
 
 spack-stack is utilizing newer versions of many packages such as NetCDF 4.8.1 and HDF5 1.12.1. We have tested many applications and expect all newer versions to be compatible.
 
+# New Packages
+
+Some notable packages included are:
+
+* MET/METplus for global-workflow
+* METIS/ParMETIS for WW3
+* Python packages
+* And many more...
+
 ### NetCDF
 
 The NetCDF is now split up into `netcdf-c`, `netcdf-fortran`, and `netcdf-cxx4` modules.
@@ -53,11 +62,7 @@ A `ufs-pyenv` bundle is provided which encompasses the Python packages used by s
 
 See [ufs-pyenv here](https://github.com/NOAA-EMC/spack/blob/49560d7dcc02b2f27839be9c5c0926f93f1a9141/var/spack/repos/jcsda-emc-bundles/packages/ufs-pyenv/package.py)
 
-# New Packages
 
-Some notable packages included are:
+### Shared libraries
 
-* MET/METplus for global-workflow
-* METIS/ParMETIS for WW3
-* Python packages
-* And many more...
+For Spack we prefer to build shared libraries over static. This should make the linking process easier as dependent libraries are automatically linked in.
