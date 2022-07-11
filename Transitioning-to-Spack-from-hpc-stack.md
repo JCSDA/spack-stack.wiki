@@ -13,6 +13,8 @@ module load stack-intel-oneapi-mpi
 module load stack-python
 ```
 
+A more permanent installation will soon be provided.
+
 ## Changes
 
 ### Meta-Modules
