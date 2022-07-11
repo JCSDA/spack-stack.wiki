@@ -23,8 +23,9 @@ Some notable packages included are:
 
 * MET/METplus for global-workflow
 * METIS/ParMETIS for WW3
+* JEDI dependencies
 * Many Python packages
-* And many more...
+* And more...
 
 ### Meta-Modules
 
