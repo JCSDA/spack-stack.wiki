@@ -29,9 +29,9 @@ module load stack-gcc/12.2.0
 module load stack-openmpi/4.1.6
 module load stack-python/3.10.13
 ```
-Note
-
-The unified environment on Orion uses `cdo@2.3.0` instead of the default `cdo@2.2.0`. This is a temporary change on Orion after the Rocky9 OS upgrade.
+Notes.
+1. After loading the necessary modules (e.g. `jedi-fv3-env`, ...) it is necessary to explicitly load `git-lfs/3.1.2`. This is because of a bug in the Orion site config that still uses the old (pre-Rocky 9) version of `git-lfs` as an external package.
+2. The unified environment on Orion uses `cdo@2.3.0` instead of the default `cdo@2.2.0`. This is a temporary change on Orion after the Rocky9 OS upgrade.
 
 ## Package updates
 
