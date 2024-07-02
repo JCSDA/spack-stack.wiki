@@ -9,6 +9,29 @@ This page provides updates for the spack-stack-1.7.0 release that are not includ
 Updates for pre-configured sites (aka tier-1 platforms) supersede the information in https://spack-stack.readthedocs.io/en/1.7.0/PreConfiguredSites.html
 
 ### MSU Orion
+The following is required for building new spack environments and for using spack to build and run software.
+```
+module purge
+module use /work/noaa/epic/role-epic/spack-stack/orion/modulefiles
+module load ecflow/5.8.4
+```
+For spack-stack-1.7.0 with Intel, load the following modules after loading ecflow:
+```
+module use /work/noaa/epic/role-epic/spack-stack/orion/spack-stack-1.7.0/envs/ue-intel/install/modulefiles/Core
+module load stack-intel/2021.9.0
+module load stack-intel-oneapi-mpi/2021.9.0
+module load stack-python/3.10.13
+```
+For spack-stack-1.7.0 with GNU, load the following modules after loading ecflow:
+```
+module use /work/noaa/epic/role-epic/spack-stack/orion/spack-stack-1.7.0/envs/ue-gcc/install/modulefiles/Core
+module load stack-gcc/12.2.0
+module load stack-openmpi/4.1.6
+module load stack-python/3.10.13
+```
+Note
+
+The unified environment on Orion uses `cdo@2.3.0` instead of the default `cdo@2.2.0`. This is a temporary change on Orion after the Rocky9 OS upgrade.
 
 ## Known issues
 
