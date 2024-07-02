@@ -33,6 +33,10 @@ Note
 
 The unified environment on Orion uses `cdo@2.3.0` instead of the default `cdo@2.2.0`. This is a temporary change on Orion after the Rocky9 OS upgrade.
 
+## Package updates
+
+1. In addition to the default `esmf@8.6.0`, `esmf@8.6.1` is available in the unified environment on all systems. Note that no update of `mapl` was made for this version of `esmf`. The only `mapl` version available in spack-stack-1.7.0 is `mapl@2.40.3`, which uses `esmf@8.6.0`.
+
 ## Known issues
 
 Known issues that are not included in https://spack-stack.readthedocs.io/en/1.7.0/KnownIssues.html are collected here
