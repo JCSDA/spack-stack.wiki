@@ -31,7 +31,8 @@ module load stack-python/3.10.13
 ```
 Notes.
 1. After loading the necessary modules (e.g. `jedi-fv3-env`, ...) it is necessary to explicitly load `git-lfs/3.1.2`. This is because of a bug in the Orion site config that still uses the old (pre-Rocky 9) version of `git-lfs` as an external package.
-2. The unified environment on Orion uses `cdo@2.3.0` instead of the default `cdo@2.2.0`. This is a temporary change on Orion after the Rocky9 OS upgrade.
+2. Also, after loading the necessary modules, it is necessary to add `/opt/slurm/lib/slurm` to your LD_LIBRARY_PATH due to a fault in the slurm package configuration. For example: `export LD_LIBRARY_PATH=$LD_LIBRARY_PATH:/opt/slurm/lib/slurm`.
+3. The unified environment on Orion uses `cdo@2.3.0` instead of the default `cdo@2.2.0`. This is a temporary change on Orion after the Rocky9 OS upgrade.
 
 ## Package updates
 
