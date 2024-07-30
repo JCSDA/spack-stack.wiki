@@ -6,17 +6,18 @@
 | ...           | ...              | ...                              | ...                      | ...                              |
 
 # Unit testing requirements
-| Package   | Has Spack-accessible unit tests | Work needed (link to issues)             |
-| --------- | ------------------------------- | ---------------------------------------- |
-| bacio     | yes                             | none                                     |
-| g2        | yes                             | none                                     |
-| g2c       | yes                             | none                                     |
-| jasper    | yes                             | none                                     |
-| libaec    | yes                             | none                                     |
-| libpng    | yes                             | none                                     |
-| scotch    | yes                             | none                                     |
-| w3emc     | yes                             | none                                     |
-| hdf5      | yes                             | Set HDF5_TEST_PARALLEL through Spack[1] |
+| Package   | Has Spack-accessible unit tests | Work needed (link to issues)                          |
+| --------- | ------------------------------- | ----------------------------------------------------- |
+| bacio     | yes                             | none                                                  |
+| g2        | yes                             | none                                                  |
+| g2c       | yes                             | none                                                  |
+| jasper    | yes                             | none                                                  |
+| libaec    | yes                             | none                                                  |
+| libpng    | yes                             | none                                                  |
+| scotch    | yes                             | none                                                  |
+| w3emc     | yes                             | none                                                  |
+| hdf5      | yes                             | Set HDF5_TEST_PARALLEL through Spack[1]               |
+| ip        | yes                             | https://github.com/NOAA-EMC/NCEPLIBS-ip/issues/250    |
 
 1: May be needed for systems where testing with MPI is inconvenient. Alternatively, maybe HDF5 can be modified to support job schedulers.
 
