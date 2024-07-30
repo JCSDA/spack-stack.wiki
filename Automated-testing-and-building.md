@@ -7,4 +7,5 @@
 
 # Unit testing requirements
 | Package   | Has Spack-accessible unit tests | Work needed (link to issues) |
+| --------- | ------------------------------- | ---------------------------- |
 | ...       | (yes/no)                        | ...                          |
