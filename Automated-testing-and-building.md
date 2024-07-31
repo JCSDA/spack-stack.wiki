@@ -8,7 +8,7 @@
 # Unit testing requirements
 | Package   | Has Spack-accessible unit tests | Work needed (link to issues)                          |
 | --------- | ------------------------------- | ----------------------------------------------------- |
-| bacio     | yes                             | none                                                  |
+| bacio     | yes                             | version upgrade for unit testing                      |
 | g2        | yes                             | none                                                  |
 | g2c       | yes                             | none                                                  |
 | jasper    | yes                             | none                                                  |
