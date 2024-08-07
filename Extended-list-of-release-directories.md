@@ -2,7 +2,7 @@ The following ~~is~~ will be an up-to-date list of spack-stack environments on e
 
 The current version targeted by the 'latest-ue-<compiler>' symlinks on each platform is: **1.7.0**
 
-Each path should be 
+Each path represents what a user/model/modulefile should point to with `module use` or by directly adding to the `$MODULEPATH` environment variable.
 
 ### Hera
 | Path for `module use` | Description |
