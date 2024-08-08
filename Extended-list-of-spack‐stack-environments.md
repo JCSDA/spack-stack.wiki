@@ -11,7 +11,7 @@ Each path represents what a user/model/modulefile should point to with `module u
 | /scratch1/NCEPDEV/nems/role.epic/spack-stack/latest-ue-gcc | symlink to latest Unified Env, GCC |
 | /scratch1/NCEPDEV/nems/role.epic/spack-stack/spack-stack-1.7.0/envs/ue-intel/install/modulefiles/Core | Unified Env (1.7.0), Intel |
 | /scratch1/NCEPDEV/nems/role.epic/spack-stack/spack-stack-1.7.0/envs/ue-gcc/install/modulefiles/Core | Unified Env (1.7.0), GCC |
-| /scratch1/NCEPDEV/nems/role.epic/spack-stack/spack-stack-1.7.0/envs/gsi-addon-intel | GSI add-on env<sup>[1](#foot1)</sup> |
+| /scratch1/NCEPDEV/nems/role.epic/spack-stack/spack-stack-1.7.0/envs/gsi-addon-intel | GSI add-on Env<sup>[1](#foot1)</sup> (1.7.0), Intel |
 
 ## Add-on environment summary
 
