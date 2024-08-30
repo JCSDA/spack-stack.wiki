@@ -2,6 +2,8 @@
 
 # Officially supported spack-stack 1.8.0 installations (tier 1)
 
+**Note.** A link to post-release updates will be provided here when needed.
+
 Ready-to-use spack-stack 1.8.0 installations are available on the following, fully supported platforms. This version supports JEDI-Skylab, various UFS and related applications (UFS Weather Model, EMC Global Workflow, GSI, UFS Short Range Weather Application), and several NEPTUNE applications. Amazon Web Services AMI are available in the US East 1 or 2 regions.
 
 | Organization        | System                | Compilers          | Maintainers     |
