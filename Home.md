@@ -6,7 +6,7 @@ The current release of spack-stack is 1.7.0 from April 2024. The next release of
 
 ### spack-stack-1.8.0 (**work in progress**)
 
-General documentation for spack-stack-1.8.0 can be found on readthedocs at  https://spack-stack.readthedocs.io/en/release/1.8.0 (**work in progress**).
+General documentation for spack-stack-1.8.0 can be found on readthedocs at https://spack-stack.readthedocs.io/en/release-1.8.0 (**work in progress**).
 
 Further information, such as site-specific commands to load the spack-stack-1.8.0 environments on fully supported tier-1 platforms, is available at https://github.com/JCSDA/spack-stack/wiki/spack-stack-1.8.0-release-documentation (**work in progress**).
 
