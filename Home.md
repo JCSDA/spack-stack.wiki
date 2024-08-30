@@ -10,7 +10,7 @@ General documentation for spack-stack-1.8.0 can be found on readthedocs at https
 
 Further information, such as site-specific commands to load the spack-stack-1.8.0 environments on fully supported tier-1 platforms, is available at https://github.com/JCSDA/spack-stack/wiki/spack-stack-1.8.0-release-documentation (**work in progress**).
 
-Post-release updates for spack=stack-1.8.0 will be provided here as required.
+Post-release updates for spack-stack-1.8.0 will be provided here as required.
 
 ### spack-stack-1.7.0
 
