@@ -48,7 +48,7 @@ The following is a list of supplemental or "add-on" environments that are mainta
 The following is required for using spack to build and run software with any of the compilers below.
 ```
 module purge
-module use /work/noaa/epic/role-epic/spack-stack/orion/modulefiles
+module use /work/noaa/epic/role-epic/spack-stack/orion/modulefiles-rocky9
 ```
 For Intel:
 ```
