@@ -48,14 +48,14 @@ The following is required for using spack to build and run software with any of 
 module purge
 module use /work/noaa/epic/role-epic/spack-stack/orion/modulefiles
 ```
-For ``spack-stack-1.8.0`` with Intel:
+For Intel:
 ```
 module use /work/noaa/epic/role-epic/spack-stack/orion/spack-stack-1.8.0/envs/ue-intel-2021.9.0/install/modulefiles/Core
 module load stack-intel/2021.9.0
 module load stack-intel-oneapi-mpi/2021.9.0
 module load stack-python/3.11.7
 ```
-For ``spack-stack-1.8.0`` with GNU:
+For GNU:
 ```
 module use /work/noaa/epic/role-epic/spack-stack/orion/spack-stack-1.7.0/envs/ue-gcc-12.2.0/install/modulefiles/Core
 module load stack-gcc/12.2.0
@@ -63,13 +63,21 @@ module load stack-openmpi/4.1.6
 module load stack-python/3.11.7
 ```
 
+
 ### MSU Hercules
 
 FILL IN DETAILS AS FOR ORION ABOVE
 
+
 ### NASA Discover SCU16
 
+FILL IN DETAILS AS FOR ORION ABOVE
+
+
 ### NASA Discover SCU17
+
+FILL IN DETAILS AS FOR ORION ABOVE
+
 
 ### NAVY HPCMP Narwhal
 
@@ -83,326 +91,86 @@ module load intel-classic/2023.2.0
 module unload cray-mpich
 module unload craype-network-ofi
 module load craype-network-ucx
-# Warning. Do not load cray-mpich-ucx/8.1.21 There is a bug in the modulefile
-# that prevents spack from setting the environment for its build steps when
-# the module is already loaded. Instead, let spack load it when needed.
-#module load cray-mpich-ucx/8.1.21
+module load cray-mpich-ucx/8.1.21
 module load libfabric/1.12.1.2.2.1
 module unload cray-libsci
 module load cray-libsci/23.05.1.4
 
-THIS SECTION IS OUT OF DATE, REFER TO 1.7.0 RELEASE DOCUMENTATION -  - For ``spack-stack-1.7.0`` with Intel, proceed with loading the following modules:
+module use /p/app/projects/NEPTUNE/spack-stack/spack-stack-1.8.0/envs/ue-intel-2021.10.0/install/modulefiles/Core
+module load stack-intel/2021.10.0
+module load stack-cray-mpich/8.1.21
+module load stack-python/3.11.7
+```
+The following is required for using spack to build and run software with GNU. Don't use ``module purge`` on Narwhal!
+```
+umask 0022
+module unload PrgEnv-cray
+module load PrgEnv-gnu/8.3.3
+module unload gcc
+module load gcc/10.3.0
+module unload cray-mpich
+module unload craype-network-ofi
+module load craype-network-ucx
+module load cray-mpich-ucx/8.1.21
+module load libfabric/1.12.1.2.2.1
+module unload cray-libsci
+module load cray-libsci/23.05.1.4
 
-.. code-block:: console
+module use /p/app/projects/NEPTUNE/spack-stack/spack-stack-1.8.0/envs/ue-gcc-10.3.0/install/modulefiles/Core
+module load stack-gcc/10.3.0
+module load stack-cray-mpich/8.1.21
+module load stack-python/3.11.7
+```
 
-   # These extra steps are required for performance reason, ofi is about 30% slower than ucx
-   # Note we can't load craype-network-ucx for building spack-stack environments, must do here
-   module unload craype-network-ofi
-   module load craype-network-ucx
-   module use /p/app/projects/NEPTUNE/spack-stack/spack-stack-1.7.0/envs/ue-intel-2021.4.0/install/modulefiles/Core
-   module load stack-intel/2021.10.0
-   module load stack-cray-mpich/8.1.21
-   module load stack-python/3.10.13
 
-With GNU, the following is required for building new spack environments and for using spack to build and run software.  Don't use ``module purge`` on Narwhal!
+### NAVY HPCMP Nautilus
 
-.. code-block:: console
+The following is required for using spack to build and run software with any of the compilers below.
+```
+module purge
+```
+For Intel classic:
+```
+module use /p/app/projects/NEPTUNE/spack-stack/spack-stack-1.8.0/envs/ue-intel-2021.5.0/install/modulefiles/Core
+module load stack-intel/2021.5.0
+module load stack-openmpi/4.1.6
+module load stack-python/3.11.7
+```
+For GNU:
+```
+**MISSING**
+```
+For Intel oneAPI (LLVM compilers with `ifort` instead of `ifx`):
+```
+**MISSING**
+```
 
-   umask 0022
-   module unload PrgEnv-cray
-   module load PrgEnv-gnu/8.3.3
-   module unload gcc
-   module load gcc/10.3.0
-   module unload cray-mpich
-   module unload craype-network-ofi
-   module load craype-network-ucx
-   # Warning. Do not load cray-mpich-ucx/8.1.21
-   # There is a bug in the modulefile that prevents
-   # spack from setting the environment for its
-   # build steps when the module is already
-   # loaded. Instead, let spack load it when the
-   # package requires it.
-   #module load cray-mpich-ucx/8.1.21
-   module load libfabric/1.12.1.2.2.1
-   module unload cray-libsci
-   module load cray-libsci/23.05.1.4
 
-THIS SECTION IS OUT OF DATE, REFER TO 1.7.0 RELEASE DOCUMENTATION - For ``spack-stack-1.7.0`` with GNU, proceed with loading the following modules:
+### NCAR-Wyoming Derecho
 
-.. code-block:: console
 
-   # These extra steps are required for performance reason, ofi is about 30% slower than ucx
-   # Note we can't load craype-network-ucx for building spack-stack environments, must do here
-   module unload craype-network-ofi
-   module load craype-network-ucx
-   module use /p/app/projects/NEPTUNE/spack-stack/spack-stack-1.7.0/envs/ue-gcc-10.3.0/install/modulefiles/Core
-   module load stack-gcc/10.3.0
-   module load stack-cray-mpich/8.1.21
-   module load stack-python/3.10.13
+### NOAA Acorn (WCOSS2 test system)
 
-.. _Preconfigured_Sites_Nautilus:
 
-------------------------------
-NAVY HPCMP Nautilus
-------------------------------
+### NOAA Parallel Works (AWS, Azure, Gcloud)
 
-With Intel, the following is required for building new spack environments and for using spack to build and run software.
 
-.. code-block:: console
+### NOAA RDHPCS Gaea
 
-   umask 0022
-   module purge
 
-For ``spack-stack-1.7.0`` with Intel, proceed with loading the following modules:
+### NOAA RDHPCS Hera
 
-.. code-block:: console
 
-   module use /p/app/projects/NEPTUNE/spack-stack/spack-stack-1.7.0/envs/ue-intel-2021.5.0/install/modulefiles/Core
-   module load stack-intel/2021.5.0
-   module load stack-openmpi/4.1.6
-   module load stack-python/3.10.13
+### NOAA RDHPCS Jet
 
-With AMD clang/flang (aocc), the following is required for building new spack environments and for using spack to build and run software.
 
-.. code-block:: console
+### UW (Univ. of Wisconsin) S4
 
-   umask 0022
-   module purge
 
-.. note::
+### Amazon Web Services Parallelcluster Ubuntu 20.04
 
-   ``spack-stack-1.7.0`` is not yet supported with the Arm clang/flang compilers. Use Intel instead.
 
-.. _Preconfigured_Sites_Derecho:
-
---------------------
-NCAR-Wyoming Derecho
---------------------
-
-The following is required for building new spack environments and for using spack to build and run software.
-
-.. code-block:: console
-
-   module purge
-   # ignore that the sticky module ncarenv/... is not unloaded
-   export LMOD_TMOD_FIND_FIRST=yes
-   module load ncarenv/23.09
-   module use /glade/work/epicufsrt/contrib/spack-stack/derecho/modulefiles
-   module load ecflow/5.8.4
-
-For ``spack-stack-1.7.0`` with Intel, proceed with loading the following modules:
-
-.. code-block:: console
-
-   module use /glade/work/epicufsrt/contrib/spack-stack/derecho/spack-stack-1.7.0/envs/ue-intel/install/modulefiles/Core
-   module load stack-intel/2021.10.0
-   module load stack-cray-mpich/8.1.25
-   module load stack-python/3.10.13
-
-For ``spack-stack-1.7.0`` with GNU, proceed with loading the following modules:
-
-.. code-block:: console
-
-   module use /glade/work/epicufsrt/contrib/spack-stack/derecho/spack-stack-1.7.0/envs/ue-gcc/install/modulefiles/Core
-   module load stack-gcc/12.2.0
-   module load stack-cray-mpich/8.1.25
-   module load stack-python/3.10.13
-
-.. note::
-   CISL restricts the amount of memory available for processes on the login nodes. For example, it is impossible to compile JEDI with even one task (``make -j1``) with the Intel compiles in release mode (``-O2``). We therefore recommend compiling on compute nodes using interactive jobs, if possible.
-
-.. _Preconfigured_Sites_Acorn:
-
--------------------------------
-NOAA Acorn (WCOSS2 test system)
--------------------------------
-
-For spack-stack-1.7.0, the meta modules are in ``/lfs/h1/emc/nceplibs/noscrub/spack-stack/spack-stack-1.7.0/envs/ue-intel{19,2022}/modulefiles/Core``.
-
-On WCOSS2 OpenSUSE sets ``CONFIG_SITE`` which causes libraries to be installed in ``lib64``, breaking the ``lib`` assumption made by some packages. Therefore, ``CONFIG_SITE`` should be set to empty in ``compilers.yaml``. Also, don't use ``module purge`` on Acorn!
-
-When installing an official ``spack-stack`` on Acorn, be mindful of umask and group ownership, as these can be finicky. The umask value should be 002, otherwise various files can be assigned to the wrong group. In any case, running something to the effect of ``chgrp nceplibs <spack-stack dir> -R`` and ``chmod o+rX <spack-stack dir> -R`` after the whole installation is done is a good idea.
-
-Due to a combined quirk of Cray and Spack, the ``PrgEnv-gnu`` and ``gcc`` modules must be loaded when `ESMF` is being installed with ``gcc``.
-
-As of spring 2023, there is an inconsistency in ``libstdc++`` versions on Acorn between the login and compute nodes. It is advisable to compile on the compute nodes, which requires running ``spack fetch`` prior to installing through a batch job.
-
-Note that certain packages, such as recent versions of `py-scipy`, cannot be compiled on compute nodes because their build systems require internet access.
-
-.. note::
-   System-wide ``spack`` software installations are maintained by NCO on this platform which are not associated with spack-stack. The spack-stack official installations use those installations for one dependency (git-lfs).
-
-.. _Preconfigured_Sites_Parallel_Works:
-
-----------------------------------------
-NOAA Parallel Works (AWS, Azure, Gcloud)
-----------------------------------------
-
-The following is required for building new spack environments and for using spack to build and run software. The default module path needs to be removed, otherwise spack detects the system as Cray.
-
-.. code-block:: console
-
-   module purge
-   module unuse /opt/cray/craype/default/modulefiles
-   module unuse /opt/cray/modulefiles
-   module use /contrib/spack-stack/modulefiles
-   module load cmake/3.27.2
-   module load ecflow/5.8.4
-   module load git-lfs/2.4.1
-
-For ``spack-stack-1.7.0`` with Intel, proceed with loading the following modules:
-
-.. code-block:: console
-
-   module use /contrib/spack-stack/spack-stack-1.7.0/envs/ue-intel-2021.3.0/install/modulefiles/Core
-   module load stack-intel/2021.3.0
-   module load stack-intel-oneapi-mpi/2021.3.0
-   module load stack-python/3.10.13
-
-.. _Preconfigured_Sites_Gaea:
-
-------------------------------
-NOAA RDHPCS Gaea
-------------------------------
-
-The following is required for building new spack environments and for using spack to build and run software. Log into a head node, and don't use ``module purge`` on Gaea!
-
-.. code-block:: console
-
-   module load PrgEnv-intel/8.3.3
-   module load intel-classic/2023.1.0
-   module load cray-mpich/8.1.25
-   module load python/3.9.12
-
-   module use /ncrc/proj/epic/spack-stack/modulefiles
-   module load ecflow/5.8.4
-
-For ``spack-stack-1.7.0`` with Intel, proceed with loading the following modules:
-
-.. code-block:: console
-
-   module use /ncrc/proj/epic/spack-stack/spack-stack-1.7.0/envs/ue-intel/install/modulefiles/Core
-   module load stack-intel/2023.1.0
-   module load stack-cray-mpich/8.1.25
-   module load stack-python/3.10.13
-   module -t available
-
-.. note::
-   On Gaea, running ``module available`` without the option ``-t`` leads to an error: ``/usr/bin/lua5.3: /opt/cray/pe/lmod/lmod/libexec/Spider.lua:568: stack overflow``
-
-.. note::
-   On Gaea, a current limitation is that any executable that is linked against the MPI library (``cray-mpich``) must be run through ``srun`` on a compute node, even if it is run serially (one process). This is in particular a problem when using ``ctest`` for unit testing created by the ``ecbuild add_test`` macro. A workaround is to use the `cmake` cross-compiling emulator for this:
-
-.. code-block:: console
-
-   cmake -DCMAKE_CROSSCOMPILING_EMULATOR="/usr/bin/srun;-n;1" -DMPIEXEC_EXECUTABLE="/usr/bin/srun" -DMPIEXEC_NUMPROC_FLAG="-n" PATH_TO_SOURCE
-
-.. _Preconfigured_Sites_Hera:
-
-------------------------------
-NOAA RDHPCS Hera
-------------------------------
-
-The following is required for building new spack environments and for using spack to build and run software.
-
-.. code-block:: console
-
-   module purge
-   module use /scratch1/NCEPDEV/nems/role.epic/modulefiles
-   module load miniconda3/4.12.0
-   module load ecflow/5.8.4
-
-For ``spack-stack-1.7.0`` with Intel, proceed with loading the following modules:
-
-.. code-block:: console
-
-   module use /scratch1/NCEPDEV/nems/role.epic/spack-stack/spack-stack-1.7.0/envs/ue-intel/install/modulefiles/Core
-   module load stack-intel/2021.5.0
-   module load stack-intel-oneapi-mpi/2021.5.1
-   module load stack-python/3.10.13
-
-For ``spack-stack-1.7.0`` with GNU, proceed with loading the following modules:
-
-.. code-block:: console
-
-   module use /scratch1/NCEPDEV/nems/role.epic/spack-stack/spack-stack-1.7.0/envs/ue-gcc/install/modulefiles/Core
-   module load stack-gcc/9.2.0
-   module load stack-openmpi/4.1.5
-   module load stack-python/3.10.13
-
-Note that on Hera, a dedicated node exists for ``ecflow`` server jobs (``hecflow01``). Users starting ``ecflow_server`` on the regular login nodes will see their servers being killed every few minutes, and may be barred from accessing the system.
-
-.. _Preconfigured_Sites_Jet:
-
-------------------------------
-NOAA RDHPCS Jet
-------------------------------
-
-The following is required for building new spack environments and for using spack to build and run software.
-
-.. code-block:: console
-
-   module purge
-   module use /lfs4/HFIP/hfv3gfs/spack-stack/modulefiles
-   module load miniconda/3.9.12
-   module load ecflow/5.5.3
-   module use /lfs4/HFIP/hfv3gfs/role.epic/modulefiles
-
-For ``spack-stack-1.7.0`` with Intel, proceed with loading the following modules:
-
-.. code-block:: console
-
-   module use /mnt/lfs4/HFIP/hfv3gfs/role.epic/spack-stack/spack-stack-1.7.0/envs/ue-intel/install/modulefiles/Core
-   module load stack-intel/2021.5.0
-   module load stack-intel-oneapi-mpi/2021.5.1
-   module load stack-python/3.10.8
-
-For ``spack-stack-1.7.0`` with GNU, proceed with loading the following modules:
-
-.. code-block:: console
-
-   module use /mnt/lfs4/HFIP/hfv3gfs/role.epic/spack-stack/spack-stack-1.7.0/envs/ue-gcc/install/modulefiles/Core
-   module load stack-gcc/9.2.0
-   module load stack-openmpi/3.1.4
-   module load stack-python/3.10.8
-
-------------------------------
-UW (Univ. of Wisconsin) S4
-------------------------------
-
-The following is required for building new spack environments and for using spack to build and run software.
-
-.. code-block:: console
-
-   module purge
-   module use /data/prod/jedi/spack-stack/modulefiles
-   module load miniconda/3.9.12
-   module load ecflow/5.8.4
-
-For ``spack-stack-1.7.0`` with Intel, proceed with loading the following modules:
-
-.. code-block:: console
-
-   module use /data/prod/jedi/spack-stack/spack-stack-1.7.0/envs/ue-intel-2021.5.0/install/modulefiles/Core
-   module load stack-intel/2021.5.0
-   module load stack-intel-oneapi-mpi/2021.5.0
-   module load stack-python/3.10.13
-   module unuse /opt/apps/modulefiles/Compiler/intel/non-default/22
-   module unuse /opt/apps/modulefiles/Compiler/intel/22
-
-Note the two `module unuse` commands, that need to be run after the stack metamodules are loaded. Loading the Intel compiler meta module loads the Intel compiler module provided by the sysadmins, which adds those two directories to the module path. These contain duplicate libraries that are not compatible with our stack, such as ``hdf4``.
-
-.. note::
-   There is currently no support for GNU on S4, because recent updates to ``hdf5`` require a newer version of ``mpich`` (or other MPI library) than available on the system. Also, for spack-stack-1.7.0, S4 is the only system that uses ``zlib`` instead of ``zlib-ng`` due to the issues described in https://github.com/JCSDA/spack-stack/issues/1055.
-
-------------------------------------------------
-Amazon Web Services Parallelcluster Ubuntu 20.04
-------------------------------------------------
-
-The JCSDA-managed AWS Parallel Cluster is currently unavailable.
-
------------------------------
-Amazon Web Services Red Hat 8
+### Amazon Web Services Red Hat 8
 -----------------------------
 
 Use a c6i.4xlarge instance or larger if running out of memory with AMI "skylab-8.0.0-redhat8" (see JEDI documentation at https://jointcenterforsatellitedataassimilation-jedi-docs.readthedocs-hosted.com/en/latest for more information).
