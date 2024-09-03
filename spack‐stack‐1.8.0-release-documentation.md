@@ -144,6 +144,7 @@ For GNU:
 ```
 For Intel oneAPI (LLVM compilers with `ifort` instead of `ifx`):
 ```
+module use /p/app/projects/NEPTUNE/spack-stack/oneapi-2024.2.1/modulefiles
 **MISSING**
 ```
 
