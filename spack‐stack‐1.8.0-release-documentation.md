@@ -147,7 +147,10 @@ For GNU:
 For Intel oneAPI (LLVM compilers with `ifort` instead of `ifx`):
 ```
 module use /p/app/projects/NEPTUNE/spack-stack/oneapi-2024.2.1/modulefiles
-**MISSING**
+module use /p/app/projects/NEPTUNE/spack-stack/spack-stack-1.8.0/envs/ue-oneapi-2024.2.1/install/modulefiles/Core
+module load stack-oneapi/2024.2.1
+module load stack-intel-oneapi-mpi/2021.13
+module load stack-python/3.11.7
 ```
 
 
