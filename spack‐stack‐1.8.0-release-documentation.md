@@ -86,7 +86,6 @@ FILL IN DETAILS AS FOR ORION ABOVE
 
 The following is required for using spack to build and run software with Intel. Don't use ``module purge`` on Narwhal!
 ```
-umask 0022
 module unload PrgEnv-cray
 module load PrgEnv-intel/8.3.3
 module unload intel
@@ -106,7 +105,6 @@ module load stack-python/3.11.7
 ```
 The following is required for using spack to build and run software with GNU. Don't use ``module purge`` on Narwhal!
 ```
-umask 0022
 module unload PrgEnv-cray
 module load PrgEnv-gnu/8.3.3
 module unload gcc
