@@ -34,10 +34,11 @@ For questions or problems, please consult the known issues (**MISSING LINK TO KN
  
 The following is a list of supplemental or "add-on" environments that are maintained through spack-stack. These environments are provided on a subset of the tier 1 platforms. To use them, replace `ue-COMPILER-VERSION` in the instructions below with the add-on environment name.
 
-| Environment name | Description                                             | Platforms |
-| ---------------- | ------------------------------------------------------- | --------- |
-| gsi-addon-*      | Supports GSI and related applications                   |           |
-| ufswm-*          | Supports UFS Weather Model with WCOSS2 package versions |           |
+| Environment name | Description                                             | Platforms         |
+| ---------------- | ------------------------------------------------------- | ----------------- |
+| gsi-addon-*      | Supports GSI and related applications                   |                   |
+| ne-*             | Supports NRL's NEPTUNE atmospheric model with xNRL      | Nautilus, Narwhal |
+| ufswm-*          | Supports UFS Weather Model with WCOSS2 package versions |                   |
 
 
 ## Site-specific documentation
@@ -142,7 +143,10 @@ module load stack-python/3.11.7
 ```
 For GNU:
 ```
-**MISSING**
+module use /p/app/projects/NEPTUNE/spack-stack/spack-stack-1.8.0/envs/ue-gcc-12.2.1/install/modulefiles/Core
+module load stack-gcc/12.2.1
+module load stack-openmpi/5.0.1
+module load stack-python/3.11.7
 ```
 For Intel oneAPI (LLVM compilers with `ifort` instead of `ifx`):
 ```
