@@ -18,7 +18,7 @@ Ready-to-use spack-stack 1.8.0 installations are available on the following, ful
 | NOAA (RDHPCS)       | Gaea                  | Intel              | EPIC / NOAA-EMC |
 | NOAA (RDHPCS)       | Hera                  | GCC, Intel         | EPIC / NOAA-EMC |
 | NOAA (RDHPCS)       | Jet                   | GCC, Intel         | EPIC / NOAA-EMC |
-| U.S. Navy (HPCMP)   | Narwhal               | GCC, Intel         | NRL             |
+| U.S. Navy (HPCMP)   | Narwhal               | GCC, Intel, oneAPI | NRL             |
 | U.S. Navy (HPCMP)   | Nautilus              | GCC, Intel, oneAPI | NRL             |
 | Univ. of Wisconsin  | S4                    | Intel              | JCSDA           |
 | **Cloud platforms** |                       |                    |                 |
@@ -140,6 +140,29 @@ module load stack-intel/2021.10.0
 module load stack-cray-mpich/8.1.21
 module load stack-python/3.11.7
 ```
+**Experimental and for NEPTUNE standalone environment (`ne-`) without Python packages only**: The following is required for using spack to build and run software with Intel oneAPI. Don't use ``module purge`` on Narwhal!
+```
+module unload PrgEnv-cray
+module load PrgEnv-intel/8.3.3
+module unload intel
+module use /p/app/projects/NEPTUNE/spack-stack/oneapi-2024.2.1/modulefiles
+module load tbb/2021.13
+module load compiler-rt/2024.2.1
+module load compiler/2024.2.1
+module load ifort/2024.2.1
+module unload cray-mpich
+module unload craype-network-ofi
+module load craype-network-ucx
+module load cray-mpich-ucx/8.1.21
+module load libfabric/1.12.1.2.2.1
+module unload cray-libsci
+module load cray-libsci/23.05.1.4
+
+module use /p/app/projects/NEPTUNE/spack-stack/spack-stack-1.8.0/envs/ne-oneapi-2024.2.1-no-python/install/modulefiles/Core
+module load stack-oneapi/2024.2.1
+module load stack-cray-mpich/8.1.21
+```
+
 The following is required for using spack to build and run software with GNU. Don't use ``module purge`` on Narwhal!
 ```
 module unload PrgEnv-cray
@@ -159,7 +182,6 @@ module load stack-gcc/10.3.0
 module load stack-cray-mpich/8.1.21
 module load stack-python/3.11.7
 ```
-
 
 ### NAVY HPCMP Nautilus
 
