@@ -230,6 +230,13 @@ module load stack-intel/2021.10.0
 module load stack-cray-mpich/8.1.25
 module load stack-python/3.11.7
 ```
+For GNU:
+```
+module use /glade/work/epicufsrt/contrib/spack-stack/derecho/spack-stack-1.8.0/envs/ue-gcc-12.2.0/install/modulefiles/Core
+module load stack-gcc/12.2.0
+module load stack-cray-mpich/8.1.25
+module load stack-python/3.11.7
+```
 
 
 ### NOAA Acorn (WCOSS2 test system)
