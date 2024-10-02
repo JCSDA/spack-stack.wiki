@@ -244,14 +244,86 @@ module load stack-python/3.11.7
 
 ### NOAA Parallel Works (AWS, Azure, Gcloud)
 
+The following is required for using spack to build and run software with the compiler below.
+```
+module purge
+```
+For Intel (classic):
+```
+module use /contrib/spack-stack-rocky8/spack-stack-1.8.0/envs/ue-intel-2021.10.0/install/modulefiles/Core
+module load stack-intel/2021.10.0
+module load stack-intel-oneapi-mpi/2021.10.0
+module load stack-python/3.11.7
+```
 
-### NOAA RDHPCS Gaea
+
+### NOAA RDHPCS Gaea - C5
+
+The following is required for using spack to build and run software with the compiler below. Don't use ``module purge`` on Gaea - C5!
+
+For Intel classic:
+```
+module use /ncrc/proj/epic/spack-stack/spack-stack-1.8.0/envs/ue-intel-2021.9.0/install/modulefiles/Core
+module load stack-intel/2023.1.0
+module load stack-cray-mpich/8.1.25
+module load stack-python/3.11.7
+```
+
+### NOAA RDHPCS Gaea - C6
+
+The following is required for using spack to build and run software with the compiler below. Don't use ``module purge`` on Gaea - C6!
+
+For Intel classic:
+```
+module use /ncrc/proj/epic/spack-stack/c6/spack-stack-1.8.0/envs/ue-intel-2021.10.0/install/modulefiles/Core
+module load stack-intel/2023.2.0
+module load stack-cray-mpich/8.1.29
+module load stack-python/3.11.7
+```
 
 
 ### NOAA RDHPCS Hera
 
+The following is required for using spack to build and run software with any of the compilers below.
+```
+module purge
+```
+For Intel (classic):
+```
+module use /contrib/spack-stack/spack-stack-1.8.0/envs/ue-intel-2021.5.0/install/modulefiles/Core
+module load stack-intel/2021.5.0
+module load stack-intel-oneapi-mpi/2021.5.1
+module load stack-python/3.11.7
+```
+For GNU:
+```
+module use /contrib/spack-stack/spack-stack-1.8.0/envs/ue-gcc-9.2.0/install/modulefiles/Core
+module load stack-gcc/9.2.0
+module load stack-openmpi/4.1.6
+module load stack-python/3.11.7
+```
+
 
 ### NOAA RDHPCS Jet
+
+The following is required for using spack to build and run software with any of the compilers below.
+```
+module purge
+```
+For Intel (classic):
+```
+module use /contrib/spack-stack/spack-stack-1.8.0/envs/ue-intel-2021.5.0/install/modulefiles/Core
+module load stack-intel/2021.5.0
+module load stack-intel-oneapi-mpi/2021.5.1
+module load stack-python/3.11.7
+```
+For GNU:
+```
+module use /contrib/spack-stack/spack-stack-1.8.0/envs/ue-gcc-9.2.0/install/modulefiles/Core
+module load stack-gcc/9.2.0
+module load stack-openmpi/4.1.6
+module load stack-python/3.11.7
+```
 
 
 ### UW (Univ. of Wisconsin) S4
