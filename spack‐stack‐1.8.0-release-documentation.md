@@ -1,5 +1,3 @@
-# WORK IN PROGRESS - THIS PAGE IS A PLACEHOLDER, SPACK-STACK-1.8.0 IS NOT YET AVAILABLE
-
 # Officially supported spack-stack 1.8.0 installations (tier 1)
 
 **Note.** A link to post-release updates will be provided here when needed.
@@ -46,30 +44,12 @@ The following is a list of supplemental or "add-on" environments that are mainta
 
 ### MSU Orion
 
-The following is required for using spack to build and run software with any of the compilers below.
-```
-module purge
-module use /work/noaa/epic/role-epic/spack-stack/orion/modulefiles-rocky9
-```
-For Intel:
-```
-module use /work/noaa/epic/role-epic/spack-stack/orion/spack-stack-1.8.0/envs/ue-intel-2021.9.0/install/modulefiles/Core
-module load stack-intel/2021.9.0
-module load stack-intel-oneapi-mpi/2021.9.0
-module load stack-python/3.11.7
-```
-For GNU:
-```
-module use /work/noaa/epic/role-epic/spack-stack/orion/spack-stack-1.7.0/envs/ue-gcc-12.2.0/install/modulefiles/Core
-module load stack-gcc/12.2.0
-module load stack-openmpi/4.1.6
-module load stack-python/3.11.7
-```
+**MISSING**
 
 
 ### MSU Hercules
 
-FILL IN DETAILS AS FOR ORION ABOVE
+**MISSING**
 
 
 ### NASA Discover SCU16
@@ -241,6 +221,8 @@ module load stack-python/3.11.7
 
 ### NOAA Acorn (WCOSS2 test system)
 
+**MISSING**
+
 
 ### NOAA Parallel Works (AWS, Azure, Gcloud)
 
@@ -268,6 +250,7 @@ module load stack-intel/2023.1.0
 module load stack-cray-mpich/8.1.25
 module load stack-python/3.11.7
 ```
+
 
 ### NOAA RDHPCS Gaea - C6
 
@@ -328,11 +311,19 @@ module load stack-python/3.11.7
 
 ### UW (Univ. of Wisconsin) S4
 
+**MISSING - S4 is currently undergoing a major system upgrade, spack-stack-1.8.0 will be installed after the upgrade is complete.** 
+
 
 ### Amazon Web Services Parallelcluster Ubuntu 20.04
+
+**MISSING**
 
 
 ### Amazon Web Services Red Hat 8
 
+**MISSING**
+
 
 ## Known issues
+
+None at this time.
