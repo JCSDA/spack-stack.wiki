@@ -13,7 +13,8 @@ Ready-to-use spack-stack 1.8.0 installations are available on the following, ful
 | NASA                | Discover SCU17        | GCC, Intel         | JCSDA           |
 | NCAR-Wyoming        | Derecho               | GCC, Intel         | EPIC / JCSDA    |
 | NOAA (NCEP)         | Acorn                 | Intel              | NOAA-EMC        |
-| NOAA (RDHPCS)       | Gaea                  | Intel              | EPIC / NOAA-EMC |
+| NOAA (RDHPCS)       | Gaea C5               | Intel              | EPIC / NOAA-EMC |
+| NOAA (RDHPCS)       | Gaea C6               | Intel              | EPIC / NOAA-EMC |
 | NOAA (RDHPCS)       | Hera                  | GCC, Intel         | EPIC / NOAA-EMC |
 | NOAA (RDHPCS)       | Jet                   | GCC, Intel         | EPIC / NOAA-EMC |
 | U.S. Navy (HPCMP)   | Narwhal               | GCC, Intel, oneAPI | NRL             |
@@ -44,12 +45,43 @@ The following is a list of supplemental or "add-on" environments that are mainta
 
 ### MSU Orion
 
-**MISSING**
+The following is required for using spack to build and run software with any of the compilers below.
+```
+module purge
+```
+For Intel (classic):
+```
+module use /work/noaa/epic/role-epic/spack-stack/orion/spack-stack-1.8.0/envs/ue-intel-2021.9.0/install/modulefiles/Core
+module load stack-intel/2021.9.0
+module load stack-intel-oneapi-mpi/2021.9.1
+module load stack-python/3.11.7
+```
+For GNU:
+```
+module use /work/noaa/epic/role-epic/spack-stack/orion/spack-stack-1.8.0/envs/ue-gcc-12.2.0/install/modulefiles/Core
+module load stack-gcc/12.2.0
+module load stack-openmpi/4.1.4
+module load stack-python/3.11.7
+```
 
 
 ### MSU Hercules
 
-**MISSING**
+The following is required for using spack to build and run software with any of the compilers below.
+```
+module purge
+```
+For Intel (classic):
+```
+module use /work/noaa/epic/role-epic/spack-stack/hercules/spack-stack-1.8.0/envs/ue-intel-2021.9.0/install/modulefiles/Core
+module load stack-intel/2021.9.0
+module load stack-intel-oneapi-mpi/2021.9.1
+module load stack-python/3.11.7
+```
+For GNU:
+```
+GNU installation on Hercules is currently failing!
+```
 
 
 ### NASA Discover SCU16
