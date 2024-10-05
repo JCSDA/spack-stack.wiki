@@ -80,7 +80,10 @@ module load stack-python/3.11.7
 ```
 For GNU:
 ```
-GNU installation on Hercules is currently failing!
+module use /work/noaa/epic/role-epic/spack-stack/hercules/spack-stack-1.8.0/envs/ue-gcc-12.2.0/install/modulefiles/Core
+module load stack-gcc/12.2.0
+module load stack-openmpi/4.1.4
+module load stack-python/3.11.7
 ```
 
 
