@@ -346,7 +346,15 @@ module load stack-python/3.11.7
 
 ### UW (Univ. of Wisconsin) S4
 
-**MISSING - S4 is currently undergoing a major system upgrade, spack-stack-1.8.0 will be installed after the upgrade is complete.** 
+The following is required for using spack to build and run software with any of the compilers below.
+For Intel (classic):
+```
+module purge
+module use /data/prod/jedi/spack-stack/spack-stack-1.8.0/envs/ue-intel-2021.10.0/install/modulefiles/Core
+module load stack-intel/2021.10.0
+module load stack-intel-oneapi-mpi/2021.10.0
+module load stack-python/3.11.7
+```
 
 
 ### Amazon Web Services Parallelcluster Ubuntu 20.04
