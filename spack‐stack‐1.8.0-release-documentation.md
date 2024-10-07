@@ -344,6 +344,13 @@ module load stack-python/3.11.7
 ```
 
 
+### NOAA NCEP Acorn
+When installing packages with spack-stack, to avoid a bug with Spack resource caching, avoid the system Python (3.6) and use:
+```
+module load gcc/10.3.0 python/3.11.7
+```
+before running setup.sh ($SPACK_PYTHON should point to a Python executable other than the one in /usr/bin).
+
 ### UW (Univ. of Wisconsin) S4
 
 The following is required for using spack to build and run software with any of the compilers below.
