@@ -53,7 +53,7 @@ For Intel (classic):
 ```
 module use /apps/contrib/spack-stack/spack-stack-1.8.0/envs/ue-intel-2021.9.0/install/modulefiles/Core
 module load stack-intel/2021.9.0
-module load stack-intel-oneapi-mpi/2021.9.1
+module load stack-intel-oneapi-mpi/2021.9.0
 module load stack-python/3.11.7
 ```
 For GNU:
