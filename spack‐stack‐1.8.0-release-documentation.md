@@ -55,6 +55,11 @@ module use /apps/contrib/spack-stack/spack-stack-1.8.0/envs/ue-intel-2021.9.0/in
 module load stack-intel/2021.9.0
 module load stack-intel-oneapi-mpi/2021.9.0
 module load stack-python/3.11.7
+
+# Needed to ensure the spack-stack built udunits package gets loaded
+# instead of the spack-managed udunits package.
+export LMOD_TMOD_FIND_FIRST=yes
+module use /apps/contrib/spack-stack/spack-stack-1.8.0/envs/ue-intel-2021.9.0/install/modulefiles/intel/2021.9.0
 ```
 For GNU:
 ```
@@ -62,8 +67,12 @@ module use /apps/contrib/spack-stack/spack-stack-1.8.0/envs/ue-gcc-12.2.0/instal
 module load stack-gcc/12.2.0
 module load stack-openmpi/4.1.4
 module load stack-python/3.11.7
-```
 
+# Needed to ensure the spack-stack built udunits package gets loaded
+# instead of the spack-managed udunits package.
+export LMOD_TMOD_FIND_FIRST=yes
+module use /apps/contrib/spack-stack/spack-stack-1.8.0/envs/ue-gcc-12.2.0/install/modulefiles/gcc/12.2.0
+```
 
 ### MSU Hercules
 
