@@ -21,3 +21,5 @@ Documentation for release 1.7.0 can be found on readthedocs: https://spack-stack
 ### spack-stack-1.6.0
 
 Documentation for release 1.6.0 can be found on readthedocs: https://spack-stack.readthedocs.io/en/1.6.0
+
+[Post-release updates for spack-stack-1.6.0](https://github.com/JCSDA/spack-stack/wiki/Post%E2%80%90release-updates-for-spack%E2%80%90stack%E2%80%901.6.0)
