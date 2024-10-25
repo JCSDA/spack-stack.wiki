@@ -289,9 +289,9 @@ The following is required for using spack to build and run software with the com
 
 For Intel classic:
 ```
-module use /ncrc/proj/epic/spack-stack/spack-stack-1.8.0/envs/ue-intel-2021.9.0/install/modulefiles/Core
-module load stack-intel/2023.1.0
-module load stack-cray-mpich/8.1.25
+module use /ncrc/proj/epic/spack-stack/spack-stack-1.8.0/envs/ue-intel-2021.10.0/install/modulefiles/Core
+module load stack-intel/2023.2.0
+module load stack-cray-mpich/8.1.28
 module load stack-python/3.11.7
 ```
 
