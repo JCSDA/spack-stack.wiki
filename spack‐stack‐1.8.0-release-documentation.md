@@ -39,9 +39,26 @@ The following is a list of supplemental or "add-on" environments that are mainta
 | ne-*             | Supports NRL's NEPTUNE atmospheric model with xNRL      | Nautilus, Narwhal |
 | ufswm-*          | Supports UFS Weather Model with WCOSS2 package versions |                   |
 
+### Install instructions for supplemental environments
+
+#### gsi-addon-*
+```
+MISSING
+```
+
+#### ne-*
+
+The NEPTUNE standalone environment is not a chained environment and is installed independently from the standard unified environment. To install this environment, simply replace `unified-dev` in the `spack stack create env` call with `neptune-dev`, for example:
+```
+spack stack create env --name=ne-oneapi-2024.2.1 --site=nautilus --compiler=oneapi --template=neptune-dev
+```
+
+#### ufswm-*
+```
+MISSING
+```
 
 ## Site-specific documentation
-
 
 ### MSU Orion
 
