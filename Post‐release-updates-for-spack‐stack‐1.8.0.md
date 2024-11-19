@@ -1,2 +1,4 @@
-# Post-release updates for spack-stack-1.8.0
+# Introduction
+
+# Known Issues
 
