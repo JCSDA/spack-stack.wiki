@@ -41,10 +41,10 @@ The following is a list of supplemental or "add-on" environments that are mainta
 
 ### Install instructions for supplemental environments
 
+For general instructions for installing add-on environments that make use of the installations available on tier-1 platforms, see https://spack-stack.readthedocs.io/en/latest/AddingTestPackages.html.
+
 #### gsi-addon-*
-```
-MISSING
-```
+The add-on environment for GSI is maintained under the [gsi-addon-dev](https://github.com/JCSDA/spack-stack/tree/develop/configs/templates/gsi-addon-dev) template.
 
 #### ne-*
 
@@ -54,9 +54,7 @@ spack stack create env --name=ne-oneapi-2024.2.1 --site=nautilus --compiler=onea
 ```
 
 #### ufswm-*
-```
-MISSING
-```
+The [ufs-weather-model-static](https://github.com/JCSDA/spack-stack/tree/develop/configs/templates/ufs-weather-model-static) template is installed on several systems as a standalone (non-chained) environment that attempts to follow the package versions available on WCOSS2.
 
 ## Site-specific documentation
 
