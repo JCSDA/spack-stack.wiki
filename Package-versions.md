@@ -373,4 +373,4 @@ _Versions taken from orion:/work/noaa/epic/role-epic/spack-stack/orion/spack-sta
 |  wrf-io                          |  1.2.0                         |
 |  zlib                            |  1.2.13                        |
 
-_Versions taken from <SITE>:/work/noaa/epic/role-epic/spack-stack/orion/spack-stack-1.6.0/envs/unified-env_
+_Versions taken from orion:/work/noaa/epic/role-epic/spack-stack/orion/spack-stack-1.6.0/envs/unified-env_
