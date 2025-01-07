@@ -1,3 +1,5 @@
+Versions for key packages (NetCDF, ESMF, ...) should be consistent across systems, but lower-level packages (e.g., bison) may vary across systems due to the use 
+
 # spack-stack-1.8.0
 |  Package name                    |  Version                       |
 |  ---                             |  ---                           |
@@ -246,3 +248,129 @@ _Versions taken from hera:/contrib/spack-stack/spack-stack-1.8.0/envs/ue-intel-2
 |  zlib                            |  1.3                           |
 
 _Versions taken from orion:/work/noaa/epic/role-epic/spack-stack/orion/spack-stack-1.7.0/envs/ue-intel_
+
+# spack-stack-1.6.0
+|  Package name                    |  Version                       |
+|  ---                             |  ---                           |
+|  awscli-v2                       |  2.13.22                       |
+|  bacio                           |  2.4.1                         |
+|  bison                           |  3.8.2                         |
+|  boost                           |  1.83.0                        |
+|  bufr                            |  12.0.1                        |
+|  cdo                             |  2.0.5                         |
+|  cmake                           |  3.23.1                        |
+|  cprnc                           |  1.0.3                         |
+|  crtm                            |  v2.4-jedi.2                   |
+|  crtm                            |  v2.4.1-jedi                   |
+|  crtm                            |  2.4.0.1                       |
+|  curl                            |  8.4.0                         |
+|  ecbuild                         |  3.7.2                         |
+|  eccodes                         |  2.32.0                        |
+|  ecflow                          |  5.8.4                         |
+|  eckit                           |  1.24.5                        |
+|  ecmwf-atlas                     |  0.35.1                        |
+|  ectrans                         |  1.2.0                         |
+|  eigen                           |  3.4.0                         |
+|  esmf                            |  8.5.0                         |
+|  esmf                            |  8.6.0                         |
+|  fckit                           |  0.11.0                        |
+|  fftw                            |  3.3.10                        |
+|  fiat                            |  1.2.0                         |
+|  flex                            |  2.5.37                        |
+|  fms                             |  release-jcsda                 |
+|  fms                             |  2023.04                       |
+|  g2                              |  3.4.5                         |
+|  g2c                             |  1.6.4                         |
+|  g2tmpl                          |  1.10.2                        |
+|  gfsio                           |  1.4.1                         |
+|  git                             |  2.28.0                        |
+|  git-lfs                         |  2.12.0                        |
+|  grib-util                       |  1.3.0                         |
+|  gsi-ncdiag                      |  1.1.2                         |
+|  gsibec                          |  1.1.3                         |
+|  gsl-lite                        |  0.37.0                        |
+|  hdf                             |  4.2.15                        |
+|  hdf5                            |  1.14.0                        |
+|  ip                              |  4.3.0                         |
+|  jasper                          |  2.0.32                        |
+|  jedi-cmake                      |  1.4.0                         |
+|  landsfcutil                     |  2.4.1                         |
+|  libpng                          |  1.6.37                        |
+|  libyaml                         |  0.2.5                         |
+|  mapl                            |  2.40.3                        |
+|  mct                             |  2.11.0                        |
+|  met                             |  11.1.0                        |
+|  metplus                         |  5.1.0                         |
+|  mysql                           |  8.0.31                        |
+|  nccmp                           |  1.9.0.1                       |
+|  ncio                            |  1.1.2                         |
+|  nco                             |  5.0.6                         |
+|  ncview                          |  2.1.9                         |
+|  nemsio                          |  2.5.4                         |
+|  nemsiogfs                       |  2.5.3                         |
+|  netcdf-c                        |  4.9.2                         |
+|  netcdf-cxx4                     |  4.3.1                         |
+|  netcdf-fortran                  |  4.6.1                         |
+|  nlohmann-json                   |  3.10.5                        |
+|  nlohmann-json-schema-validator  |  2.1.0                         |
+|  odc                             |  1.4.6                         |
+|  openblas                        |  0.3.24                        |
+|  p4est                           |  2.8                           |
+|  parallel-netcdf                 |  1.12.2                        |
+|  parallelio                      |  2.5.10                        |
+|  prod-util                       |  2.1.1                         |
+|  py-boto3                        |  1.26.26                       |
+|  py-cartopy                      |  0.21.1                        |
+|  py-cftime                       |  1.0.3.4                       |
+|  py-click                        |  8.1.7                         |
+|  py-contourpy                    |  1.0.7                         |
+|  py-cylc-flow                    |  8.2.3                         |
+|  py-cylc-rose                    |  1.3.0                         |
+|  py-cylc-uiserver                |  1.3.0                         |
+|  py-cython                       |  0.29.36                       |
+|  py-eccodes                      |  1.5.0                         |
+|  py-f90nml                       |  1.4.3                         |
+|  py-gitpython                    |  3.1.27                        |
+|  py-globus-cli                   |  3.16.0                        |
+|  py-h5py                         |  3.7.0                         |
+|  py-jinja2                       |  3.0.3                         |
+|  py-matplotlib                   |  3.7.3                         |
+|  py-myst-parser                  |  0.18.1                        |
+|  py-netcdf4                      |  1.5.8                         |
+|  py-numpy                        |  1.22.3                        |
+|  py-openpyxl                     |  3.1.2                         |
+|  py-pandas                       |  1.5.3                         |
+|  py-pip                          |  23.1.2                        |
+|  py-pkgconfig                    |  1.5.5                         |
+|  py-pybind11                     |  2.11.0                        |
+|  py-pycodestyle                  |  2.11.0                        |
+|  py-pygithub                     |  1.55                          |
+|  py-pyhdf                        |  0.10.4                        |
+|  py-python-dateutil              |  2.8.2                         |
+|  py-pyyaml                       |  6.0                           |
+|  py-requests                     |  2.31.0                        |
+|  py-ruamel-yaml                  |  0.17.16                       |
+|  py-ruamel-yaml-clib             |  0.2.7                         |
+|  py-scipy                        |  1.11.3                        |
+|  py-setuptools                   |  63.4.3                        |
+|  py-sphinx                       |  5.3.0                         |
+|  py-sphinxcontrib-bibtex         |  2.5.0                         |
+|  py-urllib3                      |  1.26.12                       |
+|  py-wheel                        |  0.41.2                        |
+|  py-xarray                       |  2023.7.0                      |
+|  python                          |  3.10.13                       |
+|  scotch                          |  7.0.4                         |
+|  sfcio                           |  1.4.1                         |
+|  shumlib                         |  macos_clang_linux_intel_port  |
+|  sigio                           |  2.3.2                         |
+|  sp                              |  2.5.0                         |
+|  udunits                         |  2.2.28                        |
+|  upp                             |  10.0.10                       |
+|  w3emc                           |  2.10.0                        |
+|  w3nco                           |  2.4.1                         |
+|  wget                            |  1.14                          |
+|  wgrib2                          |  2.0.8                         |
+|  wrf-io                          |  1.2.0                         |
+|  zlib                            |  1.2.13                        |
+
+_Versions taken from <SITE>:/work/noaa/epic/role-epic/spack-stack/orion/spack-stack-1.6.0/envs/unified-env_
