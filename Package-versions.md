@@ -1,4 +1,4 @@
-The versions listed here are taken from one specific platform (see end of the table for each release). Versions for key packages (NetCDF, ESMF, ...) should be consistent across systems, but lower-level packages (e.g., bison) and certain "providers" (packages supplying a specific capability, such as blas, lapack, zlib-api, ...) may vary across systems due to the use.
+The versions listed here are taken from one specific platform and compiler for each release (see footnote at the end of the table). Versions for key packages (NetCDF, ESMF, ...) should be consistent across systems, but lower-level packages (e.g., bison) and certain "providers" (packages supplying a specific capability, such as blas, lapack, zlib-api, ...) may vary across systems due to the use. In rare cases, some packages may also differ depending on the compiler.
 
 # spack-stack-1.8.0
 |  Package name                    |  Version                       |
