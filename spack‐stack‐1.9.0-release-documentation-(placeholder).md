@@ -1,4 +1,4 @@
-# Officially supported spack-stack 1.8.0 installations (tier 1)
+# Officially supported spack-stack 1.9.0 installations (tier 1)
 
 This is the documentation at the time the release was rolled out. For post-release updates, see https://github.com/JCSDA/spack-stack/wiki/Post%E2%80%90release-updates-for-spack%E2%80%90stack%E2%80%901.9.0.
 
