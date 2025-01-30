@@ -1,6 +1,6 @@
 # Officially supported spack-stack 1.8.0 installations (tier 1)
 
-**Note.** A link to post-release updates will be provided here when needed.
+This is the documentation at the time the release was rolled out. For post-release updates, see https://github.com/JCSDA/spack-stack/wiki/Post%E2%80%90release-updates-for-spack%E2%80%90stack%E2%80%901.9.0.
 
 Ready-to-use spack-stack 1.9.0 installations are available on the following, fully supported platforms. This version supports JEDI-Skylab, various UFS and related applications (UFS Weather Model, EMC Global Workflow, GSI, UFS Short Range Weather Application), and several NEPTUNE applications.
 
@@ -28,7 +28,7 @@ In column *Compilers*, GCC refers to combinations of ``gcc/g++/gfortran``, Intel
 | NOAA (RDHPCS)       | RDHPCS Parallel Works | TBD                     | EPIC / JCSDA    |
 
 **To use one of the above installations** via the system default environment module system, follow the instructions in the individual sections below.
-For questions or problems, please consult the known issues (**MISSING LINK TO KNOWN ISSUES BELOW**), the currently open [GitHub issues](https://github.com/jcsda/spack-stack/issues), and the [GitHub discussions](https://github.com/jcsda/spack-stack/discussions) first.
+For questions or problems, please consult the known issues (https://github.com/JCSDA/spack-stack/wiki/spack%E2%80%90stack%E2%80%901.9.0-release-documentation-(placeholder)#known-issues), the currently open [GitHub issues](https://github.com/jcsda/spack-stack/issues), and the [GitHub discussions](https://github.com/jcsda/spack-stack/discussions) first.
 
 ## Supplemental environments
  
