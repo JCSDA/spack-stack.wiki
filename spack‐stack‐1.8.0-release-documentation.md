@@ -26,7 +26,7 @@ Ready-to-use spack-stack 1.8.0 installations are available on the following, ful
 | NOAA (RDHPCS)       | RDHPCS Parallel Works | Intel              | EPIC / JCSDA    |
 
 **To use one of the above installations** via the system default environment module system, follow the instructions in the individual sections below.
-For questions or problems, please consult the known issues (**MISSING LINK TO KNOWN ISSUES BELOW**), the currently open [GitHub issues](https://github.com/jcsda/spack-stack/issues), and the [GitHub discussions](https://github.com/jcsda/spack-stack/discussions) first.
+For questions or problems, please consult the known issues (https://github.com/JCSDA/spack-stack/wiki/spack%E2%80%90stack%E2%80%901.8.0-release-documentation#known-issues), the currently open [GitHub issues](https://github.com/jcsda/spack-stack/issues), and the [GitHub discussions](https://github.com/jcsda/spack-stack/discussions) first.
 
 
 ## Supplemental environments
