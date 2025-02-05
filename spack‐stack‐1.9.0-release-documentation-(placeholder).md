@@ -170,69 +170,47 @@ module load stack-python/3.11.7
 
 ### NAVY HPCMP Narwhal
 
-**NEEDS UPDATING**
-
-The following is required for using spack to build and run software with Intel. Don't use ``module purge`` on Narwhal!
+The following is required for using spack to build and run software with Intel oneAPI. Don't use ``module purge`` on Narwhal!
 ```
 module unload PrgEnv-cray
-module load PrgEnv-intel/8.3.3
+module load PrgEnv-intel/8.4.0
 module unload intel
-module load intel-classic/2023.2.0
-module unload cray-mpich
+module load intel/2024.2
 module unload craype-network-ofi
 module load craype-network-ucx
-module load cray-mpich-ucx/8.1.21
+module unload cray-mpich
+module load cray-mpich-ucx/8.1.26
 module load libfabric/1.12.1.2.2.1
 module unload cray-libsci
 module load cray-libsci/23.05.1.4
 
-module use /p/app/projects/NEPTUNE/spack-stack/spack-stack-1.8.0/envs/ue-intel-2021.10.0/install/modulefiles/Core
-module load stack-intel/2021.10.0
-module load stack-cray-mpich/8.1.21
+prepend-path MODULEPATH /p/app/projects/NEPTUNE/spack-stack/spack-stack-1.9.0/envs/ue-oneapi-2024.2.0/install/modulefiles/Core
+module load stack-oneapi/2024.2.0
+module load stack-cray-mpich/8.1.26
 module load stack-python/3.11.7
 ```
-**Experimental and for NEPTUNE standalone environment (`ne-`) without Python packages only**: The following is required for using spack to build and run software with Intel oneAPI. Don't use ``module purge`` on Narwhal!
-```
-module unload PrgEnv-cray
-module load PrgEnv-intel/8.3.3
-module unload intel
-module use /p/app/projects/NEPTUNE/spack-stack/oneapi-2024.2.1/modulefiles
-module load tbb/2021.13
-module load compiler-rt/2024.2.1
-module load compiler/2024.2.1
-module load ifort/2024.2.1
-module unload cray-mpich
-module unload craype-network-ofi
-module load craype-network-ucx
-module load cray-mpich-ucx/8.1.21
-module load libfabric/1.12.1.2.2.1
-module unload cray-libsci
-module load cray-libsci/23.05.1.4
-
-module use /p/app/projects/NEPTUNE/spack-stack/spack-stack-1.8.0/envs/ne-oneapi-2024.2.1-no-python/install/modulefiles/Core
-module load stack-oneapi/2024.2.1
-module load stack-cray-mpich/8.1.21
-```
+For the NEPTUNE standalone environment (`ne-oneapi-2024.2.0`), substitute `ue-oneapi-2024.2.0` with `ne-oneapi-2024.2.0`.
 
 The following is required for using spack to build and run software with GNU. Don't use ``module purge`` on Narwhal!
 ```
 module unload PrgEnv-cray
-module load PrgEnv-gnu/8.3.3
+module load PrgEnv-gnu/8.4.0
 module unload gcc
 module load gcc/10.3.0
-module unload cray-mpich
 module unload craype-network-ofi
 module load craype-network-ucx
-module load cray-mpich-ucx/8.1.21
+module unload cray-mpich
+module load cray-mpich-ucx/8.1.26
 module load libfabric/1.12.1.2.2.1
 module unload cray-libsci
 module load cray-libsci/23.05.1.4
 
-module use /p/app/projects/NEPTUNE/spack-stack/spack-stack-1.8.0/envs/ue-gcc-10.3.0/install/modulefiles/Core
+module use /p/app/projects/NEPTUNE/spack-stack/spack-stack-1.9.0/envs/ue-gcc-10.3.0/install/modulefiles/Core
 module load stack-gcc/10.3.0
-module load stack-cray-mpich/8.1.21
+module load stack-cray-mpich/8.1.26
 module load stack-python/3.11.7
 ```
+For the NEPTUNE standalone environment (`ne-gcc-10.3.0`), substitute `ue-gcc-10.3.0` with `ne-gcc-10.3.0`.
 
 ### NAVY HPCMP Nautilus
 
