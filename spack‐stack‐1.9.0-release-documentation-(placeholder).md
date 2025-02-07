@@ -36,6 +36,7 @@ The following is a list of supplemental or "add-on" environments that are mainta
 
 | Environment name | Description                                             | Platforms         |
 | ---------------- | ------------------------------------------------------- | ----------------- |
+| ce-*             | Supports CYLC workflow (standalone environment)         | Nautilus, Narwhal |
 | gsi-addon-*      | Supports GSI and related applications                   |                   |
 | ne-*             | Supports NRL's NEPTUNE atmospheric model with xNRL      | Nautilus, Narwhal |
 | ufswm-*          | Supports UFS Weather Model with WCOSS2 package versions |                   |
@@ -44,22 +45,11 @@ The following is a list of supplemental or "add-on" environments that are mainta
 
 For general instructions for installing add-on environments that make use of the installations available on tier-1 platforms, see https://spack-stack.readthedocs.io/en/latest/AddingTestPackages.html.
 
-#### gsi-addon-*
-
-The add-on environment for GSI is maintained under the [gsi-addon-dev](https://github.com/JCSDA/spack-stack/tree/develop/configs/templates/gsi-addon-dev) template.
-
-#### ne-*
-
-The NEPTUNE standalone environment is not a chained environment and is installed independently from the standard unified environment. To install this environment, simply replace `unified-dev` in the `spack stack create env` call with `neptune-dev`, for example:
-```
-spack stack create env --name=ne-oneapi-2024.2.1 --site=nautilus --compiler=oneapi --template=neptune-dev
-```
-
 #### ce-*
 
 The CYLC standalone environment is not a chained environment and is installed independently from the standard unified environment. To install this environment, simply replace `unified-dev` in the `spack stack create env` call with `cylc-dev`, and use `gcc` (this environment will not compile with any other compiler at this time). For example:
 ```
-spack stack create env --name=ce-gcc-12.2.1 --site=nautilus --compiler=gcc --template=cylc-dev
+spack stack create env --name=ce-gcc-11.2.1 --site=nautilus --compiler=gcc --template=cylc-dev
 ```
 There are important differences in using the CYLC environment compared to all the other environments: For this environment, we do not use the spack-stack generated modulefiles, but instead take advantage of a spack environment _view_. This view is generated in `/full/path/to/ce-COMPILER-VERSION/view`. The recommended way of using `cylc` and encapsulate it entirely from any environment loaded in the `cylc` tasks is to generate a `cylc-wrapper` and either call the wrapper directly or alias it with `alias cylc=/path/to/cylc-wrapper`. An example `cylc-wrapper` is provided here, where it is assumed that `CYLC_INSTALL_PREFIX` points to the environment view.
 ```
@@ -70,6 +60,17 @@ There are important differences in using the CYLC environment compared to all th
 PATH=${CYLC_INSTALL_PREFIX}/bin:$PATH
 unset PYTHONPATH
 cylc "$@"
+```
+
+#### gsi-addon-*
+
+The add-on environment for GSI is maintained under the [gsi-addon-dev](https://github.com/JCSDA/spack-stack/tree/develop/configs/templates/gsi-addon-dev) template.
+
+#### ne-*
+
+The NEPTUNE standalone environment is not a chained environment and is installed independently from the standard unified environment. To install this environment, simply replace `unified-dev` in the `spack stack create env` call with `neptune-dev`, for example:
+```
+spack stack create env --name=ne-oneapi-2024.2.1 --site=nautilus --compiler=oneapi --template=neptune-dev
 ```
 
 #### ufswm-*
@@ -229,35 +230,48 @@ module load stack-python/3.11.7
 ```
 For the NEPTUNE standalone environment (`ne-gcc-10.3.0`), substitute `ue-gcc-10.3.0` with `ne-gcc-10.3.0`.
 
+A CYLC standalone environment is available with `gcc-10.3.0` and can be used as described earlier on this page. The environment view is:
+```
+/p/app/projects/NEPTUNE/spack-stack/spack-stack-1.9.0/envs/ce-gcc-10.3.0/view
+```
+ 
 ### NAVY HPCMP Nautilus
-
-**NEEDS UPDATING**
 
 The following is required for using spack to build and run software with any of the compilers below.
 ```
 module purge
 ```
-For Intel classic:
-```
-module use /p/app/projects/NEPTUNE/spack-stack/spack-stack-1.8.0/envs/ue-intel-2021.5.0/install/modulefiles/Core
-module load stack-intel/2021.5.0
-module load stack-openmpi/4.1.6
-module load stack-python/3.11.7
-```
-For GNU:
-```
-module use /p/app/projects/NEPTUNE/spack-stack/spack-stack-1.8.0/envs/ue-gcc-12.2.1/install/modulefiles/Core
-module load stack-gcc/12.2.1
-module load stack-openmpi/5.0.1
-module load stack-python/3.11.7
-```
-For Intel oneAPI (LLVM compilers with `ifort` instead of `ifx`):
+For Intel oneAPI (`icx`, `icpx`, `ifort`):
 ```
 module use /p/app/projects/NEPTUNE/spack-stack/oneapi-2024.2.1/modulefiles
-module use /p/app/projects/NEPTUNE/spack-stack/spack-stack-1.8.0/envs/ue-oneapi-2024.2.1/install/modulefiles/Core
+module use /p/app/projects/NEPTUNE/spack-stack/spack-stack-1.9.0/envs/ue-oneapi-2024.2.1/install/modulefiles/Core
 module load stack-oneapi/2024.2.1
 module load stack-intel-oneapi-mpi/2021.13
 module load stack-python/3.11.7
+```
+For the NEPTUNE standalone environment (`ne-oneapi-2024.2.1`), substitute `ue-oneapi-2024.2.1` with `ne-oneapi-2024.2.1`.
+
+For GNU:
+```
+module use /p/app/projects/NEPTUNE/spack-stack/spack-stack-1.9.0/envs/ue-gcc-11.2.1/install/modulefiles/Core
+module load stack-gcc/11.2.1
+module load stack-openmpi/5.0.1
+module load stack-python/3.11.7
+```
+For the NEPTUNE standalone environment (`ne-gcc-11.2.1`), substitute `ue-gcc-11.2.1` with `ne-gcc-11.2.1`.
+
+For Intel oneAPI with `ifx`, only the NEPTUNE standalone environment is available:
+```
+module use /p/app/projects/NEPTUNE/spack-stack/oneapi-2025.0.0/modulefiles
+module use /p/app/projects/NEPTUNE/spack-stack/spack-stack-1.9.0/envs/ne-oneapi-2025.0.0/install/modulefiles/Core
+module load stack-oneapi/2025.0.0
+module load stack-intel-oneapi-mpi/2021.14
+module load stack-python/3.11.7
+```
+
+A CYLC standalone environment is available with `gcc-11.2.1` and can be used as described earlier on this page. The environment view is:
+```
+/p/app/projects/NEPTUNE/spack-stack/spack-stack-1.9.0/envs/ce-gcc-11.2.1/view
 ```
 
 ### NCAR-Wyoming Derecho
