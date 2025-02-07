@@ -135,7 +135,7 @@ module load stack-openmpi/4.1.4
 module load stack-python/3.11.7
 ```
 
-### NASA Discover SCU16
+### NASA Discover SCU16 - TO REMOVE???
 
 **NEEDS UPDATING**
 
@@ -163,8 +163,6 @@ module load stack-python/3.11.7
 
 ### NASA Discover SCU17
 
-**NEEDS UPDATING**
-
 The following is required for using spack to build and run software with any of the compilers below.
 ```
 module purge
@@ -173,14 +171,14 @@ module use /discover/swdev/jcsda/spack-stack/scu17/modulefiles
 ```
 For Intel:
 ```
-module use /gpfsm/dswdev/jcsda/spack-stack/scu17/spack-stack-1.8.0/envs/ue-intel-2021.10.0/install/modulefiles/Core
+module use /gpfsm/dswdev/jcsda/spack-stack/scu17/spack-stack-1.9.0/envs/ue-intel-2021.10.0/install/modulefiles/Core
 module load stack-intel/2021.10.0
 module load stack-intel-oneapi-mpi/2021.10.0
 module load stack-python/3.11.7
 ```
 For GNU:
 ```
-module use /gpfsm/dswdev/jcsda/spack-stack/scu17/spack-stack-1.8.0/envs/ue-gcc-12.3.0/install/modulefiles/Core
+module use /gpfsm/dswdev/jcsda/spack-stack/scu17/spack-stack-1.9.0/envs/ue-gcc-12.3.0/install/modulefiles/Core
 module load stack-gcc/12.3.0
 module load stack-openmpi/4.1.6
 module load stack-python/3.11.7
