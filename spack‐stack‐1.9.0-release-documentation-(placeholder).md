@@ -55,6 +55,23 @@ The NEPTUNE standalone environment is not a chained environment and is installed
 spack stack create env --name=ne-oneapi-2024.2.1 --site=nautilus --compiler=oneapi --template=neptune-dev
 ```
 
+#### ce-*
+
+The CYLC standalone environment is not a chained environment and is installed independently from the standard unified environment. To install this environment, simply replace `unified-dev` in the `spack stack create env` call with `cylc-dev`, and use `gcc` (this environment will not compile with any other compiler at this time). For example:
+```
+spack stack create env --name=ce-gcc-12.2.1 --site=nautilus --compiler=gcc --template=cylc-dev
+```
+There are important differences in using the CYLC environment compared to all the other environments: For this environment, we do not use the spack-stack generated modulefiles, but instead take advantage of a spack environment _view_. This view is generated in `/full/path/to/ce-COMPILER-VERSION/view`. The recommended way of using `cylc` and encapsulate it entirely from any environment loaded in the `cylc` tasks is to generate a `cylc-wrapper` and either call the wrapper directly or alias it with `alias cylc=/path/to/cylc-wrapper`. An example `cylc-wrapper` is provided here, where it is assumed that `CYLC_INSTALL_PREFIX` points to the environment view.
+```
+#!/bin/bash
+
+[ -z ${CYLC_INSTALL_PREFIX} ] && echo "Environment variable CYLC_INSTALL_PREFIX not set!" && exit 1
+
+PATH=${CYLC_INSTALL_PREFIX}/bin:$PATH
+unset PYTHONPATH
+cylc "$@"
+```
+
 #### ufswm-*
 
 The [ufs-weather-model-static](https://github.com/JCSDA/spack-stack/tree/develop/configs/templates/ufs-weather-model-static) template is installed on several systems as a standalone (non-chained) environment that attempts to follow the package versions available on WCOSS2.
