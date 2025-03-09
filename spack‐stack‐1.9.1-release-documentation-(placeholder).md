@@ -1,8 +1,8 @@
-# Officially supported spack-stack 1.9.0 installations (tier 1)
+# Officially supported spack-stack 1.9.1 installations (tier 1)
 
-This is the documentation at the time the release was rolled out. For post-release updates, see https://github.com/JCSDA/spack-stack/wiki/Post%E2%80%90release-updates-for-spack%E2%80%90stack%E2%80%901.9.0.
+This is the documentation at the time the release was rolled out. For post-release updates, see [here](https://github.com/JCSDA/spack-stack/wiki/Post%E2%80%90release-updates-for-spack%E2%80%90stack%E2%80%901.9.1).
 
-Ready-to-use spack-stack 1.9.0 installations are available on the following, fully supported platforms. This version supports JEDI-Skylab, various UFS and related applications (UFS Weather Model, EMC Global Workflow, GSI, UFS Short Range Weather Application), and several NEPTUNE applications.
+Ready-to-use spack-stack 1.9.1 installations are available on the following, fully supported platforms. This version supports JEDI-Skylab, various UFS and related applications (UFS Weather Model, EMC Global Workflow, GSI, UFS Short Range Weather Application), and several NEPTUNE applications.
 
 In column *Compilers*, GCC refers to combinations of ``gcc/g++/gfortran``, Intel refers to ``icc/icpc/ifort``, oneAPI refers to ``icx/icpx/ifort``, and ``oneAPI-ifx`` refers to ``icx/icpx/ifx``.
 
@@ -27,7 +27,7 @@ In column *Compilers*, GCC refers to combinations of ``gcc/g++/gfortran``, Intel
 | NOAA (RDHPCS)       | RDHPCS Parallel Works | TBD                     | EPIC / JCSDA    |
 
 **To use one of the above installations** via the system default environment module system, follow the instructions in the individual sections below.
-For questions or problems, please consult the known issues (https://github.com/JCSDA/spack-stack/wiki/spack%E2%80%90stack%E2%80%901.9.0-release-documentation-(placeholder)#known-issues), the currently open [GitHub issues](https://github.com/jcsda/spack-stack/issues), and the [GitHub discussions](https://github.com/jcsda/spack-stack/discussions) first.
+For questions or problems, please consult the [known issues](https://github.com/JCSDA/spack-stack/wiki/spack%E2%80%90stack%E2%80%901.9.1-release-documentation-(placeholder)#known-issues), the currently open [GitHub issues](https://github.com/jcsda/spack-stack/issues), and the [GitHub discussions](https://github.com/jcsda/spack-stack/discussions) first.
 
 ## Supplemental environments
  
@@ -57,7 +57,6 @@ There are important differences in using the CYLC environment compared to all th
 [ -z ${CYLC_INSTALL_PREFIX} ] && echo "Environment variable CYLC_INSTALL_PREFIX not set!" && exit 1
 
 PATH=${CYLC_INSTALL_PREFIX}/bin:$PATH
-unset PYTHONPATH
 cylc "$@"
 ```
 
@@ -180,7 +179,7 @@ module load libfabric/1.12.1.2.2.1
 module unload cray-libsci
 module load cray-libsci/23.05.1.4
 
-prepend-path MODULEPATH /p/app/projects/NEPTUNE/spack-stack/spack-stack-1.9.0/envs/ue-oneapi-2024.2.0/install/modulefiles/Core
+prepend-path MODULEPATH /p/app/projects/NEPTUNE/spack-stack/spack-stack-1.9.1/envs/ue-oneapi-2024.2.0/install/modulefiles/Core
 module load stack-oneapi/2024.2.0
 module load stack-cray-mpich/8.1.26
 module load stack-python/3.11.7
@@ -201,7 +200,7 @@ module load libfabric/1.12.1.2.2.1
 module unload cray-libsci
 module load cray-libsci/23.05.1.4
 
-module use /p/app/projects/NEPTUNE/spack-stack/spack-stack-1.9.0/envs/ue-gcc-10.3.0/install/modulefiles/Core
+module use /p/app/projects/NEPTUNE/spack-stack/spack-stack-1.9.1/envs/ue-gcc-10.3.0/install/modulefiles/Core
 module load stack-gcc/10.3.0
 module load stack-cray-mpich/8.1.26
 module load stack-python/3.11.7
@@ -210,7 +209,7 @@ For the NEPTUNE standalone environment (`ne-gcc-10.3.0`), substitute `ue-gcc-10.
 
 A CYLC standalone environment is available with `gcc-10.3.0` and can be used as described earlier on this page. The environment view is:
 ```
-/p/app/projects/NEPTUNE/spack-stack/spack-stack-1.9.0/envs/ce-gcc-10.3.0/view
+/p/app/projects/NEPTUNE/spack-stack/spack-stack-1.9.1/envs/ce-gcc-10.3.0/view
 ```
  
 ### NAVY HPCMP Nautilus
@@ -222,7 +221,7 @@ module purge
 For Intel oneAPI (`icx`, `icpx`, `ifort`):
 ```
 module use /p/app/projects/NEPTUNE/spack-stack/oneapi-2024.2.1/modulefiles
-module use /p/app/projects/NEPTUNE/spack-stack/spack-stack-1.9.0/envs/ue-oneapi-2024.2.1/install/modulefiles/Core
+module use /p/app/projects/NEPTUNE/spack-stack/spack-stack-1.9.1/envs/ue-oneapi-2024.2.1/install/modulefiles/Core
 module load stack-oneapi/2024.2.1
 module load stack-intel-oneapi-mpi/2021.13
 module load stack-python/3.11.7
@@ -231,7 +230,7 @@ For the NEPTUNE standalone environment (`ne-oneapi-2024.2.1`), substitute `ue-on
 
 For GNU:
 ```
-module use /p/app/projects/NEPTUNE/spack-stack/spack-stack-1.9.0/envs/ue-gcc-11.2.1/install/modulefiles/Core
+module use /p/app/projects/NEPTUNE/spack-stack/spack-stack-1.9.1/envs/ue-gcc-11.2.1/install/modulefiles/Core
 module load stack-gcc/11.2.1
 module load stack-openmpi/5.0.1
 module load stack-python/3.11.7
@@ -241,7 +240,7 @@ For the NEPTUNE standalone environment (`ne-gcc-11.2.1`), substitute `ue-gcc-11.
 For Intel oneAPI with `ifx`, only the NEPTUNE standalone environment is available:
 ```
 module use /p/app/projects/NEPTUNE/spack-stack/oneapi-2025.0.0/modulefiles
-module use /p/app/projects/NEPTUNE/spack-stack/spack-stack-1.9.0/envs/ne-oneapi-2025.0.0/install/modulefiles/Core
+module use /p/app/projects/NEPTUNE/spack-stack/spack-stack-1.9.1/envs/ne-oneapi-2025.0.0/install/modulefiles/Core
 module load stack-oneapi/2025.0.0
 module load stack-intel-oneapi-mpi/2021.14
 module load stack-python/3.11.7
@@ -249,7 +248,7 @@ module load stack-python/3.11.7
 
 A CYLC standalone environment is available with `gcc-11.2.1` and can be used as described earlier on this page. The environment view is:
 ```
-/p/app/projects/NEPTUNE/spack-stack/spack-stack-1.9.0/envs/ce-gcc-11.2.1/view
+/p/app/projects/NEPTUNE/spack-stack/spack-stack-1.9.1/envs/ce-gcc-11.2.1/view
 ```
 
 ### NCAR-Wyoming Derecho
