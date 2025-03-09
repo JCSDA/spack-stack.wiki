@@ -2,7 +2,7 @@
 
 ## Release documentation
 
-The current release of spack-stack is 1.8.0 from October 2024. The next release of spack-stack-1.9.1 is planned for the end of February ~~the calendar year~~ January 2025.
+The current release of spack-stack is 1.8.0 from October 2024. The next release of spack-stack-1.9.1 is planned for the end of February ~~the calendar year~~ 2025.
 
 ### spack-stack-1.9.1 (placeholder)
 
