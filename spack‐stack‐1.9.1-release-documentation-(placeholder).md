@@ -12,7 +12,7 @@ In column *Compilers*, GCC refers to combinations of ``gcc/g++/gfortran``, Intel
 | MSU                 | Hercules              | TBD                     | EPIC / JCSDA    |
 | MSU                 | Orion                 | TBD                     | EPIC / JCSDA    |
 | NASA                | Discover SCU17        | GCC, oneAPI, intel      | JCSDA           |
-| NCAR-Wyoming        | Derecho               | TBD                     | EPIC / JCSDA    |
+| NCAR-Wyoming        | Derecho               | GCC, oneAPI             | EPIC / JCSDA    |
 | NOAA (NCEP)         | Acorn                 | TBD                     | NOAA-EMC        |
 | NOAA (RDHPCS)       | Gaea C5               | TBD                     | EPIC / NOAA-EMC |
 | NOAA (RDHPCS)       | Gaea C6               | TBD                     | EPIC / NOAA-EMC |
@@ -253,8 +253,6 @@ A CYLC standalone environment is available with `gcc-11.2.1` and can be used as 
 
 ### NCAR-Wyoming Derecho
 
-**NEEDS UPDATING**
-
 The following is required for using spack to build and run software with any of the compilers below.
 ```
 module purge
@@ -263,14 +261,17 @@ export LMOD_TMOD_FIND_FIRST=yes
 module load ncarenv/23.09
 module use /glade/work/epicufsrt/contrib/spack-stack/derecho/modulefiles
 ```
-For Intel (classic):
+For Intel LLVM (`icx`, `icpx`, `ifort`):
 ```
-module use /glade/work/epicufsrt/contrib/spack-stack/derecho/spack-stack-1.8.0/envs/ue-intel-2021.10.0/install/modulefiles/Core
-module load stack-intel/2021.10.0
-module load stack-cray-mpich/8.1.25
+module use /glade/work/epicufsrt/contrib/spack-stack/derecho/spack-stack-1.9.1/envs/ue-oneapi-2024.2.1/install/modulefiles/Core
+module load stack-oneapi/2024.2.1
+module load stack-cray-mpich/8.1.29
 module load stack-python/3.11.7
 ```
 For GNU:
+
+**WORK IN PROGRESS**
+
 ```
 module use /glade/work/epicufsrt/contrib/spack-stack/derecho/spack-stack-1.8.0/envs/ue-gcc-12.2.0/install/modulefiles/Core
 module load stack-gcc/12.2.0
