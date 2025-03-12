@@ -269,11 +269,8 @@ module load stack-cray-mpich/8.1.29
 module load stack-python/3.11.7
 ```
 For GNU:
-
-**WORK IN PROGRESS**
-
 ```
-module use /glade/work/epicufsrt/contrib/spack-stack/derecho/spack-stack-1.8.0/envs/ue-gcc-12.2.0/install/modulefiles/Core
+module use /glade/work/epicufsrt/contrib/spack-stack/derecho/spack-stack-1.9.1/envs/ue-gcc-12.2.0/install/modulefiles/Core
 module load stack-gcc/12.2.0
 module load stack-cray-mpich/8.1.25
 module load stack-python/3.11.7
