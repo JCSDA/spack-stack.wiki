@@ -4,6 +4,10 @@
 
 The current release of spack-stack is 1.9.1 from March 2025. The next release of spack-stack-2.0.0 is planned for June/July 2025.
 
+### List of packages and versions
+
+A complete list of packages and versions included in the unified environment for each release can be found [here](https://github.com/JCSDA/spack-stack/wiki/Package-versions).
+
 ### spack-stack-1.9.1
 
 General documentation for spack-stack-1.9.1 can be found on readthedocs at https://spack-stack.readthedocs.io/en/1.9.1.
