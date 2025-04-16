@@ -9,22 +9,22 @@ In column *Compilers*, GCC refers to combinations of ``gcc/g++/gfortran``, Intel
 | Organization        | System                | Compilers               | Maintainers     |
 | ------------------- | --------------------- | ----------------------- | --------------- |
 | **HPC platforms**   |                       |                         |                 |
-| MSU                 | Hercules              | TBD                     | EPIC / JCSDA    |
-| MSU                 | Orion                 | TBD                     | EPIC / JCSDA    |
+| MSU                 | Hercules              | GCC, oneAPI             | EPIC / JCSDA    |
+| MSU                 | Orion                 | oneAPI                  | EPIC / JCSDA    |
 | NASA                | Discover SCU17        | GCC, oneAPI, intel      | JCSDA           |
 | NCAR-Wyoming        | Derecho               | GCC, oneAPI             | EPIC / JCSDA    |
 | NOAA (NCEP)         | Acorn                 | TBD                     | NOAA-EMC        |
-| NOAA (RDHPCS)       | Gaea C5               | TBD                     | EPIC / NOAA-EMC |
-| NOAA (RDHPCS)       | Gaea C6               | TBD                     | EPIC / NOAA-EMC |
+| NOAA (RDHPCS)       | Gaea C5               | none                    | EPIC / NOAA-EMC |
+| NOAA (RDHPCS)       | Gaea C6               | Intel                   | EPIC / NOAA-EMC |
 | NOAA (RDHPCS)       | Hera                  | TBD                     | EPIC / NOAA-EMC |
-| NOAA (RDHPCS)       | Jet                   | TBD                     | EPIC / NOAA-EMC |
+| NOAA (RDHPCS)       | Jet                   | none                    | EPIC / NOAA-EMC |
 | U.S. Navy (HPCMP)   | Narwhal               | GCC, oneAPI             | NRL             |
 | U.S. Navy (HPCMP)   | Nautilus              | GCC, oneAPI, oneAPI-ifx | NRL             |
 | Univ. of Wisconsin  | S4                    | TBD                     | JCSDA           |
 | **Cloud platforms** |                       |                         |                 |
 | Amazon Web Services | AMI Red Hat 8         | TBD                     | JCSDA           |
 | Amazon Web Services | Parallelcluster JCSDA | TBD                     | JCSDA           |
-| NOAA (RDHPCS)       | RDHPCS Parallel Works | TBD                     | EPIC / JCSDA    |
+| NOAA (RDHPCS)       | RDHPCS Parallel Works | oneAPI                  | EPIC / JCSDA    |
 
 **To use one of the above installations** via the system default environment module system, follow the instructions in the individual sections below.
 For questions or problems, please consult the [known issues](https://github.com/JCSDA/spack-stack/wiki/spack%E2%80%90stack%E2%80%901.9.1-release-documentation-(placeholder)#known-issues), the currently open [GitHub issues](https://github.com/jcsda/spack-stack/issues), and the [GitHub discussions](https://github.com/jcsda/spack-stack/discussions) first.
