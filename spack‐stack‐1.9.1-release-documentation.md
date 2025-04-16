@@ -95,6 +95,7 @@ module load stack-python/3.11.7
 # instead of the spack-managed udunits package.
 export LMOD_TMOD_FIND_FIRST=yes
 module use /apps/contrib/spack-stack/spack-stack-1.9.1/envs/ue-oneapi-2024.1.0/install/modulefiles/oneapi/2024.2.1
+module load udunits/2.2.28
 ```
 
 ### MSU Hercules
