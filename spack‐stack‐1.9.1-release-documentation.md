@@ -85,6 +85,7 @@ module purge
 ```
 For Intel oneAPI (`icx`, `icpx`, `ifort`):
 ```
+module load spack-managed-x86-64_v3/v1.0
 module use /apps/contrib/spack-stack/spack-stack-1.9.1/envs/ue-oneapi-2024.1.0/install/modulefiles/Core
 module load stack-oneapi/2024.2.1
 module load stack-intel-oneapi-mpi/2021.13
@@ -104,6 +105,7 @@ module purge
 ```
 For Intel oneAPI (`icx`, `icpx`, `ifort`):
 ```
+module load spack-managed-x86-64_v3/v1.0
 module use /apps/contrib/spack-stack/spack-stack-1.9.1/envs/ue-oneapi-2024.1.0/install/modulefiles/Core
 module load stack-oneapi/2024.2.1
 module load stack-intel-oneapi-mpi/2021.13
@@ -279,7 +281,9 @@ module unload gnu
 
 ### NOAA RDHPCS Gaea - C5
 
-**NEEDS UPDATING**
+spack-stack v1.9.1 will not be installed on Gaea - c5; the most recent version is v1.8.0
+
+Support for spack-stack on Gaea - c5 ended February 2025.
 
 The following is required for using spack to build and run software with the compiler below. Don't use ``module purge`` on Gaea - C5!
 
@@ -293,15 +297,13 @@ module load stack-python/3.11.7
 
 ### NOAA RDHPCS Gaea - C6
 
-**NEEDS UPDATING**
-
 The following is required for using spack to build and run software with the compiler below. Don't use ``module purge`` on Gaea - C6!
 
 For Intel classic:
 ```
-module use /ncrc/proj/epic/spack-stack/c6/spack-stack-1.8.0/envs/ue-intel-2021.10.0/install/modulefiles/Core
+module use /ncrc/proj/epic/c6/spack-stack/spack-stack-1.9.1/envs/ue-intel-2023.2.0/install/modulefiles/Core
 module load stack-intel/2023.2.0
-module load stack-cray-mpich/8.1.29
+module load stack-cray-mpich/8.1.30
 module load stack-python/3.11.7
 ```
 
@@ -328,7 +330,9 @@ module load stack-python/3.11.7
 
 ### NOAA RDHPCS Jet
 
-**NEEDS UPDATING**
+spack-stack v1.9.1 will not be installed on Jet; the most recent version is v1.8.0
+
+Support for spack-stack on Jet ended February 2025.
 
 The following is required for using spack to build and run software with any of the compilers below.
 ```
