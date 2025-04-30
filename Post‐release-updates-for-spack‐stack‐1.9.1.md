@@ -15,6 +15,7 @@ module purge
 For Intel oneAPI (`icx`, `icpx`, `ifort`):
 ```
 module use /apps/contrib/spack-stack/spack-stack-1.9.1/envs/ue-oneapi-2024.1.0/install/modulefiles/Core
+module use /apps/contrib/spack-stack/spack-stack-1.9.1/envs/ue-oneapi-2024.1.0/install/modulefiles/gcc/12.2.0
 module load stack-oneapi/2024.2.1
 module load stack-intel-oneapi-mpi/2021.13
 module load stack-python/3.11.7
@@ -28,8 +29,8 @@ module purge
 ```
 For Intel oneAPI (`icx`, `icpx`, `ifort`):
 ```
-module load spack-managed-x86-64_v3/v1.0
 module use /apps/contrib/spack-stack/spack-stack-1.9.1/envs/ue-oneapi-2024.1.0/install/modulefiles/Core
+module use /apps/contrib/spack-stack/spack-stack-1.9.1/envs/ue-oneapi-2024.1.0/install/modulefiles/gcc/12.2.0
 module load stack-oneapi/2024.2.1
 module load stack-intel-oneapi-mpi/2021.13
 module load stack-python/3.11.7
