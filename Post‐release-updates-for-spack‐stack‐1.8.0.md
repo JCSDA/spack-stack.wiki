@@ -42,3 +42,18 @@ This page provides updates for the spack-stack-1.8.0 release that are not includ
    make -j8
    ...
    ```
+2. spack-stack-1.8.0 (and earlier installations)
+   As of 4/28/25 (when this PR was merged: https://github.com/JCSDA-internal/ioda/pull/1300) there is an issue with building the current develop branches of jedi-bundle where the CMake configuration gets confused about the bufr-query version.
+   - spack-stack-1.8.0 contains version 0.0.2 of the bufr-query package
+   - Version 0.0.2 of the bufr-query library unfortunately specifies version 2.8.0 in its cmake project command
+   - With the merging of IODA PR1300, the find_package command for bufr-query added 0.0.4 as its required version
+      - Prior to IODA PR1300, the find_package command for bufr-query did not specify a version
+
+   The bufr-query version 0.0.4 library is indeed required for the develop branch in IODA to compile correctly, but unfortunately in spack-stack-1.8.0 the cmake configuration thinks the available bufr-query version is 2.8.0 (instead of 0.0.2), the bufr-query package is accepted, and the subsequent build fails because the bufr-query library is not compatible.
+   The effort to go around and patch all of the spack-stack-1.8.0 installations is quite large so it was decided to instead workaround this issue (when you don't require the BUFR backend) by simply doing a
+
+   ```module unload bufr-query```
+
+   command before building jedi-bundle. (NOAA-EMC has a way to deal with this in their environments to enable the BUFR backend.)
+
+   This issue has been repaired for spack-stack-1.9.0 and newer versions moving forward.
