@@ -123,7 +123,7 @@ The versions listed here are taken from one specific platform and compiler for e
 |  wget                            |  1.20.3                        |
 |  wgrib2                          |  3.6.0                         |
 |  wrf-io                          |  1.2.0                         |
-|  zlib                            |  1.2.11                        |
+|  zlib                            |  1.2.13                        |
 
 _Versions taken from narwhal.navydsrc.hpc.mil:/p/app/projects/NEPTUNE/spack-stack/spack-stack-1.9.1/envs/ue-oneapi-2024.2.0_
 
