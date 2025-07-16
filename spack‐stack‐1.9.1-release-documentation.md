@@ -12,6 +12,7 @@ In column *Compilers*, GCC refers to combinations of ``gcc/g++/gfortran``, Intel
 | MSU                 | Hercules              | GCC, oneAPI             | EPIC / JCSDA    |
 | MSU                 | Orion                 | oneAPI                  | EPIC / JCSDA    |
 | NASA                | Discover SCU17        | GCC, oneAPI, intel      | JCSDA           |
+| NASA                | NAS                   | GCC, oneAPI.            | GMAO            |
 | NCAR-Wyoming        | Derecho               | GCC, oneAPI             | EPIC / JCSDA    |
 | NOAA (NCEP)         | Acorn                 | TBD                     | NOAA-EMC        |
 | NOAA (RDHPCS)       | Gaea C5               | none                    | EPIC / NOAA-EMC |
@@ -147,6 +148,28 @@ For Intel oneAPI (`icx`, `icpx`, `ifort`):
 module use /gpfsm/dswdev/jcsda/spack-stack/scu17/spack-stack-1.9.0/envs/ue-oneapi-2024.2.0/install/modulefiles/Core
 module load stack-oneapi/2024.2.0
 module load stack-intel-oneapi-mpi/2021.13
+module load stack-python/3.11.7
+```
+
+### NASA NAS
+
+The following is required for using spack to build and run software with any of the compilers below.
+```
+module purge
+module use /nobackup/gmao_SIteam/modulefiles
+```
+For GNU:
+```
+module use /nobackup/gmao_SIteam/spack-stack/spack-stack-1.9.1/envs/ue-gcc-12.3.0/install/modulefiles/Core
+module load stack-gcc/12.3.0
+module load stack-openmpi/4.1.8
+module load stack-python/3.11.7
+```
+For Intel oneAPI (`icx`, `icpx`, `ifort`):
+```
+module use /nobackup/gmao_SIteam/spack-stack/spack-stack-1.9.1/envs/ue-oneapi-2024.2.0/install/modulefiles/Core
+module load stack-oneapi/2024.2.0
+module load stack-mpt/2.3.0
 module load stack-python/3.11.7
 ```
 
