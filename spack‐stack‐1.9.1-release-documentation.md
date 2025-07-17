@@ -169,7 +169,7 @@ For Intel oneAPI (`icx`, `icpx`, `ifort`):
 ```
 module use /nobackup/gmao_SIteam/spack-stack/spack-stack-1.9.1/envs/ue-oneapi-2024.2.0/install/modulefiles/Core
 module load stack-oneapi/2024.2.0
-module load stack-mpt/2.3.0
+module load stack-mpt/2.30
 module load stack-python/3.11.7
 ```
 
