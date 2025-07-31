@@ -1,6 +1,6 @@
 The versions listed here are taken from one specific platform and compiler for each release (see footnote at the end of the table). Versions for key packages (NetCDF, ESMF, ...) should be consistent across systems, but lower-level packages (e.g., bison) and certain "providers" (packages supplying a specific capability, such as blas, lapack, zlib-api, ...) may vary across systems due to the use. In rare cases, some packages may also differ depending on the compiler.
 
-# spack-stack-1.9.1
+# spack-stack-1.9.2
 |  Package name                    |  Version                       |
 |  ---                             |  ---                           |
 |  awscli-v2                       |  2.15.53                       |
@@ -16,7 +16,7 @@ The versions listed here are taken from one specific platform and compiler for e
 |  crtm                            |  v2.4.1-jedi                   |
 |  crtm                            |  2.4.0.1                       |
 |  crtm                            |  3.1.1-build1                  |
-|  curl                            |  8.10.1                        |
+|  curl                            |  8.1.2                         |
 |  ecbuild                         |  3.7.2                         |
 |  eccodes                         |  2.33.0                        |
 |  ecflow                          |  5.11.4                        |
@@ -36,22 +36,22 @@ The versions listed here are taken from one specific platform and compiler for e
 |  gfsio                           |  1.4.2                         |
 |  gftl-shared                     |  1.9.0                         |
 |  gh                              |  2.58.0                        |
-|  git                             |  2.26.2                        |
-|  git-lfs                         |  2.10.0                        |
+|  git                             |  2.41.0                        |
+|  git-lfs                         |  3.3.0                         |
 |  grib-util                       |  1.4.0                         |
 |  gsi-ncdiag                      |  1.1.2                         |
 |  gsibec                          |  1.2.1                         |
 |  gsl-lite                        |  0.37.0                        |
 |  hdf                             |  4.2.15                        |
 |  hdf5                            |  1.14.3                        |
-|  intel-oneapi-mkl                |  2024.2                        |
+|  intel-oneapi-mkl                |  2024.2.2                      |
 |  ip                              |  5.1.0                         |
 |  jasper                          |  2.0.32                        |
 |  jedi-cmake                      |  1.4.0                         |
 |  landsfcutil                     |  2.4.2                         |
 |  libyaml                         |  0.2.5                         |
 |  mapl                            |  2.53.0                        |
-|  mapl                            |  2.53.0                        |
+|  mapl                            |  2.53.4                        |
 |  mct                             |  2.11.0                        |
 |  mepo                            |  2.1.0                         |
 |  met                             |  11.1.1                        |
@@ -123,9 +123,9 @@ The versions listed here are taken from one specific platform and compiler for e
 |  wget                            |  1.20.3                        |
 |  wgrib2                          |  3.6.0                         |
 |  wrf-io                          |  1.2.0                         |
-|  zlib                            |  1.2.13                        |
+|  zlib                            |  1.2.11                        |
 
-_Versions taken from narwhal.navydsrc.hpc.mil:/p/app/projects/NEPTUNE/spack-stack/spack-stack-1.9.1/envs/ue-oneapi-2024.2.0_
+_Versions taken from <SITE>:/glade/work/epicufsrt/contrib/spack-stack/derecho/spack-stack-1.9.2/envs/ue-oneapi-2024.2.1_
 
 # spack-stack-1.8.0
 |  Package name                    |  Version                       |
