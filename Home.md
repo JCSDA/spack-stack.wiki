@@ -12,9 +12,9 @@ A complete list of packages and versions included in the unified environment for
 
 General documentation for spack-stack-1.9.2 can be found on readthedocs at https://spack-stack.readthedocs.io/en/1.9.2.
 
-Further information, such as site-specific commands to load the spack-stack-1.9.2 environments on fully supported tier-1 platforms, is available [here](https://github.com/JCSDA/spack-stack/wiki/spack%E2%80%90stack%E2%80%901.9.2-release-documentation).
+Further information, such as site-specific commands to load the spack-stack-1.9.2 environments on fully supported tier-1 platforms, is available [here-for-now-this-is-1.9.1](https://github.com/JCSDA/spack-stack/wiki/spack%E2%80%90stack%E2%80%901.9.1-release-documentation).
 
-[Post-release updates for spack-stack-1.9.2](https://github.com/JCSDA/spack-stack/wiki/Post%E2%80%90release-updates-for-spack%E2%80%90stack%E2%80%901.9.2)
+[Post-release updates for spack-stack-1.9.2-for-now-1.9.1](https://github.com/JCSDA/spack-stack/wiki/Post%E2%80%90release-updates-for-spack%E2%80%90stack%E2%80%901.9.1)
 
 ### spack-stack-1.8.0
 
