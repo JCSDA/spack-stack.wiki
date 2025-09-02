@@ -14,7 +14,7 @@ General documentation for spack-stack-1.9.3 can be found on readthedocs at https
 
 Further information, such as site-specific commands to load the spack-stack-1.9.3 environments on fully supported tier-1 platforms, is available [here](https://github.com/JCSDA/spack-stack/wiki/spack%E2%80%90stack%E2%80%901.9.3-release-documentation).
 
-[Post-release updates for spack-stack-1.9.2-for-now-1.9.1](https://github.com/JCSDA/spack-stack/wiki/Post%E2%80%90release-updates-for-spack%E2%80%90stack%E2%80%901.9.1)
+[Post-release updates for spack-stack-1.9.3](https://github.com/JCSDA/spack-stack/wiki/Post%E2%80%90release-updates-for-spack%E2%80%90stack%E2%80%901.9.3)
 
 ### spack-stack-1.8.0
 
