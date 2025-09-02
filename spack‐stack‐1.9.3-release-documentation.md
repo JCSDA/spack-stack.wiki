@@ -161,8 +161,6 @@ module load stack-python/3.11.7
 
 ### NASA NAS
 
-**NEEDS UPDATING**
-
 The following is required for using spack to build and run software with any of the compilers below.
 ```
 module purge
@@ -170,14 +168,14 @@ module use /nobackup/gmao_SIteam/modulefiles
 ```
 For GNU:
 ```
-module use /nobackup/gmao_SIteam/spack-stack/spack-stack-1.9.1/envs/ue-gcc-12.3.0/install/modulefiles/Core
+module use /nobackup/gmao_SIteam/spack-stack/spack-stack-1.9.3/envs/ue-gcc-12.3.0/install/modulefiles/Core
 module load stack-gcc/12.3.0
 module load stack-openmpi/4.1.8
 module load stack-python/3.11.7
 ```
 For Intel oneAPI (`icx`, `icpx`, `ifort`):
 ```
-module use /nobackup/gmao_SIteam/spack-stack/spack-stack-1.9.1/envs/ue-oneapi-2024.2.0/install/modulefiles/Core
+module use /nobackup/gmao_SIteam/spack-stack/spack-stack-1.9.3/envs/ue-oneapi-2024.2.0/install/modulefiles/Core
 module load stack-oneapi/2024.2.0
 module load stack-mpt/2.30
 module load stack-python/3.11.7
