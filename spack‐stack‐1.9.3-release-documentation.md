@@ -180,6 +180,13 @@ module load stack-python/3.11.7
 
 ### NAVY HPCMP Narwhal
 
+**MISSING - WORK IN PROGRESS**
+
+
+### NAVY HPCMP Narwhal
+
+**NEEDS UPDATING**
+
 The following is required for using spack to build and run software with Intel oneAPI. Don't use ``module purge`` on Narwhal!
 ```
 module unload PrgEnv-cray
@@ -228,6 +235,8 @@ A CYLC standalone environment is available with `gcc-10.3.0` and can be used as 
 ```
  
 ### NAVY HPCMP Nautilus
+
+**NEEDS UPDATING**
 
 The following is required for using spack to build and run software with any of the compilers below.
 ```
