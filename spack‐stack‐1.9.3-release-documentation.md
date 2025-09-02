@@ -16,13 +16,11 @@ In column *Compilers*, GCC refers to combinations of ``gcc/g++/gfortran``, Intel
 | MSU                 | Hercules              | GCC, oneAPI             | EPIC / JCSDA    |
 | MSU                 | Orion                 | oneAPI                  | EPIC / JCSDA    |
 | NASA                | Discover SCU17        | GCC, oneAPI, intel      | JCSDA           |
-| NASA                | NAS                   | GCC, oneAPI.            | GMAO            |
+| NASA                | NAS                   | GCC, oneAPI             | GMAO            |
 | NCAR-Wyoming        | Derecho               | GCC, oneAPI             | EPIC / JCSDA    |
 | NOAA (NCEP)         | Acorn                 | TBD                     | NOAA-EMC        |
-| NOAA (RDHPCS)       | Gaea C5               | none                    | EPIC / NOAA-EMC |
 | NOAA (RDHPCS)       | Gaea C6               | Intel                   | EPIC / NOAA-EMC |
 | NOAA (RDHPCS)       | Hera                  | TBD                     | EPIC / NOAA-EMC |
-| NOAA (RDHPCS)       | Jet                   | none                    | EPIC / NOAA-EMC |
 | U.S. Navy (HPCMP)   | Blueback              | GCC, oneAPI, oneAPI-ifx | NRL             |
 | U.S. Navy (HPCMP)   | Narwhal               | GCC, oneAPI             | NRL             |
 | U.S. Navy (HPCMP)   | Nautilus              | GCC, oneAPI, oneAPI-ifx | NRL             |
@@ -85,6 +83,8 @@ The [ufs-weather-model-static](https://github.com/JCSDA/spack-stack/tree/develop
 
 ### MSU Orion
 
+**NEEDS UPDATING**
+
 The following is required for using spack to build and run software with any of the compilers below.
 ```
 module purge
@@ -105,6 +105,8 @@ module load udunits/2.2.28
 ```
 
 ### MSU Hercules
+
+**NEEDS UPDATING**
 
 The following is required for using spack to build and run software with any of the compilers below.
 ```
@@ -127,6 +129,8 @@ module load stack-python/3.11.7
 ```
 
 ### NASA Discover SCU17
+
+**NEEDS UPDATING**
 
 The following is required for using spack to build and run software with any of the compilers below.
 ```
@@ -158,6 +162,8 @@ module load stack-python/3.11.7
 
 ### NASA NAS
 
+**NEEDS UPDATING**
+
 The following is required for using spack to build and run software with any of the compilers below.
 ```
 module purge
@@ -181,7 +187,6 @@ module load stack-python/3.11.7
 ### NAVY HPCMP Narwhal
 
 **MISSING - WORK IN PROGRESS**
-
 
 ### NAVY HPCMP Narwhal
 
@@ -277,6 +282,8 @@ A CYLC standalone environment is available with `gcc-11.2.1` and can be used as 
 
 ### NCAR-Wyoming Derecho
 
+**NEEDS UPDATING**
+
 The following is required for using spack to build and run software with any of the compilers below.
 ```
 module purge
@@ -302,6 +309,8 @@ module load stack-python/3.11.7
 
 ### NOAA Parallel Works (AWS, Azure, Gcloud)
 
+**NEEDS UPDATING**
+
 The following is required for using spack to build and run software with the compiler below.
 ```
 module purge
@@ -319,21 +328,11 @@ module unload gnu
 
 ### NOAA RDHPCS Gaea - C5
 
-spack-stack v1.9.1 will not be installed on Gaea - c5; the most recent version is v1.8.0
-
-Support for spack-stack on Gaea - c5 ended February 2025.
-
-The following is required for using spack to build and run software with the compiler below. Don't use ``module purge`` on Gaea - C5!
-
-For Intel classic:
-```
-module use /ncrc/proj/epic/spack-stack/spack-stack-1.8.0/envs/ue-intel-2021.10.0/install/modulefiles/Core
-module load stack-intel/2023.2.0
-module load stack-cray-mpich/8.1.28
-module load stack-python/3.11.7
-```
+Support for spack-stack on Gaea C5 ended February 2025. spack-stack-1.9.3 will not be installed on C5; the most recent version is spack-stack-1.8.0.
 
 ### NOAA RDHPCS Gaea - C6
+
+**NEEDS UPDATING**
 
 The following is required for using spack to build and run software with the compiler below. Don't use ``module purge`` on Gaea - C6!
 
@@ -346,6 +345,8 @@ module load stack-python/3.11.7
 ```
 
 ### NOAA RDHPCS Hera
+
+**NEEDS UPDATING**
 
 The following is required for using spack to build and run software with any of the compilers below.
 ```
@@ -368,31 +369,11 @@ module load stack-python/3.11.7
 
 ### NOAA RDHPCS Jet
 
-spack-stack v1.9.1 will not be installed on Jet; the most recent version is v1.8.0
-
-Support for spack-stack on Jet ended February 2025.
-
-The following is required for using spack to build and run software with any of the compilers below.
-```
-module purge
-```
-For Intel (classic):
-```
-module use /contrib/spack-stack/spack-stack-1.8.0/envs/ue-intel-2021.5.0/install/modulefiles/Core
-module load stack-intel/2021.5.0
-module load stack-intel-oneapi-mpi/2021.5.1
-module load stack-python/3.11.7
-```
-For GNU:
-```
-module use /contrib/spack-stack/spack-stack-1.8.0/envs/ue-gcc-9.2.0/install/modulefiles/Core
-module load stack-gcc/9.2.0
-module load stack-openmpi/4.1.6
-module load stack-python/3.11.7
-```
+Support for spack-stack on Jet ended February 2025. spack-stack-1.9.3 will not be installed on Jet; the most recent version is spack-stack-1.8.0.
 
 ### NOAA NCEP Acorn
 
+**NEEDS UPDATING**
 
 When installing packages with spack-stack, to avoid various issues, avoid the system Python (3.6) and use:
 ```
