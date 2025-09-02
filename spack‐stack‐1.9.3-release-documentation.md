@@ -21,7 +21,6 @@ In column *Compilers*, GCC refers to combinations of ``gcc/g++/gfortran``, Intel
 | NOAA (NCEP)         | Acorn                 | TBD                     | NOAA-EMC        |
 | NOAA (RDHPCS)       | Gaea C6               | Intel                   | EPIC / NOAA-EMC |
 | NOAA (RDHPCS)       | Hera                  | TBD                     | EPIC / NOAA-EMC |
-| U.S. Navy (HPCMP)   | Blueback              | GCC, oneAPI, oneAPI-ifx | NRL             |
 | U.S. Navy (HPCMP)   | Narwhal               | GCC, oneAPI             | NRL             |
 | U.S. Navy (HPCMP)   | Nautilus              | GCC, oneAPI, oneAPI-ifx | NRL             |
 | Univ. of Wisconsin  | S4                    | TBD                     | JCSDA           |
@@ -39,9 +38,9 @@ The following is a list of supplemental or "add-on" environments that are mainta
 
 | Environment name | Description                                             | Platforms                   |
 | ---------------- | ------------------------------------------------------- | --------------------------- |
-| ce-*             | Supports CYLC workflow (standalone environment)         | Nautilus, Narwhal, Blueback |
+| ce-*             | Supports CYLC workflow (standalone environment)         | Nautilus, Narwhal           |
 | gsi-addon-*      | Supports GSI and related applications                   |                             |
-| ne-*             | Supports NRL's NEPTUNE atmospheric model with xNRL      | Nautilus, Narwhal, Blueback |
+| ne-*             | Supports NRL's NEPTUNE atmospheric model with xNRL      | Nautilus, Narwhal           |
 | ufswm-*          | Supports UFS Weather Model with WCOSS2 package versions |                             |
 
 ### Install instructions for supplemental environments
@@ -183,10 +182,6 @@ module load stack-oneapi/2024.2.0
 module load stack-mpt/2.30
 module load stack-python/3.11.7
 ```
-
-### NAVY HPCMP Narwhal
-
-**MISSING - WORK IN PROGRESS**
 
 ### NAVY HPCMP Narwhal
 
