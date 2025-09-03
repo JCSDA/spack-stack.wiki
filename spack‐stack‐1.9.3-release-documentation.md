@@ -259,7 +259,7 @@ For the NEPTUNE standalone environment (`ne-gcc-11.2.1`), substitute `ue-gcc-11.
 
 A CYLC standalone environment is available with `gcc-11.2.1` and can be used as described earlier on this page. The environment view is:
 ```
-/p/app/projects/NEPTUNE/spack-stack/spack-stack-1.9.1/envs/ce-gcc-11.2.1/view
+/p/app/projects/NEPTUNE/spack-stack/spack-stack-1.9.3/envs/ce-gcc-11.2.1/view
 ```
 
 ### NCAR-Wyoming Derecho
