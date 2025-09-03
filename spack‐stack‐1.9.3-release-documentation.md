@@ -22,7 +22,7 @@ In column *Compilers*, GCC refers to combinations of ``gcc/g++/gfortran``, Intel
 | NOAA (RDHPCS)       | Gaea C6               | Intel                   | EPIC / NOAA-EMC |
 | NOAA (RDHPCS)       | Hera                  | TBD                     | EPIC / NOAA-EMC |
 | U.S. Navy (HPCMP)   | Narwhal               | GCC, oneAPI             | NRL             |
-| U.S. Navy (HPCMP)   | Nautilus              | GCC, oneAPI, oneAPI-ifx | NRL             |
+| U.S. Navy (HPCMP)   | Nautilus              | GCC, oneAPI             | NRL             |
 | Univ. of Wisconsin  | S4                    | TBD                     | JCSDA           |
 | **Cloud platforms** |                       |                         |                 |
 | Amazon Web Services | AMI Red Hat 8         | TBD                     | JCSDA           |
@@ -234,8 +234,6 @@ A CYLC standalone environment is available with `gcc-10.3.0` and can be used as 
  
 ### NAVY HPCMP Nautilus
 
-**NEEDS UPDATING**
-
 The following is required for using spack to build and run software with any of the compilers below.
 ```
 module purge
@@ -243,7 +241,7 @@ module purge
 For Intel oneAPI (`icx`, `icpx`, `ifort`):
 ```
 module use /p/app/projects/NEPTUNE/spack-stack/oneapi-2024.2.1/modulefiles
-module use /p/app/projects/NEPTUNE/spack-stack/spack-stack-1.9.1/envs/ue-oneapi-2024.2.1/install/modulefiles/Core
+module use /p/app/projects/NEPTUNE/spack-stack/spack-stack-1.9.3/envs/ue-oneapi-2024.2.1/install/modulefiles/Core
 module load stack-oneapi/2024.2.1
 module load stack-intel-oneapi-mpi/2021.13
 module load stack-python/3.11.7
@@ -252,21 +250,12 @@ For the NEPTUNE standalone environment (`ne-oneapi-2024.2.1`), substitute `ue-on
 
 For GNU:
 ```
-module use /p/app/projects/NEPTUNE/spack-stack/spack-stack-1.9.1/envs/ue-gcc-11.2.1/install/modulefiles/Core
+module use /p/app/projects/NEPTUNE/spack-stack/spack-stack-1.9.3/envs/ue-gcc-11.2.1/install/modulefiles/Core
 module load stack-gcc/11.2.1
 module load stack-openmpi/5.0.1
 module load stack-python/3.11.7
 ```
 For the NEPTUNE standalone environment (`ne-gcc-11.2.1`), substitute `ue-gcc-11.2.1` with `ne-gcc-11.2.1`.
-
-For Intel oneAPI with `ifx`, only the NEPTUNE standalone environment is available:
-```
-module use /p/app/projects/NEPTUNE/spack-stack/oneapi-2025.0.0/modulefiles
-module use /p/app/projects/NEPTUNE/spack-stack/spack-stack-1.9.1/envs/ne-oneapi-2025.0.0/install/modulefiles/Core
-module load stack-oneapi/2025.0.0
-module load stack-intel-oneapi-mpi/2021.14
-module load stack-python/3.11.7
-```
 
 A CYLC standalone environment is available with `gcc-11.2.1` and can be used as described earlier on this page. The environment view is:
 ```
