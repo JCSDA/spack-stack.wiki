@@ -2,6 +2,10 @@
 
 This page is currently being updated. The information below may not be valid or incomplete. Please check back later.
 
+# Preamble
+
+Make sure to check the [Known Issues]((#known-issues) section at the bottom of this page.
+
 # Officially supported spack-stack 1.9.3 installations (tier 1)
 
 This is the documentation at the time the release was rolled out. For post-release updates, see [here](https://github.com/JCSDA/spack-stack/wiki/Post%E2%80%90release-updates-for-spack%E2%80%90stack%E2%80%901.9.3).
@@ -393,4 +397,37 @@ module load stack-python/3.11.7
 
 ## Known issues
 
-None at this time.
+### met@12.0.1 build errors with older versions of gcc
+
+The updated version of `met@12.0.1` doesn't build with older versions of `gcc`, for example `gcc@10.3.0`. The error is:
+```
+In file included from /opt/cray/pe/gcc/10.3.0/snos/include/g++/cerrno:42,
+                 from /opt/cray/pe/gcc/10.3.0/snos/include/g++/ext/string_conversions.h:44,
+                 from /opt/cray/pe/gcc/10.3.0/snos/include/g++/bits/basic_string.h:6545,
+                 from /opt/cray/pe/gcc/10.3.0/snos/include/g++/string:55,
+                 from /opt/cray/pe/gcc/10.3.0/snos/include/g++/bits/locale_classes.h:40,
+                 from /opt/cray/pe/gcc/10.3.0/snos/include/g++/bits/ios_base.h:41,
+                 from /opt/cray/pe/gcc/10.3.0/snos/include/g++/ios:42,
+                 from /opt/cray/pe/gcc/10.3.0/snos/include/g++/ostream:38,
+                 from /opt/cray/pe/gcc/10.3.0/snos/include/g++/iostream:39,
+                 from temp_file.cc:12:
+temp_file.cc: In function 'void remove_temp_file(ConcatString)':
+temp_file.cc:68:8: error: local external declaration 'int* __errno_location()' [-fpermissive]
+   68 |    int errno;
+      |        ^~~~~
+/usr/include/errno.h:37:13: note: does not match previous declaration 'int* __errno_location()'
+   37 | extern int *__errno_location (void) __THROW __attribute_const__;
+      |             ^~~~~~~~~~~~~~~~
+make[4]: *** [Makefile:673: libvx_config_a-temp_file.o] Error 1
+```
+The offending code is already fixed upstream in `met@12.1.0`. To fix this build error, allow spack to install all other packages of the unified environment using the usual commands, then follow this procedure:
+```
+spack clean -a
+spack stage met
+# edit cache/build_stage/neptune/spack-stage-met-12.0.1-YOUR-HASH-HERE/spack-src/src/basic/vx_config/temp_file.cc
+# and remove the line containing "int errno"
+spack install --dont-restage --verbose --no-cache
+```
+
+```
+```
