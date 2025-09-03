@@ -4,7 +4,7 @@ This page is currently being updated. The information below may not be valid or 
 
 # Preamble
 
-Make sure to check the [Known Issues]((#known-issues) section at the bottom of this page.
+Make sure to check the [Known Issues](https://github.com/JCSDA/spack-stack/wiki/spack%E2%80%90stack%E2%80%901.9.3-release-documentation#known-issues) section at the bottom of this page.
 
 # Officially supported spack-stack 1.9.3 installations (tier 1)
 
