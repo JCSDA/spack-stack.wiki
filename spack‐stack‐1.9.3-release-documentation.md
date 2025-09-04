@@ -24,7 +24,8 @@ In column *Compilers*, GCC refers to combinations of ``gcc/g++/gfortran``, Intel
 | NCAR-Wyoming        | Derecho               | GCC, oneAPI             | EPIC / JCSDA    |
 | NOAA (NCEP)         | Acorn                 | TBD                     | NOAA-EMC        |
 | NOAA (RDHPCS)       | Gaea C6               | Intel                   | EPIC / NOAA-EMC |
-| NOAA (RDHPCS)       | Hera                  | TBD                     | EPIC / NOAA-EMC |
+| NOAA (RDHPCS)       | Hera                  | GCC, oneAPI             | EPIC / NOAA-EMC |
+| NOAA (RDHPCS)       | Ursa                  | GCC, oneAPI             | EPIC / NOAA-EMC |
 | U.S. Navy (HPCMP)   | Narwhal               | GCC, oneAPI             | NRL             |
 | U.S. Navy (HPCMP)   | Nautilus              | GCC, oneAPI             | NRL             |
 | Univ. of Wisconsin  | S4                    | TBD                     | JCSDA           |
