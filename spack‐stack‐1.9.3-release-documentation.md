@@ -187,8 +187,6 @@ module load stack-python/3.11.7
 
 ### NAVY HPCMP Narwhal
 
-**NEEDS UPDATING**
-
 The following is required for using spack to build and run software with Intel oneAPI. Don't use ``module purge`` on Narwhal!
 ```
 module unload PrgEnv-cray
@@ -203,7 +201,7 @@ module load libfabric/1.12.1.2.2.1
 module unload cray-libsci
 module load cray-libsci/23.05.1.4
 
-prepend-path MODULEPATH /p/app/projects/NEPTUNE/spack-stack/spack-stack-1.9.1/envs/ue-oneapi-2024.2.0/install/modulefiles/Core
+prepend-path MODULEPATH /p/app/projects/NEPTUNE/spack-stack/spack-stack-1.9.3/envs/ue-oneapi-2024.2.0/install/modulefiles/Core
 module load stack-oneapi/2024.2.0
 module load stack-cray-mpich/8.1.26
 module load stack-python/3.11.7
@@ -224,7 +222,7 @@ module load libfabric/1.12.1.2.2.1
 module unload cray-libsci
 module load cray-libsci/23.05.1.4
 
-module use /p/app/projects/NEPTUNE/spack-stack/spack-stack-1.9.1/envs/ue-gcc-10.3.0/install/modulefiles/Core
+module use /p/app/projects/NEPTUNE/spack-stack/spack-stack-1.9.3/envs/ue-gcc-10.3.0/install/modulefiles/Core
 module load stack-gcc/10.3.0
 module load stack-cray-mpich/8.1.26
 module load stack-python/3.11.7
@@ -233,7 +231,7 @@ For the NEPTUNE standalone environment (`ne-gcc-10.3.0`), substitute `ue-gcc-10.
 
 A CYLC standalone environment is available with `gcc-10.3.0` and can be used as described earlier on this page. The environment view is:
 ```
-/p/app/projects/NEPTUNE/spack-stack/spack-stack-1.9.1/envs/ce-gcc-10.3.0/view
+/p/app/projects/NEPTUNE/spack-stack/spack-stack-1.9.3/envs/ce-gcc-10.3.0/view
 ```
  
 ### NAVY HPCMP Nautilus
