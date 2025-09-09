@@ -87,48 +87,36 @@ The [ufs-weather-model-static](https://github.com/JCSDA/spack-stack/tree/develop
 
 ### MSU Orion
 
-**NEEDS UPDATING**
-
 The following is required for using spack to build and run software with any of the compilers below.
 ```
 module purge
 ```
 For Intel oneAPI (`icx`, `icpx`, `ifort`):
 ```
-module load spack-managed-x86-64_v3/v1.0
-module use /apps/contrib/spack-stack/spack-stack-1.9.1/envs/ue-oneapi-2024.1.0/install/modulefiles/Core
+module use /apps/contrib/spack-stack/spack-stack-1.9.2/envs/ue-oneapi-2024.1.0/install/modulefiles/Core
 module load stack-oneapi/2024.2.1
 module load stack-intel-oneapi-mpi/2021.13
 module load stack-python/3.11.7
-
-# Needed to ensure the spack-stack built udunits package gets loaded
-# instead of the spack-managed udunits package.
-export LMOD_TMOD_FIND_FIRST=yes
-module use /apps/contrib/spack-stack/spack-stack-1.9.1/envs/ue-oneapi-2024.1.0/install/modulefiles/oneapi/2024.2.1
-module load udunits/2.2.28
 ```
 
 ### MSU Hercules
 
-**NEEDS UPDATING**
-
 The following is required for using spack to build and run software with any of the compilers below.
 ```
 module purge
 ```
-For Intel oneAPI (`icx`, `icpx`, `ifort`):
-```
-module load spack-managed-x86-64_v3/v1.0
-module use /apps/contrib/spack-stack/spack-stack-1.9.1/envs/ue-oneapi-2024.1.0/install/modulefiles/Core
-module load stack-oneapi/2024.2.1
-module load stack-intel-oneapi-mpi/2021.13
-module load stack-python/3.11.7
-```
 For GNU:
 ```
-module use /apps/contrib/spack-stack/spack-stack-1.9.1/envs/ue-gcc-12.2.0/install/modulefiles/Core
-module load stack-gcc/12.2.0
-module load stack-openmpi/4.1.4
+module use /apps/contrib/spack-stack/spack-stack-1.9.2/envs/ue-gcc-13.3.0/install/modulefiles/Core
+module load stack-gcc/13.3.0
+module load stack-openmpi/4.1.6
+module load stack-python/3.11.7
+```
+For Intel oneAPI (`icx`, `icpx`, `ifort`):
+```
+module use /apps/contrib/spack-stack/spack-stack-1.9.2/envs/ue-oneapi-2024.1.0/install/modulefiles/Core
+module load stack-oneapi/2024.2.1
+module load stack-intel-oneapi-mpi/2021.13
 module load stack-python/3.11.7
 ```
 
@@ -267,34 +255,28 @@ A CYLC standalone environment is available with `gcc-11.2.1` and can be used as 
 
 ### NCAR-Wyoming Derecho
 
-**NEEDS UPDATING**
-
 The following is required for using spack to build and run software with any of the compilers below.
 ```
 module purge
-# ignore that the sticky module ncarenv/... is not unloaded
-export LMOD_TMOD_FIND_FIRST=yes
-module load ncarenv/23.09
-module use /glade/work/epicufsrt/contrib/spack-stack/derecho/modulefiles
 ```
 For Intel LLVM (`icx`, `icpx`, `ifort`):
 ```
-module use /glade/work/epicufsrt/contrib/spack-stack/derecho/spack-stack-1.9.1/envs/ue-oneapi-2024.2.1/install/modulefiles/Core
+module use /lustre/desc1/scratch/epicufsrt/contrib/modulefiles_extra
+module use /glade/work/epicufsrt/contrib/spack-stack/derecho/spack-stack-1.9.3/envs/ue-oneapi-2024.2.1/install/modulefiles/Core
 module load stack-oneapi/2024.2.1
 module load stack-cray-mpich/8.1.29
 module load stack-python/3.11.7
 ```
 For GNU:
 ```
-module use /glade/work/epicufsrt/contrib/spack-stack/derecho/spack-stack-1.9.1/envs/ue-gcc-12.2.0/install/modulefiles/Core
-module load stack-gcc/12.2.0
-module load stack-cray-mpich/8.1.25
+module use /lustre/desc1/scratch/epicufsrt/contrib/modulefiles_extra
+module use /glade/work/epicufsrt/contrib/spack-stack/derecho/spack-stack-1.9.3/envs/ue-gcc-12.4/install/modulefiles/Core
+module load stack-gcc/12.4.0
+module load stack-cray-mpich/8.1.29
 module load stack-python/3.11.7
 ```
 
 ### NOAA Parallel Works (AWS, Azure, Gcloud)
-
-**NEEDS UPDATING**
 
 The following is required for using spack to build and run software with the compiler below.
 ```
@@ -302,13 +284,10 @@ module purge
 ```
 For Intel oneAPI (`icx`, `icpx`, `ifort`):
 ```
-module use /contrib/spack-stack-rocky8/spack-stack-1.9.1/envs/ue-oneapi-2024.2.1/install/modulefiles/Core
-module use /apps/modules/modulefiles
-module load gnu
+module use /contrib/spack-stack-rocky8/spack-stack-1.9.3/envs/ue-oneapi-2024.2.1/install/modulefiles/Core
 module load stack-oneapi/2024.2.1
 module load stack-intel-oneapi-mpi/2021.13
 module load stack-python/3.11.7
-module unload gnu
 ```
 
 ### NOAA RDHPCS Gaea - C5
@@ -317,21 +296,17 @@ Support for spack-stack on Gaea C5 ended February 2025. spack-stack-1.9.3 will n
 
 ### NOAA RDHPCS Gaea - C6
 
-**NEEDS UPDATING**
-
 The following is required for using spack to build and run software with the compiler below. Don't use ``module purge`` on Gaea - C6!
 
-For Intel classic:
+For Intel oneAPI (`icx`, `icpx`, `ifort`):
 ```
-module use /ncrc/proj/epic/c6/spack-stack/spack-stack-1.9.1/envs/ue-intel-2023.2.0/install/modulefiles/Core
-module load stack-intel/2023.2.0
-module load stack-cray-mpich/8.1.30
+module use /ncrc/proj/epic/spack-stack/c6/spack-stack-1.9.3/envs/ue-oneapi-2024.2.1/install/modulefiles/Core
+module load stack-oneapi/2024.2.1
+module load stack-cray-mpich/8.1.32
 module load stack-python/3.11.7
 ```
 
 ### NOAA RDHPCS Hera
-
-**NEEDS UPDATING**
 
 The following is required for using spack to build and run software with any of the compilers below.
 ```
@@ -339,15 +314,36 @@ module purge
 ```
 For Intel oneAPI (`icx`, `icpx`, `ifort`):
 ```
-module use /contrib/spack-stack/spack-stack-1.9.1/envs/ue-oneapi-2024.2.1/install/modulefiles/Core
+module use /contrib/spack-stack/spack-stack-1.9.3/envs/ue-oneapi-2024.2.1/install/modulefiles/Core
 module load stack-oneapi/2024.2.1
 module load stack-intel-oneapi-mpi/2021.13
 module load stack-python/3.11.7
 ```
 For GNU:
 ```
-module use /contrib/spack-stack/spack-stack-1.9.1/envs/ue-gcc-13.2.0/install/modulefiles/Core
-module load stack-gcc/13.2.0
+module use /contrib/spack-stack/spack-stack-1.9.3/envs/ue-gcc-13.3.0/install/modulefiles/Core
+module load stack-gcc/13.3.0
+module load stack-openmpi/4.1.6
+module load stack-python/3.11.7
+```
+
+### NOAA RDHPCS Ursa
+
+The following is required for using spack to build and run software with any of the compilers below.
+```
+module purge
+```
+For Intel oneAPI (`icx`, `icpx`, `ifort`):
+```
+module use /contrib/spack-stack/spack-stack-1.9.3/envs/ue-oneapi-2024.2.1/install/modulefiles/Core
+module load stack-oneapi/2024.2.1
+module load stack-intel-oneapi-mpi/2021.13
+module load stack-python/3.11.7
+```
+For GNU:
+```
+module use /contrib/spack-stack/spack-stack-1.9.3/envs/ue-gcc-12.4.0/install/modulefiles/Core
+module load stack-gcc/12.4.0
 module load stack-openmpi/4.1.6
 module load stack-python/3.11.7
 ```
