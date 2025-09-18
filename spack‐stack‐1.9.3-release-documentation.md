@@ -42,11 +42,12 @@ For questions or problems, please consult the [known issues](https://github.com/
 The following is a list of supplemental or "add-on" environments that are maintained through spack-stack. These environments are provided on a subset of the tier 1 platforms. To use them, replace `ue-COMPILER-VERSION` in the instructions below with the add-on environment name.
 
 | Environment name | Description                                             | Platforms                   |
-| ---------------- | ------------------------------------------------------- | --------------------------- |
-| ce-*             | Supports CYLC workflow (standalone environment)         | Nautilus, Narwhal           |
-| gsi-addon-*      | Supports GSI and related applications                   |                             |
-| ne-*             | Supports NRL's NEPTUNE atmospheric model with xNRL      | Nautilus, Narwhal           |
-| ufswm-*          | Supports UFS Weather Model with WCOSS2 package versions |                             |
+| --------------------- | ---------------------------------------------------------- | --------------------------- |
+| ce-*                  | Supports CYLC workflow (standalone environment)            | Nautilus, Narwhal           |
+| gsi-addon-*           | Supports GSI and related applications                      |                             |
+| ne-*                  | Supports NRL's NEPTUNE atmospheric model with xNRL         | Nautilus, Narwhal           |
+| ufswm-*               | Supports UFS Weather Model with WCOSS2 package versions    |                             |
+| ue-*-crtm-fix-3.1.1.3 | Same as ue-*, but uses crtm-fix@3.1.1.3 instead of 3.1.1.2 | all tier-1 platforms        |
 
 ### Install instructions for supplemental environments
 
@@ -82,6 +83,10 @@ spack stack create env --name=ne-oneapi-2024.2.1 --site=nautilus --compiler=onea
 #### ufswm-*
 
 The [ufs-weather-model-static](https://github.com/JCSDA/spack-stack/tree/develop/configs/templates/ufs-weather-model-static) template is installed on several systems as a standalone (non-chained) environment that attempts to follow the package versions available on WCOSS2.
+
+#### ue-*-crtm-fix-3.1.1.3
+
+These addon (chained environment) inherit from the corresponding ue-* environment for each compiler. The difference to the upstream environment is solely the version of the crtm-fix coefficients used by crtm@3.1.1-build1: 3.1.1.2 is replaced with 3.1.1.3 that contains updated coefficients for the GOES 19 satellite. Other crtm versions point to their own version of the fixed files, but users can manually point their application to the 3.1.1.3 fixed files if necessary.
 
 ## Site-specific documentation
 
