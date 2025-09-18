@@ -88,7 +88,7 @@ The [ufs-weather-model-static](https://github.com/JCSDA/spack-stack/tree/develop
 
 These addon (chained environment) inherit from the corresponding ue-* environment for each compiler. The difference to the upstream environment is solely the version of the crtm-fix coefficients used by crtm@3.1.1-build1: 3.1.1.2 is replaced with 3.1.1.3 that contains updated coefficients for the GOES 19 satellite. Other crtm versions point to their own version of the fixed files, but users can manually point their application to the 3.1.1.3 fixed files if necessary.
 
-Installation instructions for this addon environment are provided [here](https://github.com/JCSDA/spack-stack/pull/1778)
+Installation instructions for this addon environment are provided [here](https://github.com/JCSDA/spack-stack/pull/1778).
 
 ## Site-specific documentation
 
