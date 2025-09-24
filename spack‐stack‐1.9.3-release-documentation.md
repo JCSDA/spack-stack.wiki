@@ -19,7 +19,7 @@ In column *Compilers*, GCC refers to combinations of ``gcc/g++/gfortran``, Intel
 | **HPC platforms**   |                       |                         |                 |
 | MSU                 | Hercules              | GCC, oneAPI             | EPIC / JCSDA    |
 | MSU                 | Orion                 | oneAPI                  | EPIC / JCSDA    |
-| NASA                | Discover SCU17        | GCC, oneAPI, intel      | JCSDA           |
+| NASA                | Discover SCU17        | GCC, oneAPI             | JCSDA           |
 | NASA                | NAS                   | GCC, oneAPI             | GMAO            |
 | NCAR-Wyoming        | Derecho               | GCC, oneAPI             | EPIC / JCSDA    |
 | NOAA (NCEP)         | Acorn                 | TBD                     | NOAA-EMC        |
@@ -129,31 +129,22 @@ module load stack-python/3.11.7
 
 ### NASA Discover SCU17
 
-**NEEDS UPDATING**
-
 The following is required for using spack to build and run software with any of the compilers below.
 ```
 module purge
 module use /discover/swdev/gmao_SIteam/modulefiles-SLES15
 module use /discover/swdev/jcsda/spack-stack/scu17/modulefiles
 ```
-For Intel (classic):
-```
-module use /gpfsm/dswdev/jcsda/spack-stack/scu17/spack-stack-1.9.0/envs/ue-intel-2021.10.0/install/modulefiles/Core
-module load stack-intel/2021.10.0
-module load stack-intel-oneapi-mpi/2021.10.0
-module load stack-python/3.11.7
-```
 For GNU:
 ```
-module use /gpfsm/dswdev/jcsda/spack-stack/scu17/spack-stack-1.9.0/envs/ue-gcc-12.3.0/install/modulefiles/Core
+module use /gpfsm/dswdev/jcsda/spack-stack/scu17/spack-stack-1.9.3/envs/ue-gcc-12.3.0/install/modulefiles/Core
 module load stack-gcc/12.3.0
 module load stack-openmpi/4.1.6
 module load stack-python/3.11.7
 ```
-For Intel oneAPI (`icx`, `icpx`, `ifort`):
+For oneAPI:
 ```
-module use /gpfsm/dswdev/jcsda/spack-stack/scu17/spack-stack-1.9.0/envs/ue-oneapi-2024.2.0/install/modulefiles/Core
+module use /gpfsm/dswdev/jcsda/spack-stack/scu17/spack-stack-1.9.3/envs/ue-oneapi-2024.2.0/install/modulefiles/Core
 module load stack-oneapi/2024.2.0
 module load stack-intel-oneapi-mpi/2021.13
 module load stack-python/3.11.7
