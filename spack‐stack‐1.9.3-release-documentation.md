@@ -352,19 +352,17 @@ Support for spack-stack on Jet ended February 2025. spack-stack-1.9.3 will not b
 
 ### NOAA NCEP Acorn
 
-**NEEDS UPDATING**
-
 When installing packages with spack-stack, to avoid various issues, avoid the system Python (3.6) and use:
 ```
 module load gcc/10.3.0 python/3.11.7
 ```
 before running setup.sh ($SPACK_PYTHON should point to a Python executable other than the one in /usr/bin).
 
-```
-module use /lfs/h1/emc/nceplibs/noscrub/spack-stack/spack-stack-1.9.2/envs/alt-scotch-oneapi-2024.2.1/install/modulefiles/Core # scotch built with gcc
-- OR -
-module use /lfs/h1/emc/nceplibs/noscrub/spack-stack/spack-stack-1.9.2/envs/ue-intel-19/install/modulefiles/Core
-```
+In the 1.9.3 release, the following installations are available:
+ - /lfs/h1/emc/nceplibs/noscrub/spack-stack/spack-stack-1.9.3/envs/ue-oneapi-2024.2.1/install/modulefiles/Core
+ - /lfs/h1/emc/nceplibs/noscrub/spack-stack/spack-stack-1.9.3/envs/ue-oneapi-2024.2.1-ifort/install/modulefiles/Core
+ - /lfs/h1/emc/nceplibs/noscrub/spack-stack/spack-stack-1.9.3/envs/ue-oneapi-2024.2.1-scotch-oneapi/install/modulefiles/Core
+ - /lfs/h1/emc/nceplibs/noscrub/spack-stack/spack-stack-1.9.3/envs/ue-oneapi-2024.2.1-ifort-scotch-oneapi/install/modulefiles/Core
 
 ### UW (Univ. of Wisconsin) S4
 
