@@ -363,6 +363,7 @@ In the 1.9.3 release, the following installations are available:
  - /lfs/h1/emc/nceplibs/noscrub/spack-stack/spack-stack-1.9.3/envs/ue-oneapi-2024.2.1-ifort/install/modulefiles/Core
  - /lfs/h1/emc/nceplibs/noscrub/spack-stack/spack-stack-1.9.3/envs/ue-oneapi-2024.2.1-scotch-oneapi/install/modulefiles/Core
  - /lfs/h1/emc/nceplibs/noscrub/spack-stack/spack-stack-1.9.3/envs/ue-oneapi-2024.2.1-ifort-scotch-oneapi/install/modulefiles/Core
+ - /lfs/h1/emc/nceplibs/noscrub/spack-stack/spack-stack-1.9.3/envs/ue-intel-19/install/modulefiles/Core
 
 ### UW (Univ. of Wisconsin) S4
 
