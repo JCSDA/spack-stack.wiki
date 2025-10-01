@@ -319,6 +319,8 @@ module load stack-python/3.11.7
 ```
 For GNU:
 ```
+module use /contrib/spack-stack/installs/gnu/modulefiles
+module use /contrib/spack-stack/installs/openmpi/modulefiles
 module use /contrib/spack-stack/spack-stack-1.9.3/envs/ue-gcc-13.3.0/install/modulefiles/Core
 module load stack-gcc/13.3.0
 module load stack-openmpi/4.1.6
