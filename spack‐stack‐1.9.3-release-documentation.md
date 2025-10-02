@@ -306,6 +306,8 @@ module load stack-python/3.11.7
 
 ### NOAA RDHPCS Hera
 
+Note. spack-stack-1.9.3 is only supported on the regular login nodes (`hfe*`) and the compute nodes, not on the dedicated `hecflow01` node.
+
 The following is required for using spack to build and run software with any of the compilers below.
 ```
 module purge
