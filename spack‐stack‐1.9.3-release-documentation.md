@@ -314,7 +314,7 @@ module purge
 ```
 For Intel oneAPI (`icx`, `icpx`, `ifort`):
 ```
-module use /contrib/spack-stack/spack-stack-1.9.3/envs/ue-oneapi-2024.2.1/install/modulefiles/Core
+module use /contrib/spack-stack/spack-stack-1.9.3/envs/ue-oneapi-2024.2.1-no-arch/install/modulefiles/Core
 module load stack-oneapi/2024.2.1
 module load stack-intel-oneapi-mpi/2021.13
 module load stack-python/3.11.7
@@ -323,7 +323,7 @@ For GNU:
 ```
 module use /contrib/spack-stack/installs/gnu/modulefiles
 module use /contrib/spack-stack/installs/openmpi/modulefiles
-module use /contrib/spack-stack/spack-stack-1.9.3/envs/ue-gcc-13.3.0/install/modulefiles/Core
+module use /contrib/spack-stack/spack-stack-1.9.3/envs/ue-gcc-13.3.0-no-arch/install/modulefiles/Core
 module load stack-gcc/13.3.0
 module load stack-openmpi/4.1.6
 module load stack-python/3.11.7
