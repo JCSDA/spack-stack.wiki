@@ -1,7 +1,3 @@
-# WORK IN PROGRESS
-
-This page is currently being updated. The information below may not be valid or incomplete. Please check back later.
-
 # Preamble
 
 Make sure to check the [Known Issues](https://github.com/JCSDA/spack-stack/wiki/spack%E2%80%90stack%E2%80%901.9.3-release-documentation#known-issues) section at the bottom of this page.
