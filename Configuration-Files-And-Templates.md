@@ -30,3 +30,10 @@ For each site, the following configuration files can be present:
 - `README.md`: additional information_ for this site
 
 The site configuration for each site must provide information on the compiler and MPI provider (`packages.yaml`, `packages_*.yaml`) and which modules to generate (`modules.yaml`).
+
+### Templates
+
+Templates are used by the spack-stack extension to create environments or containers and define which packages, including virtual packages, need to be installed. In some cases, variants and versions are specified in the templates. This is mostly used when different environments (templates) require different settings, in which case the common package configuration file allows multiple versions/build options or does not specify them at all.
+
+Each of the available templates corresponds to a specific environment in the following table:
+
