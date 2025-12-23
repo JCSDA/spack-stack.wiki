@@ -39,8 +39,8 @@ source setup.sh
 
 * [Configuration files and templates](Configuration-Files-And-Templates)
 * [Preconfigured (tier-1) sites](Preconfigured-Sites)
-* [Extending existing environments, user deployments of spack-stack](MISSING)
 * [User systems and tier-2 sites](User-Systems)
+* [User installations and extensions of environments for existing sites](New-and-Chained-Environments)
 * [Creating new site configurations, user systems](New-Site-Configs)
 
 * [Containers](Containers)
