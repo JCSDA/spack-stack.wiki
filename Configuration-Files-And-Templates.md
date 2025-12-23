@@ -9,7 +9,8 @@ Several configuration files in YAML format are stored under `configs/common`:
 | Name              | Description |
 | ----------------- | ----------- |
 | `config.yaml`     | Basic settings like number of parallel build processes, location of spack cache |
-| `modules*.yaml`   | Generic module configuration, and settings for `Tcl/Tk` environment modules and `Lua/Lmod` modules |
+| `modules.yaml`    | Generic module configuration, applies to `Tcl/Tk` environment modules and `Lua/Lmod` modules |
+| `modules_*.yaml`  | Settings specific to `Tcl/Tk` environment modules and `Lua/Lmod` modules |
 | `packages.yaml`   | Generic package configuration (providers, versions, build variants) |
 | `packages_*.yaml` | Compiler-specific package configuration that overrides the generic package configuration \* |
 
@@ -32,8 +33,10 @@ For each site, the following configuration files can be present:
 | `mirrors.yaml`    | Definition of source cache and build cache mirrors |
 | `modules.yaml`    | Choice between `tcl` and `lmod` modules, and which additional modules to be included (generated) or excluded by spack |
 | `packages.yaml`   | Compiler-independent package settings for this site |
-| `packages_*.yaml` | Compiler-specific package settings; these can include specific versions, for example `packages_gcc-12.2.0.yaml` and `packages_gcc-13.4.0.yaml` |
+| `packages_*.yaml` | Compiler-specific package settings; these can but do not have to include specific versions \* |
 | `README.md`       | Additional information for this site |
+
+\* For example, `packages_gcc-12.2.0.yaml` and `packages_gcc-13.4.0.yaml` to distinguish between the same environments with different GCC compiler versions. If only one version of a compiler is being used, it is sufficient to drop the version suffix, i.e. to use `packages_gcc.yaml`.
 
 The site configuration for each site must provide information on the compiler and MPI provider (`packages.yaml`, `packages_*.yaml`) and which modules to generate (`modules.yaml`).
 
