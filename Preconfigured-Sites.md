@@ -19,11 +19,9 @@ This page provides general information on the supported platforms, such as the l
 | U.S. Navy (HPCMP)   | Blueback              | GCC, oneAPI        | `/p/app/projects/NEPTUNE/spack-stack/`               | NRL             |
 |                     | Narwhal               | GCC, oneAPI        | `/p/app/projects/NEPTUNE/spack-stack/`               | NRL             |
 |                     | Nautilus              | GCC, oneAPI        | `/p/app/projects/NEPTUNE/spack-stack/`               | NRL             |
-| Univ. of Wisconsin  | S4                    | Intel              | `/data/prod/jedi/spack-stack/`                       | TBD             |
 
 | Organization        | Cloud platform        | Compilers          | Location of top-level spack-stack directory          | Maintainers     |
 | ------------------- | --------------------- | ------------------ | ---------------------------------------------------- | --------------- |
-| Amazon Web Services | AMI Red Hat 8         | GCC                | `/home/ec2-user/spack-stack/`                        | JCSDA           |
 | NOAA (RDHPCS)       | RDHPCS Parallel Works | Intel              | `/contrib/spack-stack-rocky8/`                       | EPIC / JCSDA    |
 | U.S. Navy (HPCMP)   | HPCMP Parallel Works  | GCC, oneAPI        | `/project/spack-stack/`                              | NRL             |
 
@@ -115,13 +113,6 @@ The following is required for building new spack environments with any supported
 module purge
 ```
 On Ursa, a dedicated node exists for `ecflow` server jobs is not currently available. It is expected that a dedicated node for `ecflow` will be available when Ursa is available as a production host.
-
-### UW (Univ. of Wisconsin) S4
-
-The following is required for building new spack environments with any supported compiler on this platform.
-```
-module purge
-```
 
 ### NOAA Parallel Works (AWS, Azure, Gcloud)
 
