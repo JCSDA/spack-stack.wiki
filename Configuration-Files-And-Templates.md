@@ -35,5 +35,13 @@ The site configuration for each site must provide information on the compiler an
 
 Templates are used by the spack-stack extension to create environments or containers and define which packages, including virtual packages, need to be installed. In some cases, variants and versions are specified in the templates. This is mostly used when different environments (templates) require different settings, in which case the common package configuration file allows multiple versions/build options or does not specify them at all.
 
-Each of the available templates corresponds to a specific environment in the following table:
+Each of the available templates corresponds to a specific environment in the following table. Environment names take the format `PREFIX-COMPILER-VERSION`, for example `ue-oneapi-2025.3.0.
 
+| Template        | Description                                             | Prefix |
+| --------------- | ------------------------------------------------------- | ------ |
+| `unified-dev`   | Unified environment for all organizations/applications  | `ue`   |
+| `skylab-dev`    | JEDI/Skylab environment for JEDI, models, EWOK          | `se`   |
+| `neptune-dev`   | NEPTUNE-JEDI standalone environment                     | `ne`   |
+| `neptune-ops`   | NEPTUNE-JEDI standalone environment for operations      | `ne`   |
+| `cylc-dev``     | Environment for running cylc (separate from other envs) | `ce`   |
+| `gsi-addon-dev` | GSI addon (chained) environment on top of unified env.  | `gsi`  |
