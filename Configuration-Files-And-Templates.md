@@ -55,4 +55,4 @@ Each of the available templates corresponds to a specific environment in the fol
 | `cylc-dev `     | Environment for running cylc (separate from other envs) \* | `ce`   |
 | `gsi-addon-dev` | GSI addon (chained) environment on top of unified env.     | `gsi`  |
 
-\* The cylc environment is a special environment that is used differently. See https://github.com/climbfuji/spack-stack/wiki/New-and-chained-environments-for-existing-sites#special-environments for more information.
+\* The cylc environment is a special environment that is used differently. See [here](New-and-chained-environments-for-existing-sites#special-environments) for more information.
