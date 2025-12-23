@@ -4,174 +4,84 @@ This page provides general information on the supported platforms, such as the l
 
 **Note.** To support users who consistently want the latest release, on NOAA RDHPCS tier 1 platforms, soft links pointing to the modulefiles associated with the latest release of the Unified Environment are provided under the main spack-stack directory. The usage consists of ``module use /path/to/spack-stack/latest-ue-<compiler>``, and then loading the spack-stack meta-modules as usual. These soft links should be updated when each release is finalized.
 
-+---------------------+-----------------------+--------------------+--------------------------------------------------------+-----------------+
-| Organization        | System                | Compilers          | Location of top-level spack-stack directory            | Maintainers     |
-+=====================+=======================+====================+========================================================+=================+
-| **HPC platforms**                                                                                                                           |
-+---------------------+-----------------------+--------------------+--------------------------------------------------------+-----------------+
-|                     | Hercules              | GCC, oneAPI        | ``/apps/contrib/spack-stack/``                         | EPIC / JCSDA    |
-| MSU                 +-----------------------+--------------------+--------------------------------------------------------+-----------------+
-|                     | Orion                 | oneAPI             | ``/apps/contrib/spack-stack/``                         | EPIC / JCSDA    |
-+---------------------+-----------------------+--------------------+--------------------------------------------------------+-----------------+
-|                     | Discover SCU17        | GCC, Intel         | ``/gpfsm/dswdev/jcsda/spack-stack/scu17/``             | JCSDA           |
-| NASA                +-----------------------+--------------------+--------------------------------------------------------+-----------------+
-|                     | NAS                   | GCC, Intel         | ``/nobackup/gmao_SIteam/spack-stack/``                 | GMAO            |
-+---------------------+-----------------------+--------------------+--------------------------------------------------------+-----------------+
-| NCAR-Wyoming        + Derecho               | GCC, Intel         | ``/glade/work/epicufsrt/contrib/spack-stack/derecho/`` | EPIC / JCSDA    |
-+---------------------+-----------------------+--------------------+--------------------------------------------------------+-----------------+
-| NOAA (NCEP)         | Acorn                 | Intel              | ``/lfs/h1/emc/nceplibs/noscrub/spack-stack/``          | NOAA-EMC        |
-+---------------------+-----------------------+--------------------+--------------------------------------------------------+-----------------+
-|                     | Gaea C5               | Intel              | ``/ncrc/proj/epic/spack-stack/``                       | EPIC / NOAA-EMC |
-|                     +-----------------------+--------------------+--------------------------------------------------------+-----------------+
-|                     | Gaea C6               | Intel              | ``/ncrc/proj/epic/spack-stack/c6/``                    | EPIC / NOAA-EMC |
-| NOAA (RDHPCS)       +-----------------------+--------------------+--------------------------------------------------------+-----------------+
-|                     | Hera                  | GCC, Intel         | ``/contrib/spack-stack/``                              | EPIC / NOAA-EMC |
-|                     +-----------------------+--------------------+--------------------------------------------------------+-----------------+
-|                     | Ursa                  | GCC, Intel         | ``/contrib/spack-stack/``                              | EPIC / NOAA-EMC |
-|                     +-----------------------+--------------------+--------------------------------------------------------+-----------------+
-|                     | Jet                   | GCC, Intel         | ``/contrib/spack-stack``                               | EPIC / NOAA-EMC |
-+---------------------+-----------------------+--------------------+--------------------------------------------------------+-----------------+
-|                     | Narwhal               | GCC, oneAPI        | ``/p/app/projects/NEPTUNE/spack-stack/``               | NRL             |
-|                     +-----------------------+--------------------+--------------------------------------------------------+-----------------+
-| U.S. Navy (HPCMP)   | Nautilus              | GCC, oneAPI        | ``/p/app/projects/NEPTUNE/spack-stack/``               | NRL             |
-|                     +-----------------------+--------------------+--------------------------------------------------------+-----------------+
-|                     | Blueback              | GCC, oneAPI        | ``/p/app/projects/NEPTUNE/spack-stack/``               | NRL             |
-+---------------------+-----------------------+--------------------+--------------------------------------------------------+-----------------+
-| Univ. of Wisconsin  | S4                    | Intel              | ``/data/prod/jedi/spack-stack/``                       | TBD             |
-+---------------------+-----------------------+--------------------+--------------------------------------------------------+-----------------+
-| **Cloud platforms**                                                                                                                         |
-+---------------------+-----------------------+--------------------+--------------------------------------------------------+-----------------+
-|                     | AMI Red Hat 8         | GCC                | ``/home/ec2-user/spack-stack/``                        | JCSDA           |
-+ Amazon Web Services +-----------------------+--------------------+--------------------------------------------------------+-----------------+
-|                     | Parallelcluster JCSDA | GCC, Intel         |  *currently unavailable*                               | JCSDA           |
-+---------------------+-----------------------+--------------------+--------------------------------------------------------+-----------------+
-| NOAA (RDHPCS)       | RDHPCS Parallel Works | Intel              | ``/contrib/spack-stack-rocky8/``                       | EPIC / JCSDA    |
-+---------------------+-----------------------+--------------------+--------------------------------------------------------+-----------------+
-| U.S. Navy (HPCMP)   | HPCMP Parallel Works  | GCC                | ``/contrib/spack-stack/``                              | NRL             |
-+---------------------+-----------------------+--------------------+--------------------------------------------------------+-----------------+
+| Organization        | System                | Compilers          | Location of top-level spack-stack directory          | Maintainers     |
+| ------------------- | --------------------- | ------------------ | ---------------------------------------------------- | --------------- |
+| **HPC systems**                                                                                                                           |
+| MSU                 | Hercules              | GCC, oneAPI        | `/apps/contrib/spack-stack/`                         | EPIC / JCSDA    |
+|                     | Orion                 | oneAPI             | `/apps/contrib/spack-stack/`                         | EPIC / JCSDA    |
+| NASA                | Discover SCU17        | GCC, Intel         | `/gpfsm/dswdev/jcsda/spack-stack/scu17/`             | JCSDA           |
+|                     | NAS                   | GCC, Intel         | `/nobackup/gmao_SIteam/spack-stack/`                 | GMAO            |
+| NCAR-Wyoming        | Derecho               | GCC, Intel         | `/glade/work/epicufsrt/contrib/spack-stack/derecho/` | EPIC / JCSDA    |
+| NOAA (NCEP)         | Acorn                 | Intel              | `/lfs/h1/emc/nceplibs/noscrub/spack-stack/`          | NOAA-EMC        |
+| NOAA (RDHPCS)       | Gaea C6               | Intel              | `/ncrc/proj/epic/spack-stack/c6/`                    | EPIC / NOAA-EMC |
+|                     | Hera                  | GCC, Intel         | `/contrib/spack-stack/`                              | EPIC / NOAA-EMC |
+|                     | Ursa                  | GCC, Intel         | `/contrib/spack-stack/`                              | EPIC / NOAA-EMC |
+| U.S. Navy (NRL)     | Atlantis              | GCC, oneAPI, LLVM  | `/gpfs/neptune/spack-stack/`                         | NRL             |
+| U.S. Navy (HPCMP)   | Blueback              | GCC, oneAPI        | `/p/app/projects/NEPTUNE/spack-stack/`               | NRL             |
+|                     | Narwhal               | GCC, oneAPI        | `/p/app/projects/NEPTUNE/spack-stack/`               | NRL             |
+|                     | Nautilus              | GCC, oneAPI        | `/p/app/projects/NEPTUNE/spack-stack/`               | NRL             |
+| Univ. of Wisconsin  | S4                    | Intel              | `/data/prod/jedi/spack-stack/`                       | TBD             |
+| **Cloud platforms**                                                                                                                       |
+| Amazon Web Services | AMI Red Hat 8         | GCC                | `/home/ec2-user/spack-stack/`                        | JCSDA           |
+| NOAA (RDHPCS)       | RDHPCS Parallel Works | Intel              | `/contrib/spack-stack-rocky8/`                       | EPIC / JCSDA    |
+| U.S. Navy (HPCMP)   | HPCMP Parallel Works  | GCC, oneAPI        | `/project/spack-stack/`                              | NRL             |
 
-
-.. _Preconfigured_Sites_Orion:
-
-------------------------------
-MSU Orion
-------------------------------
+### MSU Orion
 
 The following is required for building new spack environments with any supported compiler on this platform.
 
-.. code-block:: console
+To access the `/apps/contrib/spack-stack` directory, first log into `orion-devel-1` or `orion-devel-2`. Then `sudo` to `role-epic` account.
+```
+module purge
+module load spack-managed-x86-64_v3/v1.0
+```
 
-   # To access /apps/contrib/spack-stack directory, first login to orion-devel-1 or orion-devel-2 login node.
-   # Then sudo to role-epic account.
-
-   module purge
-   module load spack-managed-x86-64_v3/v1.0
-   
-.. _Preconfigured_Sites_Hercules:
-
-------------------------------
-MSU Hercules
-------------------------------
+### MSU Hercules
 
 The following is required for building new spack environments with any supported compiler on this platform.
 
-.. code-block:: console
+To access the `/apps/contrib/spack-stack` directory, first log into `hercules-devel-1` or `hercules-devel-2`. Then `sudo` to `role-epic` account.
+```
+module purge
+module load spack-managed-x86-64_v3/v1.0
+```
 
-   # To access /apps/contrib/spack-stack directory, first login to hercules-devel-1 or hercules-devel-2 login node.
-   # Then sudo to role-epic account.
+### NASA Discover SCU17
 
-   module purge
-   module load spack-managed-x86-64_v3/v1.0
+The following is required for building new spack environments with any supported compiler on this platform.
+```
+module purge
+module use /discover/swdev/gmao_SIteam/modulefiles-SLES15
+module use /discover/swdev/jcsda/spack-stack/scu17/modulefiles
+```
 
+### NASA NAS
 
-.. _Preconfigured_Sites_Discover_SCU17:
+The following is required for building new spack environments with any supported compiler on this platform.
+```
+module purge
+module use /nobackup/gmao_SIteam/modulefiles
+```
 
-------------------------------
-NASA Discover SCU17
-------------------------------
+### NAVY Atlantis, Blueback, Narwhal, Nautilus
+
+The following is required for building new spack environments with any supported compiler on this platform.
+```
+umask 0022
+module purge
+```
+
+### NCAR-Wyoming Derecho
 
 The following is required for building new spack environments with any supported compiler on this platform.
 
-.. code-block:: console
+```
+module --force purge
+```
 
-   module purge
-   module use /discover/swdev/gmao_SIteam/modulefiles-SLES15
-   module use /discover/swdev/jcsda/spack-stack/scu17/modulefiles
+### NOAA Acorn (WCOSS2 test system)
 
-.. _Preconfigured_Sites_NAS:
-
-------------------------------
-NASA NAS
-------------------------------
-
-The following is required for building new spack environments with any supported compiler on this platform.
-
-.. code-block:: console
-
-   module purge
-   module use /nobackup/gmao_SIteam/modulefiles
-
-.. _Preconfigured_Sites_Narwhal:
-
-------------------------------
-NAVY HPCMP Narwhal
-------------------------------
-
-The following is required for building new spack environments with any supported compiler on this platform.
-
-.. code-block:: console
-
-   umask 0022
-   module purge
-
-
-.. _Preconfigured_Sites_Nautilus:
-
-------------------------------
-NAVY HPCMP Nautilus
-------------------------------
-
-The following is required for building new spack environments with any supported compiler on this platform.
-
-.. code-block:: console
-
-   umask 0022
-   module purge
-
-
-.. _Preconfigured_Sites_Blueback:
-
-------------------------------
-NAVY HPCMP Blueback
-------------------------------
-
-The following is required for building new spack environments with any supported compiler on this platform.
-
-.. code-block:: console
-
-   umask 0022
-   module purge
-
-
-.. _Preconfigured_Sites_Derecho:
-
---------------------
-NCAR-Wyoming Derecho
---------------------
-
-The following is required for building new spack environments with any supported compiler on this platform.
-
-.. code-block:: console
-
-   module --force purge
-
-.. _Preconfigured_Sites_Acorn:
-
--------------------------------
-NOAA Acorn (WCOSS2 test system)
--------------------------------
-
-On WCOSS2 OpenSUSE sets ``CONFIG_SITE`` which causes libraries to be installed in ``lib64``, breaking the ``lib`` assumption made by some packages. Therefore, ``CONFIG_SITE`` should remain set to empty in ``compilers.yaml``.
+On WCOSS2 OpenSUSE sets `CONFIG_SITE` which causes libraries to be installed in ``lib64``, breaking the ``lib`` assumption made by some packages. Therefore, ``CONFIG_SITE`` should remain set to empty in ``compilers.yaml``.
 
 For official deployments on ``spack-stack`` on Acorn, be mindful of umask and group ownership, as these can be finicky. The umask value should be 002, otherwise various files can be assigned to the wrong group. In any case, running something to the effect of ``chgrp nceplibs <spack-stack dir> -R`` and ``chmod o+rX <spack-stack dir> -R`` after the whole installation is done is a good idea.
 
