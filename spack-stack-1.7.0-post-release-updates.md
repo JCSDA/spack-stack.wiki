@@ -40,4 +40,4 @@ Notes.
 
 ## Known issues
 
-Known issues that are not included in https://spack-stack.readthedocs.io/en/1.7.0/KnownIssues.html are collected here
+Known issues that are not included in https://spack-stack.readthedocs.io/en/1.7.0/KnownIssues.html are collected here.

@@ -43,6 +43,7 @@ This page provides updates for the spack-stack-1.8.0 release that are not includ
    ...
    ```
 2. spack-stack-1.8.0 (and earlier installations)
+
    As of 4/28/25 (when this PR was merged: https://github.com/JCSDA-internal/ioda/pull/1300) there is an issue with building the current develop branches of jedi-bundle where the CMake configuration gets confused about the bufr-query version.
    - spack-stack-1.8.0 contains version 0.0.2 of the bufr-query package
    - Version 0.0.2 of the bufr-query library unfortunately specifies version 2.8.0 in its cmake project command

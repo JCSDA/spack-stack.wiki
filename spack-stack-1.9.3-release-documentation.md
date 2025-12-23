@@ -1,10 +1,6 @@
-# Preamble
-
-Make sure to check the [Known Issues](https://github.com/JCSDA/spack-stack/wiki/spack%E2%80%90stack%E2%80%901.9.3-release-documentation#known-issues) section at the bottom of this page.
-
 # Officially supported spack-stack 1.9.3 installations (tier 1)
 
-This is the documentation at the time the release was rolled out. For post-release updates, see [here](https://github.com/JCSDA/spack-stack/wiki/Post%E2%80%90release-updates-for-spack%E2%80%90stack%E2%80%901.9.3).
+This is the documentation at the time the release was rolled out. For post-release updates, see [here](spack-stack-1.9.3-post-release-updates).
 
 Ready-to-use spack-stack 1.9.3 installations are available on the following, fully supported platforms. This version supports JEDI-Skylab, various UFS and related applications (UFS Weather Model, EMC Global Workflow, GSI, UFS Short Range Weather Application), and several NEPTUNE applications.
 
@@ -31,7 +27,8 @@ In column *Compilers*, GCC refers to combinations of ``gcc/g++/gfortran``, Intel
 | NOAA (RDHPCS)       | RDHPCS Parallel Works | oneAPI                  | EPIC / JCSDA    |
 
 **To use one of the above installations** via the system default environment module system, follow the instructions in the individual sections below.
-For questions or problems, please consult the [known issues](https://github.com/JCSDA/spack-stack/wiki/spack%E2%80%90stack%E2%80%901.9.3-release-documentation-(placeholder)#known-issues), the currently open [GitHub issues](https://github.com/jcsda/spack-stack/issues), and the [GitHub discussions](https://github.com/jcsda/spack-stack/discussions) first.
+
+For questions or problems, please consult the [known issues](spack-stack-1.9.3-release-documentation#known-issues), the currently open [GitHub issues](https://github.com/jcsda/spack-stack/issues), and the [GitHub discussions](https://github.com/jcsda/spack-stack/discussions) first.
 
 ## Supplemental environments
  
@@ -47,7 +44,7 @@ The following is a list of supplemental or "add-on" environments that are mainta
 
 ### Install instructions for supplemental environments
 
-For general instructions for installing add-on environments that make use of the installations available on tier-1 platforms, see https://spack-stack.readthedocs.io/en/latest/AddingTestPackages.html.
+For general instructions for installing add-on environments that make use of the installations available on tier-1 platforms, see https://spack-stack.readthedocs.io/en/1.9.3/AddingTestPackages.html.
 
 #### ce-*
 
@@ -67,7 +64,7 @@ cylc "$@"
 
 #### gsi-addon-*
 
-The add-on environment for GSI is maintained under the [gsi-addon-dev](https://github.com/JCSDA/spack-stack/tree/develop/configs/templates/gsi-addon-dev) template.
+The add-on environment for GSI is maintained under the [gsi-addon-dev](https://github.com/JCSDA/spack-stack/tree/1.9.3/configs/templates/gsi-addon-dev) template.
 
 #### ne-*
 
@@ -78,7 +75,7 @@ spack stack create env --name=ne-oneapi-2024.2.1 --site=nautilus --compiler=onea
 
 #### ufswm-*
 
-The [ufs-weather-model-static](https://github.com/JCSDA/spack-stack/tree/develop/configs/templates/ufs-weather-model-static) template is installed on several systems as a standalone (non-chained) environment that attempts to follow the package versions available on WCOSS2.
+The [ufs-weather-model-static](https://github.com/JCSDA/spack-stack/tree/1.9.3/configs/templates/ufs-weather-model-static) template is installed on several systems as a standalone (non-chained) environment that attempts to follow the package versions available on WCOSS2.
 
 #### ue-*-crtm-fix-3.1.1.3
 
@@ -365,28 +362,6 @@ In the 1.9.3 release, the following installations are available:
  - /lfs/h1/emc/nceplibs/noscrub/spack-stack/spack-stack-1.9.3/envs/ue-oneapi-2024.2.1-ifort-scotch-oneapi/install/modulefiles/Core
  - /lfs/h1/emc/nceplibs/noscrub/spack-stack/spack-stack-1.9.3/envs/ue-intel-19/install/modulefiles/Core
 
-### UW (Univ. of Wisconsin) S4
-
-**NEEDS UPDATING**
-
-The following is required for using spack to build and run software with any of the compilers below.
-For Intel (classic):
-```
-module purge
-module use /data/prod/jedi/spack-stack/spack-stack-1.8.0/envs/ue-intel-2021.10.0/install/modulefiles/Core
-module load stack-intel/2021.10.0
-module load stack-intel-oneapi-mpi/2021.10.0
-module load stack-python/3.11.7
-```
-
-### Amazon Web Services Parallelcluster Ubuntu 20.04
-
-**MISSING**
-
-### Amazon Web Services Red Hat 8
-
-**MISSING**
-
 ## Known issues
 
 ### met@12.0.1 build errors with older versions of gcc
@@ -419,7 +394,4 @@ spack stage met
 # edit cache/build_stage/neptune/spack-stage-met-12.0.1-YOUR-HASH-HERE/spack-src/src/basic/vx_config/temp_file.cc
 # and remove the line containing "int errno"
 spack install --dont-restage --verbose --no-cache
-```
-
-```
 ```
