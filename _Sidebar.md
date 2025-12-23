@@ -1,3 +1,3 @@
 # Navigation
 * [Home](Home)
-* [Previous releases](Home-old)
+* [Release 1.9.3 and earlier](Home-old)
