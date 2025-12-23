@@ -40,7 +40,7 @@ source setup.sh
 * [Configuration files and templates](Configuration-Files-And-Templates)
 * [Preconfigured (tier-1) sites](Preconfigured-Sites)
 * [Configurable (tier-2) sites, user systems](Configurable-Sites)
-* [User installations and extensions of environments for existing sites](New-and-Chained-Environments)
+* [User installations and extensions of environments for existing sites](New-and-chained-environments-for-existing-sites)
 * [Creating new site configurations, user systems](New-Site-Configs)
 * [Containers](Containers)
 * [Spack extension](Spack-Extension)
