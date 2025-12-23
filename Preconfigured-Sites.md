@@ -4,9 +4,8 @@ This page provides general information on the supported platforms, such as the l
 
 **Note.** To support users who consistently want the latest release, on NOAA RDHPCS tier 1 platforms, soft links pointing to the modulefiles associated with the latest release of the Unified Environment are provided under the main spack-stack directory. The usage consists of `module use /path/to/spack-stack/latest-ue-<compiler>`, and then loading the spack-stack meta-modules as usual. These soft links should be updated when each release is finalized.
 
-| Organization        | System                | Compilers          | Location of top-level spack-stack directory          | Maintainers     |
+| Organization        | HPC system            | Compilers          | Location of top-level spack-stack directory          | Maintainers     |
 | ------------------- | --------------------- | ------------------ | ---------------------------------------------------- | --------------- |
-| **HPC systems**                                                                                                                           |
 | MSU                 | Hercules              | GCC, oneAPI        | `/apps/contrib/spack-stack/`                         | EPIC / JCSDA    |
 |                     | Orion                 | oneAPI             | `/apps/contrib/spack-stack/`                         | EPIC / JCSDA    |
 | NASA                | Discover SCU17        | GCC, Intel         | `/gpfsm/dswdev/jcsda/spack-stack/scu17/`             | JCSDA           |
@@ -21,7 +20,9 @@ This page provides general information on the supported platforms, such as the l
 |                     | Narwhal               | GCC, oneAPI        | `/p/app/projects/NEPTUNE/spack-stack/`               | NRL             |
 |                     | Nautilus              | GCC, oneAPI        | `/p/app/projects/NEPTUNE/spack-stack/`               | NRL             |
 | Univ. of Wisconsin  | S4                    | Intel              | `/data/prod/jedi/spack-stack/`                       | TBD             |
-| **Cloud platforms**                                                                                                                       |
+
+| Organization        | Cloud platform        | Compilers          | Location of top-level spack-stack directory          | Maintainers     |
+| ------------------- | --------------------- | ------------------ | ---------------------------------------------------- | --------------- |
 | Amazon Web Services | AMI Red Hat 8         | GCC                | `/home/ec2-user/spack-stack/`                        | JCSDA           |
 | NOAA (RDHPCS)       | RDHPCS Parallel Works | Intel              | `/contrib/spack-stack-rocky8/`                       | EPIC / JCSDA    |
 | U.S. Navy (HPCMP)   | HPCMP Parallel Works  | GCC, oneAPI        | `/project/spack-stack/`                              | NRL             |
@@ -63,7 +64,7 @@ module purge
 module use /nobackup/gmao_SIteam/modulefiles
 ``
 
-### NAVY Atlantis, Blueback, Narwhal, Nautilus
+### U.S. Navy Atlantis, Blueback, Narwhal, Nautilus
 
 The following is required for building new spack environments with any supported compiler on this platform.
 ``
@@ -87,37 +88,7 @@ For official deployments on `spack-stack` on Acorn, be mindful of umask and grou
 
 Note that for the installation using Intel 19, the system GCC, 7.5.0, is used on the backend for the Intel compiler. More recent versions of GCC are not reliably compatible. Intel 19 is not reliably compatible with C++17 standards. Without a handful of package version restrictions, certain package builds will break, usually in the configure stage.
 
-.. note::
-   System-wide `spack` software installations are maintained by NCO on this platform, which are not associated with spack-stack.
-
-
-.. _Preconfigured_Sites_Parallel_Works:
-
-----------------------------------------
-NOAA Parallel Works (AWS, Azure, Gcloud)
-----------------------------------------
-
-The following is required for building new spack environments with any supported compiler on this platform. The default module path needs to be removed, otherwise spack detects the system as Cray.
-
-.. code-block:: console
-
-   module purge
-
-
-.. _Preconfigured_Sites_Parallel_Works_Navy:
-
-----------------------------------------
-U.S. Navy Parallel Works (AWS)
-----------------------------------------
-
-The following is required for building new spack environments with GNU on this platform.
-
-.. code-block:: console
-
-   umask 0022
-   module purge
-   scl enable gcc-toolset-13 bash
-
+**Note.** System-wide `spack` software installations are maintained by NCO on this platform, which are not associated with spack-stack.
 
 .. _Preconfigured_Sites_Gaea_C5:
 
@@ -222,6 +193,26 @@ The following is required for building new spack environments with any supported
 .. code-block:: console
 
    module purge
+
+
+### NOAA Parallel Works (AWS, Azure, Gcloud)
+
+The following is required for building new spack environments with any supported compiler on this platform. The default module path needs to be removed, otherwise spack detects the system as Cray.
+```
+module purge
+```
+
+### U.S. Navy Parallel Works (AWS)
+----------------------------------------
+
+The following is required for building new spack environments with GNU on this platform.
+
+.. code-block:: console
+
+   umask 0022
+   module purge
+   scl enable gcc-toolset-13 bash
+
 
 
 .. _Preconfigured_Sites_AWS_Parallelcluster:
