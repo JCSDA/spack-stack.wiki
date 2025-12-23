@@ -19,8 +19,6 @@ Spack-stack is a collaborative effort between:
 
 For more information about the organization of the spack-stack project, see the [Project Charter](Project-Charter).
 
-## Table of Contents
-
 The documentation is organized into different sections targeting end users, advanced users, and developers of spack-stack.
 
 End users who wish to build software with existing spack-stack installatons on fully-supported (tier-1) platforms should consult the _End user docs_ linked below. Advanced users who wish to deploy spack-stack on other systems, as well as developers of spack-stack, should consult the _Developers and advanced user docs_ linked below.
@@ -29,6 +27,6 @@ End users who wish to build software with existing spack-stack installatons on f
 
 * [Home](Home)
 * [Project Charter](Project-Charter)
-* [Developers and advanced user docs](Developer-Section)
+* [Developers and advanced user docs](Developer-Corner)
 * [End user docs release 2.0.0](Release-2.0.0)
-* [End user docs release 1.9.3 and earlier](Home-PreV2)
+* [End user docs release 1.9.3 and earlier](spack-stack-v1)
