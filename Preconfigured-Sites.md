@@ -2,7 +2,7 @@
 
 This page provides general information on the supported platforms, such as the location of the spack-stack installations on tier 1 platforms and instructions on how to set up an environment for _building_ spack-stack environments. Information on _using_ spack-stack environments for development of downstream applications is available in the release-specific end user docs from the [top page of the Wiki](Home)
 
-**Note.** To support users who consistently want the latest release, on NOAA RDHPCS tier 1 platforms, soft links pointing to the modulefiles associated with the latest release of the Unified Environment are provided under the main spack-stack directory. The usage consists of ``module use /path/to/spack-stack/latest-ue-<compiler>``, and then loading the spack-stack meta-modules as usual. These soft links should be updated when each release is finalized.
+**Note.** To support users who consistently want the latest release, on NOAA RDHPCS tier 1 platforms, soft links pointing to the modulefiles associated with the latest release of the Unified Environment are provided under the main spack-stack directory. The usage consists of `module use /path/to/spack-stack/latest-ue-<compiler>`, and then loading the spack-stack meta-modules as usual. These soft links should be updated when each release is finalized.
 
 | Organization        | System                | Compilers          | Location of top-level spack-stack directory          | Maintainers     |
 | ------------------- | --------------------- | ------------------ | ---------------------------------------------------- | --------------- |
@@ -31,64 +31,64 @@ This page provides general information on the supported platforms, such as the l
 The following is required for building new spack environments with any supported compiler on this platform.
 
 To access the `/apps/contrib/spack-stack` directory, first log into `orion-devel-1` or `orion-devel-2`. Then `sudo` to `role-epic` account.
-```
+``
 module purge
 module load spack-managed-x86-64_v3/v1.0
-```
+``
 
 ### MSU Hercules
 
 The following is required for building new spack environments with any supported compiler on this platform.
 
 To access the `/apps/contrib/spack-stack` directory, first log into `hercules-devel-1` or `hercules-devel-2`. Then `sudo` to `role-epic` account.
-```
+``
 module purge
 module load spack-managed-x86-64_v3/v1.0
-```
+``
 
 ### NASA Discover SCU17
 
 The following is required for building new spack environments with any supported compiler on this platform.
-```
+``
 module purge
 module use /discover/swdev/gmao_SIteam/modulefiles-SLES15
 module use /discover/swdev/jcsda/spack-stack/scu17/modulefiles
-```
+``
 
 ### NASA NAS
 
 The following is required for building new spack environments with any supported compiler on this platform.
-```
+``
 module purge
 module use /nobackup/gmao_SIteam/modulefiles
-```
+``
 
 ### NAVY Atlantis, Blueback, Narwhal, Nautilus
 
 The following is required for building new spack environments with any supported compiler on this platform.
-```
+``
 umask 0022
 module purge
-```
+``
 
 ### NCAR-Wyoming Derecho
 
 The following is required for building new spack environments with any supported compiler on this platform.
 
-```
+``
 module --force purge
-```
+``
 
 ### NOAA Acorn (WCOSS2 test system)
 
-On WCOSS2 OpenSUSE sets `CONFIG_SITE` which causes libraries to be installed in ``lib64``, breaking the ``lib`` assumption made by some packages. Therefore, ``CONFIG_SITE`` should remain set to empty in ``compilers.yaml``.
+On WCOSS2 OpenSUSE sets `CONFIG_SITE` which causes libraries to be installed in `lib64`, breaking the `lib` assumption made by some packages. Therefore, `CONFIG_SITE` should remain set to empty in `compilers.yaml`.
 
-For official deployments on ``spack-stack`` on Acorn, be mindful of umask and group ownership, as these can be finicky. The umask value should be 002, otherwise various files can be assigned to the wrong group. In any case, running something to the effect of ``chgrp nceplibs <spack-stack dir> -R`` and ``chmod o+rX <spack-stack dir> -R`` after the whole installation is done is a good idea.
+For official deployments on `spack-stack` on Acorn, be mindful of umask and group ownership, as these can be finicky. The umask value should be 002, otherwise various files can be assigned to the wrong group. In any case, running something to the effect of `chgrp nceplibs <spack-stack dir> -R` and `chmod o+rX <spack-stack dir> -R` after the whole installation is done is a good idea.
 
 Note that for the installation using Intel 19, the system GCC, 7.5.0, is used on the backend for the Intel compiler. More recent versions of GCC are not reliably compatible. Intel 19 is not reliably compatible with C++17 standards. Without a handful of package version restrictions, certain package builds will break, usually in the configure stage.
 
 .. note::
-   System-wide ``spack`` software installations are maintained by NCO on this platform, which are not associated with spack-stack.
+   System-wide `spack` software installations are maintained by NCO on this platform, which are not associated with spack-stack.
 
 
 .. _Preconfigured_Sites_Parallel_Works:
@@ -125,7 +125,7 @@ The following is required for building new spack environments with GNU on this p
 NOAA RDHPCS Gaea C5
 ------------------------------
 
-The following is required for building new spack environments with Intel on this platform.. Don't use ``module purge`` on Gaea!
+The following is required for building new spack environments with Intel on this platform.. Don't use `module purge` on Gaea!
 
 .. code-block:: console
 
@@ -136,10 +136,10 @@ The following is required for building new spack environments with Intel on this
 
 
 .. note::
-   On Gaea, running ``module available`` without the option ``-t`` can lead to an error: ``/usr/bin/lua5.3: /opt/cray/pe/lmod/lmod/libexec/Spider.lua:568: stack overflow``
+   On Gaea, running `module available` without the option `-t` can lead to an error: `/usr/bin/lua5.3: /opt/cray/pe/lmod/lmod/libexec/Spider.lua:568: stack overflow`
 
 .. note::
-   On Gaea, a current limitation is that any executable that is linked against the MPI library (``cray-mpich``) must be run through ``srun`` on a compute node, even if it is run serially (one process). This is in particular a problem when using ``ctest`` for unit testing created by the ``ecbuild add_test`` macro. A workaround is to use the `cmake` cross-compiling emulator for this:
+   On Gaea, a current limitation is that any executable that is linked against the MPI library (`cray-mpich`) must be run through `srun` on a compute node, even if it is run serially (one process). This is in particular a problem when using `ctest` for unit testing created by the `ecbuild add_test` macro. A workaround is to use the `cmake` cross-compiling emulator for this:
 
 .. code-block:: console
 
@@ -152,7 +152,7 @@ The following is required for building new spack environments with Intel on this
 NOAA RDHPCS Gaea C6
 ------------------------------
 
-The following is required for building new spack environments with Intel on this platform.. Don't use ``module purge`` on Gaea!
+The following is required for building new spack environments with Intel on this platform.. Don't use `module purge` on Gaea!
 
 .. code-block:: console
 
@@ -163,10 +163,10 @@ The following is required for building new spack environments with Intel on this
 
 
 .. note::
-   On Gaea, running ``module available`` without the option ``-t`` can lead to an error: ``/usr/bin/lua5.3: /opt/cray/pe/lmod/lmod/libexec/Spider.lua:568: stack overflow``
+   On Gaea, running `module available` without the option `-t` can lead to an error: `/usr/bin/lua5.3: /opt/cray/pe/lmod/lmod/libexec/Spider.lua:568: stack overflow`
 
 .. note::
-   On Gaea, a current limitation is that any executable that is linked against the MPI library (``cray-mpich``) must be run through ``srun`` on a compute node, even if it is run serially (one process). This is in particular a problem when using ``ctest`` for unit testing created by the ``ecbuild add_test`` macro. A workaround is to use the `cmake` cross-compiling emulator for this:
+   On Gaea, a current limitation is that any executable that is linked against the MPI library (`cray-mpich`) must be run through `srun` on a compute node, even if it is run serially (one process). This is in particular a problem when using `ctest` for unit testing created by the `ecbuild add_test` macro. A workaround is to use the `cmake` cross-compiling emulator for this:
 
 .. code-block:: console
 
@@ -186,7 +186,7 @@ The following is required for building new spack environments with any supported
    module purge
 
 .. note::
-   On Hera, a dedicated node exists for ``ecflow`` server jobs (``hecflow01``). Users starting ``ecflow_server`` on the regular login nodes will see their servers being killed every few minutes, and may be barred from accessing the system.
+   On Hera, a dedicated node exists for `ecflow` server jobs (`hecflow01`). Users starting `ecflow_server` on the regular login nodes will see their servers being killed every few minutes, and may be barred from accessing the system.
 
 
 ------------------------------
@@ -200,7 +200,7 @@ The following is required for building new spack environments with any supported
    module purge
 
 .. note::
-   On Ursa, a dedicated node exists for ``ecflow`` server jobs is not currently available. It is expected that a dedicated node for ``ecflow`` will be available when Ursa is available as a production host.
+   On Ursa, a dedicated node exists for `ecflow` server jobs is not currently available. It is expected that a dedicated node for `ecflow` will be available when Ursa is available as a production host.
 
 .. _Preconfigured_Sites_Jet:
 
@@ -209,7 +209,7 @@ NOAA RDHPCS Jet
 ------------------------------
 
 .. warning::
-    Support for ``spack-stack`` on ``jet`` will cease on June 30, 2025. No new ``spack-stack`` installations will be performed as of January 1, 2025. The most recent ``spack-stack version`` on ``jet`` is ``v1.8.0``. Users wishing to use stacks newer than ``v1.8.0`` will need to use other hosts or install themselves.
+    Support for `spack-stack` on `jet` will cease on June 30, 2025. No new `spack-stack` installations will be performed as of January 1, 2025. The most recent `spack-stack version` on `jet` is `v1.8.0`. Users wishing to use stacks newer than `v1.8.0` will need to use other hosts or install themselves.
 
 .. _Preconfigured_Sites_S4:
 
@@ -354,7 +354,7 @@ The Linux and macOS configurations are **not** meant to be used as is, as user s
 AWS Ubuntu 24.04
 ----------------
 
-To build consult the ``README.md`` in the ``sites/tier2/aws-ubuntu2404``.
+To build consult the `README.md` in the `sites/tier2/aws-ubuntu2404`.
 
 This image can contain GCC and Intel compilers. It is strongly suggested that if you are to use either environment, it is suggested to separate environments into their own terminal. 
 
@@ -365,7 +365,7 @@ This image can contain GCC and Intel compilers. It is strongly suggested that if
 AWS Rocky8
 ----------
 
-To build consult the ``README.md`` in the ``sites/tier2/aws-rocky8``.
+To build consult the `README.md` in the `sites/tier2/aws-rocky8`.
 
 This image can contain GCC and Intel compilers. It is strongly suggested that if you are to use either environment, it is suggested to separate environments into their own terminal.
 
@@ -376,7 +376,7 @@ This image can contain GCC and Intel compilers. It is strongly suggested that if
 Azure Ubuntu 24.04 with Nvidia compilers
 ----------------------------------------
 
-This site config describes a minimal spack-stack install suitable for an Ubuntu 24.04 VM with Nvidia HPC SDK 25.1. For instructions on setting up the VM before building spack-stack, consult the ``README.md`` in the ``sites/tier2/ubuntu2404-nvhpc``.
+This site config describes a minimal spack-stack install suitable for an Ubuntu 24.04 VM with Nvidia HPC SDK 25.1. For instructions on setting up the VM before building spack-stack, consult the `README.md` in the `sites/tier2/ubuntu2404-nvhpc`.
 
 This configuration is experimental.
 
@@ -388,9 +388,9 @@ Today, this configuration installs many low-level packages using the operating s
 Create local environment
 ========================
 
-The following instructions install a new spack environment on a pre-configured site. Instructions for creating a new site config on a configurable system (i.e. a generic Linux or macOS system) can be found in :numref:`Section %s <NewSiteConfigs>`. The options for the ``spack stack`` extension are explained in :numref:`Section %s <SpackStackExtension>`.
+The following instructions install a new spack environment on a pre-configured site. Instructions for creating a new site config on a configurable system (i.e. a generic Linux or macOS system) can be found in :numref:`Section %s <NewSiteConfigs>`. The options for the `spack stack` extension are explained in :numref:`Section %s <SpackStackExtension>`.
 
-The following instructions apply to the basic environments (``unified-dev``, ``skylab-dev``, ``neptune-dev``). Add-on (i.e. chained) environments and the ``cylc`` environment require special instructions (see below).
+The following instructions apply to the basic environments (`unified-dev`, `skylab-dev`, `neptune-dev`). Add-on (i.e. chained) environments and the `cylc` environment require special instructions (see below).
 
 .. code-block:: console
 
@@ -455,11 +455,11 @@ The following instructions apply to the basic environments (``unified-dev``, ``s
 
 For installing chained environments, the user is referred to section :numref:`%s <Add_Test_Packages>`.
 
-The ``cylc`` environment is another special environment. This environment is not chained, thus the instructions provided above until and including the ``spack install`` are still valid. The following differences apply:
+The `cylc` environment is another special environment. This environment is not chained, thus the instructions provided above until and including the `spack install` are still valid. The following differences apply:
 
-1. The ``cylc`` environment can only be built with a reasonably recent version of the GNU compilers (``gcc`` version ``10`` or later, as long as spack-stack in general supports the version; see section :numref:`%s <NewSiteConfigs>` for a compiler compatibility matrix). Further, on Cray systems, the Cray compiler wrappers can not be used (see the comment in ``configs/sites/tier1/narwhal/compilers.yaml``). Note that, as long as the ``cylc`` environment does not use MPI (which is currently the case), it is not necessary to toggle the ``wrappers`` variant for the external ``cray-mpich`` package when using the native compilers without the Cray wrappers.
+1. The `cylc` environment can only be built with a reasonably recent version of the GNU compilers (`gcc` version `10` or later, as long as spack-stack in general supports the version; see section :numref:`%s <NewSiteConfigs>` for a compiler compatibility matrix). Further, on Cray systems, the Cray compiler wrappers can not be used (see the comment in `configs/sites/tier1/narwhal/compilers.yaml`). Note that, as long as the `cylc` environment does not use MPI (which is currently the case), it is not necessary to toggle the `wrappers` variant for the external `cray-mpich` package when using the native compilers without the Cray wrappers.
 
-2. Instead of creating ``tcl`` or ``lmod`` modules and the associated meta-modules, this environment creates a spack environment view in ``/path/to/spack-stack/envs/env-name/view``. In order to use the ``cylc`` installation provided in that view, the user is advised to create a ``cylc-wrapper`` similar to the following bash script, and then create an alias ``cylc`` pointing to the wrapper script. This approach ensures that the environment in which ``cylc`` operates is encapsulated from the environment that users or ``cylc`` tasks operate in.
+2. Instead of creating `tcl` or `lmod` modules and the associated meta-modules, this environment creates a spack environment view in `/path/to/spack-stack/envs/env-name/view`. In order to use the `cylc` installation provided in that view, the user is advised to create a `cylc-wrapper` similar to the following bash script, and then create an alias `cylc` pointing to the wrapper script. This approach ensures that the environment in which `cylc` operates is encapsulated from the environment that users or `cylc` tasks operate in.
 
 .. code-block:: bash
 
@@ -487,12 +487,12 @@ The ``cylc`` environment is another special environment. This environment is not
 Extending environments
 ======================
 
-Additional packages (and their dependencies) or new versions of packages can be added to existing environments. It is recommended to take a backup of the existing environment directory (e.g. using ``rsync``) or test this first as described in :numref:`Section %s <MaintainersSection_Testing_New_Packages>`, especially if new versions of packages are added that act themselves as dependencies for other packages. In some cases, adding new versions of packages will require rebuilding large portions of the stack, for example if a new version of ``hdf5`` is needed. In this case, it is recommended to start over with an entirely new environment.
+Additional packages (and their dependencies) or new versions of packages can be added to existing environments. It is recommended to take a backup of the existing environment directory (e.g. using `rsync`) or test this first as described in :numref:`Section %s <MaintainersSection_Testing_New_Packages>`, especially if new versions of packages are added that act themselves as dependencies for other packages. In some cases, adding new versions of packages will require rebuilding large portions of the stack, for example if a new version of `hdf5` is needed. In this case, it is recommended to start over with an entirely new environment.
 
-In the simplest case, a new package (and its basic dependencies) or a new version of an existing package that is not a dependency for other packages can be added as described in the following example for a new version of ``ecmwf-atlas``.
+In the simplest case, a new package (and its basic dependencies) or a new version of an existing package that is not a dependency for other packages can be added as described in the following example for a new version of `ecmwf-atlas`.
 
-1. Check if the package has any variants defined in the common (``env_dir/common/packages.yaml``) or site (``env_dir/site/packages.yaml``) package config and make sure that these are reflected
-   correctly in the ``spec`` command:
+1. Check if the package has any variants defined in the common (`env_dir/common/packages.yaml`) or site (`env_dir/site/packages.yaml`) package config and make sure that these are reflected
+   correctly in the `spec` command:
 
 .. code-block:: console
 
@@ -504,7 +504,7 @@ In the simplest case, a new package (and its basic dependencies) or a new versio
 
    spack add ecmwf-atlas@0.29.0
 
-3. Run ``concretize`` step
+3. Run `concretize` step
 
 .. code-block:: console
 
@@ -516,7 +516,7 @@ In the simplest case, a new package (and its basic dependencies) or a new versio
 
    spack install [--verbose] [--fail-fast]
 
-Further information on how to define variants for new packages, how to use these non-standard versions correctly as dependencies, ..., can be found in the `Spack Documentation <https://spack.readthedocs.io/en/latest>`_. Details on the ``spack stack`` extension of the ``spack`` are provided in :numref:`Section %s <SpackStackExtension>`.
+Further information on how to define variants for new packages, how to use these non-standard versions correctly as dependencies, ..., can be found in the `Spack Documentation <https://spack.readthedocs.io/en/latest>`_. Details on the `spack stack` extension of the `spack` are provided in :numref:`Section %s <SpackStackExtension>`.
 
 .. note::
-   Instead of ``spack add ecmwf-atlas@0.29.0``, ``spack concretize`` and ``spack install``, one can also just use ``spack install ecmwf-atlas@0.29.0`` after checking in the first step (``spack spec``) that the package will be installed as desired.
+   Instead of `spack add ecmwf-atlas@0.29.0`, `spack concretize` and `spack install`, one can also just use `spack install ecmwf-atlas@0.29.0` after checking in the first step (`spack spec`) that the package will be installed as desired.
