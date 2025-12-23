@@ -1,97 +1,60 @@
 ## Overview
 
-The following instructions install a new spack environment on a pre-configured site. Instructions for creating a new site config on a configurable system (i.e. a generic Linux or macOS system) can be found in :numref:`Section %s <NewSiteConfigs>`. The options for the `spack stack` extension are explained in :numref:`Section %s <SpackStackExtension>`.
+The following instructions cover installing new spack environments on a pre-configured site and extending existing environments through environment chaining.
 
-The following instructions apply to the basic environments (`unified-dev`, `skylab-dev`, `neptune-dev`). Add-on (i.e. chained) environments and the `cylc` environment require special instructions (see below).
+### New environments
 
-.. code-block:: console
+The following instructions apply to the basic environments (`unified-dev`, `skylab-dev`, `neptune-dev`).
+```
+git clone --recurse-submodules https://github.com/jcsda/spack-stack
+cd spack-stack
+```
+Ensure Python 3.6+ is available and the default before sourcing spack. Note this is only used for building the environment. Once the environment is built, spack-stack provides the proper python executable which needs to be utilized to build applications with the newly created environment.
+```
+# Source spack from submodule, set ${SPACK_STACK_DIR}, and more
+source setup.sh
 
-   git clone --recurse-submodules https://github.com/jcsda/spack-stack.git
-   cd spack-stack
+# See a list of sites and templates
+spack stack create env -h
 
-   # Ensure Python 3.6+ is available and the default before sourcing spack.
-   # Note this is only used for building the environment. Once the
-   # environment is built, spack-stack provides the proper python
-   # executable which needs to be utilized to build applications with the
-   # newly created environment.
+# Create a pre-configured Spack environment (copies site-specific,
+# application-specific, and common config files into the environment directory).
+# Depending on the site, the --compiler argument may require a specific version,
+# for example --compiler=oneapi-2025.3.0 (see packages_*.yaml in site directory).
+spack stack create env --site=hera --template=unified-dev --name=unified-dev.hera.intel --compiler=intel
 
-   # Sources Spack from submodule and sets ${SPACK_STACK_DIR}
-   source setup.sh
+# Activate the newly created environment
+# Optional: decorate the command line prompt using -p
+# In some cases, this can mess up long lines in bash, because color codes are not escaped
+# correctly. In this case, use export SPACK_COLOR='never' first.
+cd envs/unified-dev.hera.intel/
+spack env activate [-p] .
 
-   # See a list of sites and templates
-   spack stack create env -h
+# Optionally edit config files (spack.yaml, packages.yaml compilers.yaml, modules.yaml, ...)
 
-   # Create a pre-configured Spack environment in envs/<template>.<site>
-   # (copies site-specific, application-specific, and common config files into the environment directory)
-   spack stack create env --site hera --template unified-dev --name unified-dev.hera.intel --compiler intel
+# Process/concretize the specs; optionally check for duplicate packages
+spack concretize --force --fresh
+${SPACK_STACK_DIR}/util/show_duplicate_packages.py
 
-   # Activate the newly created environment
-   # Optional: decorate the command line prompt using -p
-   #     Note: in some cases, this can mess up long lines in bash
-   #     because color codes are not escaped correctly. In this
-   #     case, use export SPACK_COLOR='never' first.
-   cd envs/unified-dev.hera.intel/
-   spack env activate [-p] .
+# Install the environment, can use --source to install the source code
+# with the compiled binary package. If a build cache is available for
+# the system (check with spack mirror list), add --no-check-signature
+# or --no-cache (install from source).
+spack install [--source] [--verbose] [--fail-fast] [--no-check-signature|--no-cache]
 
-   # Optionally edit config files (spack.yaml, packages.yaml compilers.yaml, modules.yaml, ...)
-   emacs spack.yaml
-   emacs common/*.yaml
-   emacs site/*.yaml
+# Create lua or tcl module files (check site config modules.yaml)
+spack module [lmod|tcl] refresh
 
-   # Process/concretize the specs; optionally check for duplicate packages
-   spack concretize | ${SPACK_STACK_DIR}/util/show_duplicate_packages.py
+# Create meta-modules for compiler and mpi
+spack stack setup-meta-modules
+```
+You may want to capture the output from `spack concretize` `spack install` commands in log files. For example:
+```
+spack concretize ... 2>&1 | tee log.concretize
+spack install ... 2>&1 | tee log.install
+```
 
-   # Optional step for systems with a pre-configured spack mirror, see below.
-
-   # Install the environment, recommended to always use --source
-   # to install the source code with the compiled binary package
-   spack install --source [--verbose] [--fail-fast]
-
-   # Create lua module files
-   spack module lmod refresh
-
-   # Create meta-modules for compiler, mpi, python
-   spack stack setup-meta-modules
-
-   # Check permissions for systems where non-owning users/groups need access
-   ${SPACK_STACK_DIR}/util/check_permissions.sh
-
-.. note::
-  You may want to capture the output from :code:`spack concretize` and :code:`spack install` comands in log files.
-  For example:
-
-  .. code-block:: bash
-
-    spack concretize 2>&1 | tee log.concretize
-    spack install [--verbose] [--fail-fast] 2>&1 | tee log.install
-
-For installing chained environments, the user is referred to section :numref:`%s <Add_Test_Packages>`.
-
-The `cylc` environment is another special environment. This environment is not chained, thus the instructions provided above until and including the `spack install` are still valid. The following differences apply:
-
-1. The `cylc` environment can only be built with a reasonably recent version of the GNU compilers (`gcc` version `10` or later, as long as spack-stack in general supports the version; see section :numref:`%s <NewSiteConfigs>` for a compiler compatibility matrix). Further, on Cray systems, the Cray compiler wrappers can not be used (see the comment in `configs/sites/tier1/narwhal/compilers.yaml`). Note that, as long as the `cylc` environment does not use MPI (which is currently the case), it is not necessary to toggle the `wrappers` variant for the external `cray-mpich` package when using the native compilers without the Cray wrappers.
-
-2. Instead of creating `tcl` or `lmod` modules and the associated meta-modules, this environment creates a spack environment view in `/path/to/spack-stack/envs/env-name/view`. In order to use the `cylc` installation provided in that view, the user is advised to create a `cylc-wrapper` similar to the following bash script, and then create an alias `cylc` pointing to the wrapper script. This approach ensures that the environment in which `cylc` operates is encapsulated from the environment that users or `cylc` tasks operate in.
-
-.. code-block:: bash
-
-   > cat cylc-wrapper
-
-   #!/bin/bash
-
-   # Define environment variable CYLC_INSTALL_PREFIX here,
-   # pointing to /path/to/spack-stack/envs/env-name/view,
-   # or make sure the user did set it before calling the wrapper
-   [ -z ${CYLC_INSTALL_PREFIX} ] && echo "CYLC_INSTALL_PREFIX not set!" && exit 1
-
-   PATH=${CYLC_INSTALL_PREFIX}/bin:$PATH
-   unset PYTHONPATH
-   cylc "$@"
-
-   > alias
-   
-   alias cylc='/path/to/cylc-wrapper'
-
+### Chained environments
 
 .. _Preconfigured_Sites_ExtendingEnvironments:
 
@@ -132,3 +95,33 @@ Further information on how to define variants for new packages, how to use these
 
 .. note::
    Instead of `spack add ecmwf-atlas@0.29.0`, `spack concretize` and `spack install`, one can also just use `spack install ecmwf-atlas@0.29.0` after checking in the first step (`spack spec`) that the package will be installed as desired.
+
+### Special environments
+
+For installing chained environments, the user is referred to section :numref:`%s <Add_Test_Packages>`.
+
+The `cylc` environment is another special environment. This environment is not chained, thus the instructions provided above until and including the `spack install` are still valid. The following differences apply:
+
+1. The `cylc` environment can only be built with a reasonably recent version of the GNU compilers (`gcc` version `10` or later, as long as spack-stack in general supports the version; see section :numref:`%s <NewSiteConfigs>` for a compiler compatibility matrix). Further, on Cray systems, the Cray compiler wrappers can not be used (see the comment in `configs/sites/tier1/narwhal/compilers.yaml`). Note that, as long as the `cylc` environment does not use MPI (which is currently the case), it is not necessary to toggle the `wrappers` variant for the external `cray-mpich` package when using the native compilers without the Cray wrappers.
+
+2. Instead of creating `tcl` or `lmod` modules and the associated meta-modules, this environment creates a spack environment view in `/path/to/spack-stack/envs/env-name/view`. In order to use the `cylc` installation provided in that view, the user is advised to create a `cylc-wrapper` similar to the following bash script, and then create an alias `cylc` pointing to the wrapper script. This approach ensures that the environment in which `cylc` operates is encapsulated from the environment that users or `cylc` tasks operate in.
+
+.. code-block:: bash
+
+   > cat cylc-wrapper
+
+   #!/bin/bash
+
+   # Define environment variable CYLC_INSTALL_PREFIX here,
+   # pointing to /path/to/spack-stack/envs/env-name/view,
+   # or make sure the user did set it before calling the wrapper
+   [ -z ${CYLC_INSTALL_PREFIX} ] && echo "CYLC_INSTALL_PREFIX not set!" && exit 1
+
+   PATH=${CYLC_INSTALL_PREFIX}/bin:$PATH
+   unset PYTHONPATH
+   cylc "$@"
+
+   > alias
+   
+   alias cylc='/path/to/cylc-wrapper'
+
