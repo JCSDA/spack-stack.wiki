@@ -29,4 +29,4 @@ For each site, the following configuration files can be present:
 - `packages_*.yaml`: compiler-specific package settings; these can include specific versions, for example `packages_gcc-12.2.0.yaml` and `packages_gcc-13.4.0.yaml`
 - `README.md`: additional information_ for this site
 
-The site configuration for each site must provide information on the compiler and MPI provider (`packages.yaml`, packages_*.yaml`) and which modules to generate (`modules.yaml`).
+The site configuration for each site must provide information on the compiler and MPI provider (`packages.yaml`, `packages_*.yaml`) and which modules to generate (`modules.yaml`).
