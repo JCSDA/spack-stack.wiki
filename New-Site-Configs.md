@@ -36,148 +36,76 @@ export HOMEBREW_ROOT=/usr/local
 
 These instructions are meant to be a reference that users can follow to set up their own system. Depending on the user's setup and needs, some steps will differ, some may not be needed and others may be missing. Also, the package versions may change over time.
 
-1. Install Apple's command line utilities.
-  - Launch the Terminal, found in `/Applications/Utilities`
-  - Type the following command string:
+Install Apple's command line utilities using the terminal found in `/Applications/Utilities`
+```
+xcode-select --install
+sudo xcode-select --switch /Library/Developer/CommandLineTools
+```
+If you encounter build errors for `gdal` later on in spack-stack, you may need to install the full `Xcode` application and then switch `xcode-select` over with `sudo xcode-select -s /Applications/Xcode.app/Contents/Developer` (change the path if you installed Xcode somewhere else).
 
-.. code-block:: console
+On Arm based Macs, prepend the `$PATH` environment variable to make sure that the Homebrew `bin` directory is found before `/usr/local/bin`.
+```
+export PATH=$HOMEBREW_ROOT/bin:$PATH
+```
+It is highly recommended to ensure that any remnants of a homebrew installation in `/usr/local` be removed on an Arm based Mac. For example, this situation can come about by migrating your old Mac (which was Intel based) to your new Mac which is Arm based.
 
-   xcode-select --install
-   sudo xcode-select --switch /Library/Developer/CommandLineTools
+Install the following prerequisites via Homebrew, since installing them with Spack and Apple's native clang compiler can be tricky.
+```
+brew install coreutils
+# For now, use gcc@12
+brew install gcc@12
+brew install git
+brew install git-lfs
+brew install lmod
+brew install wget
+brew install bash
+brew install curl
+brew install cmake
+brew install openssl
+brew install libiconv
+# Note - need to pin to version 5
+brew install qt@5
+brew install m4
+# Note - For Sonoma only: install pkg-config, diffutils and clingo
+brew install pkg-config
+brew install diffutils
+brew install clingo
+```
+On an Intel based Mac, regardless of MacOS version, you will need to also install pkg-config using homebrew. This is done to work around an issue where libraries (eg, openssl) cannot be properly found during code compilation.
+```
+# Intel based Mac only
+brew install pkg-config
+```
+For spack-stack-1.8.0 and newer, you must be using cmake 3.26+. Make sure you upgrade cmake in homebrew.
+```
+brew upgrade cmake
+```
+After installing bash with homebrew, you need to change your terminal application's default command to use :code:`$HOMEBREW_ROOT/bin/bash`. For example, with iterm2, you can click on the `Preferences` item in the `iTerm2` menu. Then click on the `Profiles` tab and enter `$HOMEBREW_ROOT/bin/bash` in the `Command` box. This is done to avoid issues with the macOS System Integrity Protection (SIP) mechanism when running bash scripts. See https://support.apple.com/en-us/HT204899 for more details about SIP.
 
-.. note::
-   If you encounter build errors for gdal later on in spack-stack (see :numref:`Section %s <KnownIssues>`), you may need to install the full `Xcode` application and then switch `xcode-select` over with `sudo xcode-select -s /Applications/Xcode.app/Contents/Developer` (change the path if you installed Xcode somewhere else).
+It is recommended to quit the terminal window at this point and then start up a fresh terminal window to make sure you proceed using a terminal that is running the `$HOMEBREW_ROOT/bin/bash` shell.
 
-.. note::
-   If you have clang 15.x, please read the Known Issues entry on clang 15.x (see :numref:`Section %s <KnownIssues>`).
+Activate the `lua` module environment (note: This is not persistent and must be done at the beginning of each session you intend to use spack-stack modules).
+```
+source $HOMEBREW_ROOT/opt/lmod/init/profile
+```
+Install `xquartz` using the provided binary at https://www.xquartz.org. This is required for forwarding of remote X displays, and for displaying the `ecflow` GUI, amongst others.
 
-2. Set up an environment using the native architecture
+Optional: Install MacTeX if planning to build the `jedi-tools` environment with LaTeX/PDF support. If the `jedi-tools` application is built with variant `+latex` to enable building LaTeX/PDF documentation, install [MacTeX](https://www.tug.org/mactex) and configure your shell to have it in the search path, for example:
+```
+export PATH="/usr/local/texlive/2023/bin/universal-darwin:$PATH"
+```
 
-    a. Arm
+#### Creating a new spack-stack environment
 
-       Open a terminal and verify that it is running with the Arm architecture.
+Remember to activate the `lua` module environment and have MacTeX in your search path, if applicable. It is also recommended to increase the stacksize limit to 65Kb using `ulimit -S -s unlimited`.
 
-       .. code-block:: console
-           
-           # In the terminal enter
-           arch
-           # this should respond with "arm64"
-
-       Add the homebrew bin directory to your PATH variable.
-       Make sure the homebrew bin path goes before `/usr/local/bin`.
-
-       .. code-block:: console
-           
-           export PATH=$HOMEBREW_ROOT/bin:$PATH
-
-       .. note::
-           It is highly recommended to ensure that any remnants of a homebrew installation in `/usr/local` be removed on an Arm based Mac. For example, this situation can come about by migrating your old Mac (which was Intel based) to your new Mac which is Arm based.
-
-    b. Intel
-
-       Open a terminal and verify that it is running with the Intel architecture.
-
-       .. code-block:: console
-           
-           # In the terminal enter
-           arch
-           # this should respond with "i386" or "x86_64"
-
-   From this point on, make sure you run the commands from the Terminal application matching the native arhcitecture of your Mac.
-   That is, verify that you have the correct architecture by running `arch` in the terminal window.
-   From `arch` you should see `arm64` for Arm, or see `x86_64` or `i386` for Intel.
-
-3. Install Homebrew
-
-   It is recommended to install the following prerequisites via Homebrew, as installing them with Spack and Apple's native clang compiler can be tricky.
-
-.. code-block:: console
-
-   brew install coreutils
-   # For now, use gcc@12
-   brew install gcc@12
-   brew install git
-   brew install git-lfs
-   brew install lmod
-   brew install wget
-   brew install bash
-   brew install curl
-   brew install cmake
-   brew install openssl
-   brew install libiconv
-   # Note - need to pin to version 5
-   brew install qt@5
-   brew install m4
-   # Note - For Sonoma only: install pkg-config, diffutils and clingo
-   brew install pkg-config
-   brew install diffutils
-   brew install clingo
-
-   # Note - only needed for running JCSDA's
-   # JEDI-Skylab system (using R2D2 localhost)
-   brew install mysql
-
-.. note::
-  On an Intel based Mac, regardless of MacOS version, you will need to also install pkg-config using homebrew.
-  This is done to work around an issue where libraries (eg, openssl) cannot be properly found during code compilation.
-
-.. code-block:: console
-
-  brew install pkg-config  # Intel based Mac only
-
-.. note::
-  For spack-stack-1.8.0 and newer, you must be using cmake 3.26+.
-  Make sure you upgrade cmake in homebrew.
-
-.. code-block:: console
-
-   brew upgrade cmake
-
-4. Configure your terminal to use the homebrew installed bash
-
-  After installing bash with homebrew, you need to change your terminal application's default command to use :code:`$HOMEBREW_ROOT/bin/bash`.
-  For example with iterm2, you can click on the :code:`preferences` item in the :code:`iTerm2` menu.
-  Then click on the :code:`Profiles` tab and enter :code:`$HOMEBREW_ROOT/bin/bash` in the :code:`Command` box.
-  This is done to avoid issues with the macOS System Integrity Protection (SIP) mechanism when running bash scripts.
-  See https://support.apple.com/en-us/HT204899 for more details about SIP.
-
-  It's recommended to quit the terminal window at this point and then start up a fresh terminal window to make sure you proceed using a terminal that is running the :code:`$HOMEBREW_ROOT/bin/bash` shell.
-
-5. Activate the `lua` module environment (note: This is not persistent and must be done at the beginning of each session you intend to use spack-stack modules).
-
-.. code-block:: console
-
-   source $HOMEBREW_ROOT/opt/lmod/init/profile
-
-6. Install xquartz using the provided binary at https://www.xquartz.org. This is required for forwarding of remote X displays, and for displaying the `ecflow` GUI, amongst others.
-
-7. Optional: Install MacTeX if planning to build the `jedi-tools` environment with LaTeX/PDF support
-
-   If the `jedi-tools` application is built with variant `+latex` to enable building LaTeX/PDF documentation, install MacTeX 
-   `MacTeX  <https://www.tug.org/mactex>`_ and configure your shell to have it in the search path, for example:
-
-.. code-block:: console
-
-   export PATH="/usr/local/texlive/2023/bin/universal-darwin:$PATH"
-
-This environment enables working with spack and building new software environments, as well as loading modules that are created by spack for building JEDI and UFS software.
-
-Creating a new environment
---------------------------
-
-Remember to activate the `lua` module environment and have MacTeX in your search path, if applicable. It is also recommended to increase the stacksize limit to 65Kb using `ulimit -S -s unlimited`. For further information on the various arguments used in the instructions below, see :numref:`Sections %s <NewSiteConfigs_macOS> and :numref:`%s <NewSiteConfigs_Linux>`.
-
-1. You will need to clone spack-stack (selecting your desired spack-stack branch) and its dependencies and activate the spack-stack tool. It is also a good idea to save the directory in your environment for later use.
-
-.. code-block:: console
-
-   git clone [-b develop OR release/branch-name] --recurse-submodules https://github.com/jcsda/spack-stack.git
-   cd spack-stack
-
-   # Sources Spack from submodule and sets ${SPACK_STACK_DIR}
-   source setup.sh
-
-2. Create a pre-configured environment with a default (nearly empty) site config and activate it (optional: decorate bash prompt with environment name; warning: this can scramble the prompt for long lines). The choice of the template depends on the applications you want to run, see `configs/templates/` in the spack-stack repo for the available options. The `unified-dev` templates creates the largest of all environments, because it contains everything needed for the NOAA Unified Forecast System, the JCSDA JEDI application, ...
+You will need to clone spack-stack (selecting your desired spack-stack branch) and its dependencies and activate the spack-stack tool. It is also a good idea to save the directory in your environment for later use.
+```
+git clone [-b develop OR release/branch-name] --recurse-submodules https://github.com/jcsda/spack-stack
+cd spack-stack
+source setup.sh
+```
+Create a pre-configured environment with a default (nearly empty) site config and activate it (optional: decorate bash prompt with environment name; warning: this can scramble the prompt for long lines). The choice of the template depends on the applications you want to run, see [here](Configuration-Files-And-Templates#templates) and `configs/templates/` in the spack-stack repo for the available options. The `unified-dev` templates creates the largest of all environments, because it contains everything needed for the NOAA Unified Forecast System, the JCSDA JEDI application, ...
 
 .. code-block:: console
 
