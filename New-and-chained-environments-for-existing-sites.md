@@ -19,7 +19,7 @@ See a list of sites and templates.
 ```
 spack stack create env -h
 ```
-Create a pre-configured Spack environment (copies site-specific, application-specific, and common config files into the environment directory). Depending on the site, the --compiler argument may require a specific version, for example --compiler=oneapi-2025.3.0 (see packages_*.yaml in site directory).
+Create a pre-configured Spack environment (copies site-specific, application-specific, and common config files into the environment directory). Depending on the site, the `--compiler` argument may require a specific version, for example `--compiler=oneapi-2025.3.0` (see `packages_*.yaml` in the site directory).
 ```
 spack stack create env --site=hera --template=unified-dev --name=unified-dev.hera.intel --compiler=intel
 ```
