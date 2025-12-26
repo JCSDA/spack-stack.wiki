@@ -1,0 +1,1 @@
+Containers are currently not supported in spack-stack version 2. Instructions will be provided at a later date.
