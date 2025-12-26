@@ -592,8 +592,130 @@ prepend-path CMAKE_PREFIX_PATH "${QT_PATH}"
 ```
 **Notes.** The dependency on `qt` is introduced by `ecflow`, which at present requires using `qt@5` - earlier or newer versions will not work. If `./qt-unified-linux-x64-online.run` fails to start with the error `qt.qpa.xcb: could not connect to display` and a role account is being used, follow the procedure described in https://www.thegeekdiary.com/how-to-set-x11-forwarding-export-remote-display-for-users-who-switch-accounts-using-sudo to export the display. A possible warning `xauth:  file /ncrc/home1/role.epic/.Xauthority does not exist` can be ignored, since this file gets created by the `xauth` command.
 
-### Texlive (TeX/LaTeX; optional)
+#### Texlive (TeX/LaTeX; optional)
 
 Building `texlive` isn't straightforward as it has many dependencies. Since it is only used to generated documentation for `spack-stack` (and other projects), i.e. not to compile any code, it makes no sense to build it with `spack`. We therefore require `texlive` or any other compatible TeX/LaTeX distribution as an external package.
 
 On many of the HPC systems, it is already available as a separate module or as part of the default operating system. On macOS, the MacTeX distribution provides a full and easy-to-install TeX/LaTeX environment (see above). On Linux, `texlive` can be installed using the default package manager (see above).
+
+#### GNU Compiler Collection (GCC)
+
+If a different GCC compiler is required than currently available, then a manual installation of GCC is a viable option. An alternative not explorer here is to perform an installation via Spack using the existing GCC compiler. Example instructions for a manual installation:
+```
+module purge
+mkdir -p /path/to/spack-stack/gcc-13.4.0/src
+cd /path/to/spack-stack/gcc-13.4.0/src
+
+wget https://github.com/gcc-mirror/gcc/archive/refs/tags/releases/gcc-13.4.0.tar.gz
+tar -xf gcc-13.4.0.tar.gz
+cd gcc-releases-gcc-13.4.0
+
+./contrib/download_prerequisites 2>&1 | tee log.download_prerequisites
+./configure --prefix=/path/to/spack-stack/gcc-13.4.0 --disable-multilib 2>&1 | tee log.configure
+make VERBOSE=1 -j8 2>&1 | tee log.make
+make check 2>&1 | tee log.check
+make install 2>&1 | tee log.install
+```
+Next, create modulefile `/path/to/spack-stack/gcc-13.4.0/modulefiles/gcc/13.4.0.lua` with the following contents:
+```
+help([[
+]])
+
+local pkgName    = myModuleName()
+local pkgVersion = myModuleVersion()
+local pkgNameVer = myModuleFullName()
+
+-- conflicts
+
+-- prerequisite modules
+load("slurm")
+prereq("slurm")
+
+-- compiler environment variables
+setenv("F77", "/path/to/spack-stack/gcc-13.4.0/bin/gfortran")
+setenv("FC",  "/path/to/spack-stack/gcc-13.4.0/bin/gfortran")
+setenv("CC",  "/path/to/spack-stack/gcc-13.4.0/bin/gcc")
+setenv("CXX", "/path/to/spack-stack/gcc-13.4.0/bin/g++")
+setenv("SERIAL_F77", "/path/to/spack-stack/gcc-13.4.0/bin/gfortran")
+setenv("SERIAL_FC",  "/path/to/spack-stack/gcc-13.4.0/bin/gfortran")
+setenv("SERIAL_CC",  "/path/to/spack-stack/gcc-13.4.0/bin/gcc")
+setenv("SERIAL_CXX", "/path/to/spack-stack/gcc-13.4.0/bin/g++")
+
+-- compiler flags and other environment variables
+
+prepend_path("PATH", "/path/to/spack-stack/gcc-13.4.0/bin")
+prepend_path("CPATH", "/path/to/spack-stack/gcc-13.4.0/include")
+prepend_path("LD_LIBRARY_PATH", "/path/to/spack-stack/gcc-13.4.0/lib/gcc/x86_64-pc-linux-gnu/13.4.0")
+prepend_path("LD_LIBRARY_PATH", "/path/to/spack-stack/gcc-13.4.0/lib64")
+
+-- module show info
+whatis("Name: " .. pkgName)
+whatis("Version: " .. pkgVersion)
+whatis("Category: compiler")
+whatis("Description: " .. pkgName)
+```
+#### OpenMPI
+
+If no suitable OpenMPI provider is available, and/or a Spack installation does not function correctly, the OpenMPI package can be installed manually. Configuring OpenMPI correctly is an advanced topic. There are many options to choose from during the `./configure` call. Sometimes, the correct fabric libraries must be loaded beforehand. In any case, knowledge about the underlying fabric on the system is required.
+
+The following instructions install OpenMPI 4.1.8 on a system with a Mellanox interconnect using the previously installed GCC 13.4.0 compiler:
+```
+module purge
+module load slurm
+
+module use /path/to/spack-stack/gcc-13.4.0/modulefiles
+module load gcc/13.4.0
+
+mkdir -p /path/to/spack-stack/openmpi-4.1.8/gcc-13.4.0/src
+cd /path/to/spack-stack/openmpi-4.1.8/gcc-13.4.0/src
+
+wget https://download.open-mpi.org/release/open-mpi/v4.1/openmpi-4.1.8.tar.gz
+tar -xf openmpi-4.1.8.tar.gz
+cd openmpi-4.1.8
+
+# Presumably all arguments except --prefix and --with-platform are unnecessary
+./configure \
+  --prefix=/path/to/spack-stack/openmpi-4.1.8/gcc-13.4.0 \
+  --with-platform=contrib/platform/mellanox/optimized 2>&1 | tee log.configure
+make VERBOSE=1 -j8 2>&1 | tee log.make
+make check 2>&1 | tee log.check
+make install 2>&1 | tee log.install
+```
+Next, create modulefile `/path/to/spack-stack/openmpi/4.1.8/gcc-13.4.0/modulefiles/openmpi/4.1.8.lua` with the following contents:
+```
+help([[
+]])
+
+local pkgName    = myModuleName()
+local pkgVersion = myModuleVersion()
+local pkgNameVer = myModuleFullName()
+
+-- conflicts
+
+-- prerequisite modules
+load("slurm")
+prereq("slurm")
+load("gcc/13.4.0")
+prereq("gcc/13.4.0")
+
+-- compiler environment variables
+setenv("MPICC",  "/path/to/spack-stack/openmpi-4.1.8/gcc-13.4.0/bin/mpicc")
+setenv("MPICXX", "/path/to/spack-stack/openmpi-4.1.8/gcc-13.4.0/bin/mpicxx")
+setenv("MPIF77", "/path/to/spack-stack/openmpi-4.1.8/gcc-13.4.0/bin/mpif77")
+setenv("MPIF90", "/path/to/spack-stack/openmpi-4.1.8/gcc-13.4.0/bin/mpif90")
+
+-- compiler flags and other environment variables
+prepend_path("PATH", "/path/to/spack-stack/openmpi-4.1.8/gcc-13.4.0/bin")
+prepend_path("CPATH", "/path/to/spack-stack/openmpi-4.1.8/gcc-13.4.0/include")
+prepend_path("LD_LIBRARY_PATH", "/path/to/spack-stack/openmpi-4.1.8/gcc-13.4.0/lib")
+prepend_path("LD_LIBRARY_PATH", "/path/to/spack-stack/openmpi-4.1.8/gcc-13.4.0/lib64")
+
+setenv("OMPI_MCA_rmaps_base_oversubscribe", "1")
+setenv("PRTE_MCA_rmaps_default_mapping_policy", ":oversubscribe")
+
+-- module show info
+whatis("Name: " .. pkgName)
+whatis("Version: " .. pkgVersion)
+whatis("Category: compiler")
+whatis("Description: " .. pkgName)
+```
