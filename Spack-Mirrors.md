@@ -82,5 +82,24 @@ The newly created local mirror should be listed at the top, which means that spa
 
 Proceed with the installation as usual on the air-gapped system.
 
-**Note** Depending on the environment to be installed, additional mirrors for `cargo` and `go` may be required. See [here](Utilities) for more information.
+**Note** Depending on the environment to be installed, additional mirrors for `cargo` and `go` may be required. See next sections for more information.
 
+### Cargo mirror
+
+spack-stack provides a set of utilities `util/fetch_cargo_deps.py`/`install_rust.sh` to download Rust/Cargo package dependencies and store them in a local directory for later use during `spack install`. This is required for installing on systems that do not have access to the internet during the `spack install` phase and complements other mirrors such as the Spack source mirror.
+
+Run `util/fetch_cargo_deps.py` in an active, concretized Spack environment to fetch Rust dependencies and store them in `${CARGO_HOME}`. You must either run the script with `spack-python` or have `spack-python` in your `${PATH}`. Ensure `${CARGO_HOME}` has the same value when `spack install` is run, or the correct value for the air-gapped system after transferring the Cargo mirror from the system with access to the internet.
+
+For each spec that is a `CargoPackage` or a `PythonPackage` with a `rust` dependency, the script will attempt to fetch all of its Cargo dependencies using `cargo` if available in the user’s environment, but will fall back to installing `cargo` and `rustup` from the internet using `install_rust.sh`.
+
+### Go mirror
+
+The `util/fetch_go_deps.py` utility prefetches Go dependencies and stores them in a local directory for later use during `spack install`. This is required for installing on systems that do not have access to the internet during the `spack install` phase and complements other mirrors such as the Spack source mirror.
+
+The `$GOMODCACHE` variable must be set, and the utility must be run in an active, concretized environment. It will scan Spack packages of type `GoPackage`, and fetch all dependencies based on the dependency listings found in those packages. The utilities will attempt to use each package’s `go` dependency, in which case these utilities must be run after `go` is installed. It will revert to using a system-installed `go` if available.
+
+The `go` mirror in `$GOMODCACHE` can then be transferred to an air-gapped system and used during `spack install` by setting `$GOMODCACHE` accordingly.
+
+## Binary caches
+
+Spack provides the capability ...
