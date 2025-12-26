@@ -61,7 +61,7 @@ The procedure is similar to using spack mirrors for local reuse, but a few addit
 
 On the air-gapped system: Create an environment as usual, activate it and run the concretization step (`spack concretize`), but do not start the installation yet. The concretization step may require configuring a bootstrap mirror first, see above.
 
-Copy the file `spack.lock` (in `envs/env-name/`) to the machine with full internet access using `scp`, for example.
+After successful concretization, copy the file `spack.lock` (in `envs/env-name/`) to the machine with full internet access using `scp`, for example.
 
 On the machine with full internet access: Load the basic external modules, if using a machine that is preconfigured for spack-stack, and make sure that `git-lfs` support is available (if necessary, load the external modules that spack-stack also uses). Check out the same version of spack-stack, run `setup.sh`, and then the following sequence of commands. The source mirror based on `spack.lock` will be placed in the directory specified by the `-d` argument passed to `spack mirror create`.
 
