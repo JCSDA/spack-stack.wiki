@@ -4,7 +4,6 @@ This page provides general information on the supported platforms, such as the l
 
 **Note.** To support users who consistently want the latest release, on NOAA RDHPCS tier 1 platforms, soft links pointing to the modulefiles associated with the latest release of the Unified Environment are provided under the main spack-stack directory. The usage consists of `module use /path/to/spack-stack/latest-ue-<compiler>`, and then loading the spack-stack meta-modules as usual. These soft links should be updated when each release is finalized.
 
-
 | Organization        | System                | Compilers          | Location of top-level spack-stack directory          | Maintainers     |
 | ------------------- | --------------------- | ------------------ | ---------------------------------------------------- | --------------- |
 |                     | **HPC systems**       |
@@ -25,6 +24,8 @@ This page provides general information on the supported platforms, such as the l
 |                     | **Cloud platforms**   |
 | NOAA (RDHPCS)       | RDHPCS Parallel Works | Intel              | `/contrib/spack-stack-rocky8/`                       | EPIC / JCSDA    |
 | U.S. Navy (HPCMP)   | HPCMP Parallel Works  | GCC, oneAPI        | `/project/spack-stack/`                              | NRL             |
+
+Many of these sites rely on manually installed external packages (see respective site configurations). In cases where such a package is not available from the OS or from a module provided by the system administrators, the spack-stack maintainers for the platform may have installed the package manually, following a procedure similar to the [generic instructions provided elsewhere in this documentation](New-Site-Configs#manual-installation-of-prerequisites). Check for a file named `README.md` in the site config directory for additional information.
 
 ### MSU Orion
 
