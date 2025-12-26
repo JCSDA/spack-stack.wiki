@@ -519,3 +519,81 @@ You now have a spack-stack environment that can be accessed by running `module u
 New site configurations under `configs/sites/tier{1,2}` can be created in different ways. One method is to start from an existing site config for a system that is similar to the new system, and modify the external packages, compilers, paths etc. manually. Another method is to follow the above instructions to install a spack-stack environment starting from the default (empty) site config. Either method requires familiarity with Spack and goes beyond what we can describe in detail here.
 
 In the latter case, the above instructions ensure that most of the information is already contained in the correct files. A viable approach is to create the new site config directory under `configs/sites/tier{1,2}` and copy the files from `envs/my-newly-created-env/site/` to this directory. If a site needs to support environments for multiple compilers, then the site's `packages.yaml` must be renamed to `packages_<compiler>.yaml` or `packages_<compiler>-<version>.yaml`.
+
+Often, a combination of the two approaches works best: starting from a default (empty) site config, create a first functional environment, copy the contents over to the new, permanent site config directory, then compare to an existing site config with a similar setup.
+
+### Manual installation of prerequisites
+
+In cases where the native OS package manager can't be used to install prerequisites (external packages), manual installations are needed. Several packages that are typically required in spack-stack environments and known to be difficult to install via Spack are covered in the following subsections.
+
+#### git-lfs
+
+Building `git-lfs` with spack isn't straightforward as it requires `go-bootstrap` and `go` language support, which many compilers don't build correctly. We therefore recommend treating `git-lfs` as an external package. On many of the HPC systems, it is already available as a separate module or as part of a `git` module. On macOS and Linux, it can be installed using `brew` or other package managers (see above). The following instructions install `git-lfs` on a CentOS 7.9 system from the OS rpm:
+```
+module purge
+cd /my/path/to/spack-stack/
+mkdir -p git-lfs-2.10.0/src
+cd git-lfs-2.10.0/src
+wget --content-disposition https://packagecloud.io/github/git-lfs/packages/el/7/git-lfs-2.10.0-1.el7.x86_64.rpm/download.rpm
+rpm2cpio git-lfs-2.10.0-1.el7.x86_64.rpm | cpio -idmv
+mv usr/* ../
+```
+Following this "installation", create a module from the following template:
+```
+#%Module1.0
+
+module-whatis "Provides git-lfs-2.10.0 for use with spack."
+
+conflict git-lfs
+
+proc ModulesHelp { } {
+puts stderr "Provides git-lfs-2.10.0 for use with spack."
+}
+
+# Set this value
+set GITLFS_PATH "/my/path/to/spack-stack/git-lfs-2.10.0"
+
+prepend-path PATH "${GITLFS_PATH}/bin"
+prepend-path MANPATH "${GITLFS_PATH}/share/man"
+```
+
+#### qt (qt@5)
+
+Building `qt` with spack isn't straightforward as it requires many libraries related to the graphical desktop that are often tied to the operating system, and which many compilers don't build correctly. We therefore recommend treating `qt` as an external package. On many of the HPC systems, it is already available as a separate module or provided by the operating system. On macOS and Linux, it can be installed using `brew` or other package managers (see above). 
+
+On HPC systems without a sufficient Qt5 installation, we install it outside of spack with the default OS compiler and then point to it in the site's `packages.yaml`. The following instructions install `qt@5.15.2` on Discover SCU16 in `/discover/swdev/jcsda/spack-stack/qt-5.15.2/5.15.2/gcc_64`.
+```
+mkdir -p /discover/swdev/jcsda/spack-stack/qt-5.15.2/src
+cd /discover/swdev/jcsda/spack-stack/qt-5.15.2/src
+wget --no-check-certificate http://download.qt.io/official_releases/online_installers/qt-unified-linux-x64-online.run
+chmod u+x qt-unified-linux-x64-online.run
+./qt-unified-linux-x64-online.run
+```
+Sign into Qt, select customized installation, choose `qt@5.15.2` only (uncheck all other boxes) and set install prefix to `/discover/swdev/jcsda/spack-stack/qt-5.15.2`. After the successful installation, create module `/discover/swdev/jcsda/spack-stack/modulefiles/qt/5.15.2` from the following template:
+```
+#%Module1.0
+
+module-whatis "Provides a qt-5.15.2 installation for use with spack."
+
+conflict qt
+
+proc ModulesHelp { } {
+puts stderr "Provides a qt-5.15.2 installation for use with spack."
+}
+
+# Set this value
+set QT_PATH "/discover/swdev/jcsda/spack-stack/qt-5.15.2/5.15.2/gcc_64"
+
+prepend-path PATH "${QT_PATH}/bin"
+prepend-path LD_LIBRARY_PATH "${QT_PATH}/lib"
+prepend-path LIBRARY_PATH "${QT_PATH}/lib"
+prepend-path CPATH "${QT_PATH}/include"
+prepend-path CMAKE_PREFIX_PATH "${QT_PATH}"
+```
+**Notes.** The dependency on `qt` is introduced by `ecflow`, which at present requires using `qt@5` - earlier or newer versions will not work. If `./qt-unified-linux-x64-online.run` fails to start with the error `qt.qpa.xcb: could not connect to display` and a role account is being used, follow the procedure described in https://www.thegeekdiary.com/how-to-set-x11-forwarding-export-remote-display-for-users-who-switch-accounts-using-sudo to export the display. A possible warning `xauth:  file /ncrc/home1/role.epic/.Xauthority does not exist` can be ignored, since this file gets created by the `xauth` command.
+
+### Texlive (TeX/LaTeX; optional)
+
+Building `texlive` isn't straightforward as it has many dependencies. Since it is only used to generated documentation for `spack-stack` (and other projects), i.e. not to compile any code, it makes no sense to build it with `spack`. We therefore require `texlive` or any other compatible TeX/LaTeX distribution as an external package.
+
+On many of the HPC systems, it is already available as a separate module or as part of the default operating system. On macOS, the MacTeX distribution provides a full and easy-to-install TeX/LaTeX environment (see above). On Linux, `texlive` can be installed using the default package manager (see above).
