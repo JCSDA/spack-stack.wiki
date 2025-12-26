@@ -74,11 +74,9 @@ spack mirror create -a -d ./mirror/
 On the air-gapped system: Copy the directory from the system with internet access to the local destination for the spack mirror. It is recommended to use `rsync` to avoid deleting existing packages, if updating an existing mirror on the air-gapped system.
 
 On the air-gapped system: Add the mirror to the spack environment’s mirror list, unless already included in the site config.
-
 ```
 spack mirror add locals-source file:///path/to/spack-source-mirror
 spack mirror list
-
 ```
 The newly created local mirror should be listed at the top, which means that spack will search this directory first.
 
