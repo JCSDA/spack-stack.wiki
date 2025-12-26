@@ -4,13 +4,11 @@ The spack-stack repository now contains scripts for implementing scheduled, auto
 
 Script failures are detected by non-zero exit codes.
 
-The list of packages to be unit tested is stored in the `$PACKAGES_TO_TEST` variable in ShellSetup.sh. As unit testing needs are identified, this list should be updated to be as comprehensive as possible based on https://github.com/JCSDA/spack-stack/wiki/Automated-testing-and-building#unit-testing-requirements.
+The list of packages to be unit tested is stored in the `$PACKAGES_TO_TEST` variable in ShellSetup.sh. As unit testing needs are identified, this list should be updated to be as comprehensive as possible, see [below](platform-specific-testing-requirements).
 
-### Overview of implementing on a new platform
+### Platform-specific configuration
 
 Use a clean environment. Do NOT run `setup.sh` in the directory containing the build scripts (util/weekly_build/) to be run. Nothing in spack-stack outside of the build scripts is needed to get the automated build workflow running, as the workflow will take care of download a copy of spack-stack to be used for doing the automated builds themselves.
-
-#### Platform-specific configuration
 
 The `ShellSetup.sh` script points to a script in the `sites/` subdirectory based on the site name as set by the third argument of each build script (stored and used as `$PLATFORM` throughout the scripts). Note that a number of variables and functions can be set or overridden here:
 - `$COMPILERS`: Space-delimited list of compilers to be built against on a given system.
@@ -37,4 +35,39 @@ If `/path/to/spack-stack` is the local spack-stack root directory containing spa
 In crontab, add:
 ```
 0 1 * * SUN /path/to/spack-stack-auto-build/util/weekly_build/SpackStackBuildCache_AllSteps.sh $(date +\%y\%m\%d) /path/to/spack-stack/weekly_build acorn > /path/to/spack-stack/weekly_build/logs/cron.$(date +\%y\%m\%d).out 2>&1
+```
+
+### Platform-specific testing requirements
+
+#### Platform overview
+
+| Platform name | Maintaining org. | Job system (Jenkins, cron, etc.) | Key applications to test | Notes                            |
+| ------------- | ---------------- | -------------------------------- | ------------------------ | -------------------------------- |
+| Acorn         | EMC              | cron                             | UFS WM                   | builds as user (no role account) |
+| Orion         | EPIC             | Jenkins                          | UFS WM                   | role.epic account                |
+| ...           | ...              | ...                              | ...                      | ...                              |
+
+
+#### Unit testing requirements
+
+| Package   | Has Spack-accessible unit tests | Work needed (link to issues)                          |
+| --------- | ------------------------------- | ----------------------------------------------------- |
+| bacio     | yes                             | version upgrade for unit testing                      |
+| g2        | yes                             | none                                                  |
+| g2c       | yes                             | none                                                  |
+| jasper    | yes                             | none                                                  |
+| libaec    | yes                             | none                                                  |
+| libpng    | yes                             | none                                                  |
+| scotch    | yes                             | none                                                  |
+| w3emc     | yes                             | none                                                  |
+| hdf5      | yes                             | Set HDF5_TEST_PARALLEL through Spack \*               |
+| ip        | yes                             | https://github.com/NOAA-EMC/NCEPLIBS-ip/issues/250    |
+
+\* May be needed for systems where testing with MPI is inconvenient. Alternatively, maybe HDF5 can be modified to support job schedulers.
+
+Note that `spack install --test` does not fail if a package has no `make test` or `make check` targets. Therefore it is strongly recommended that each package recipe override Spack's built-in `check()` function so as to ensure that unit tests must successfully run:
+```python
+    def check(self):
+        with working_dir(self.builder.build_directory):
+            make("test")
 ```
