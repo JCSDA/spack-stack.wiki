@@ -57,7 +57,6 @@ spack install ... 2>&1 | tee log.install
 
 New packages can be added to newly created environments in the same way as for chained environments, either via the command line or by editing the environment's `spack.yaml`. See the next section for details.
 
-
 ### Chained environments
 
 Releases of spack-stack are deployed quarterly on supported platforms. Between releases, additional or modified packages may be installed by the spack-stack maintainers or advanced users. While some environment modifications, for example a new compiler, will require installing entire environments as described in the previous section, in many cases chained environments are sufficient. These chained environments leverage Spack's *environment chaining* capabilities. This mechanism allows parts of the stack to be replaced, and a new chained environment created while leaving the base release environment untouched.
@@ -111,14 +110,14 @@ This configuration instructs Spack to reuse packages already installed in the up
 
 Once the chained environment has been created and activated, additional packages may be added either directly from the command line, or by editing `spack.yaml`.
 
-##### Adding Packages from the Command Line*
+*Adding Packages from the Command Line*
 
 The following command adds the ufs-weather-model-env meta-environment and requests a new version of NetCDF-C:
 ```
 spack add ufs-weather-model-env%intel ^netcdf-c@4.9.2
 ```
 
-##### Adding packages by editing `spack.yaml`
+*Adding packages by editing `spack.yaml`*
 
 Users may alternatively edit `spack.yaml` (and configuration files under `./site/` and `./common/`, if needed) in the same way as for a base environment installations. This approach is useful when adding multiple packages or making broader specification adjustments.
 
@@ -152,36 +151,4 @@ Do not add the *upstream environment’s* module directory directly to ``$MODULE
 
 **Note.** The `--modify-pkg` option for the `spack stack create env` command should be used by spack-stack maintainers when a package recipe needs to be modified between-release deployments (i.e., chained environments within an official release). This option creates a separate custom Spack repository under `$SPACK_ENV/envrepo/`, updates the environment’s repo configuration automatically, and prevents accidental modifications to the upstream installation.
 
-Additional guidance and cautions on chaining Spack environments can be found in the (Spack documentation)[https://spack.readthedocs.io/en/latest/chain.html?highlight=chaining%20spack%20installations]. In particular, avoid deleting module files or dependencies from the upstream environment.
-
-
-
-### Special environments
-
-For installing chained environments, the user is referred to section :numref:`%s <Add_Test_Packages>`.
-
-The `cylc` environment is another special environment. This environment is not chained, thus the instructions provided above until and including the `spack install` are still valid. The following differences apply:
-
-1. The `cylc` environment can only be built with a reasonably recent version of the GNU compilers (`gcc` version `10` or later, as long as spack-stack in general supports the version; see section :numref:`%s <NewSiteConfigs>` for a compiler compatibility matrix). Further, on Cray systems, the Cray compiler wrappers can not be used (see the comment in `configs/sites/tier1/narwhal/compilers.yaml`). Note that, as long as the `cylc` environment does not use MPI (which is currently the case), it is not necessary to toggle the `wrappers` variant for the external `cray-mpich` package when using the native compilers without the Cray wrappers.
-
-2. Instead of creating `tcl` or `lmod` modules and the associated meta-modules, this environment creates a spack environment view in `/path/to/spack-stack/envs/env-name/view`. In order to use the `cylc` installation provided in that view, the user is advised to create a `cylc-wrapper` similar to the following bash script, and then create an alias `cylc` pointing to the wrapper script. This approach ensures that the environment in which `cylc` operates is encapsulated from the environment that users or `cylc` tasks operate in.
-
-.. code-block:: bash
-
-   > cat cylc-wrapper
-
-   #!/bin/bash
-
-   # Define environment variable CYLC_INSTALL_PREFIX here,
-   # pointing to /path/to/spack-stack/envs/env-name/view,
-   # or make sure the user did set it before calling the wrapper
-   [ -z ${CYLC_INSTALL_PREFIX} ] && echo "CYLC_INSTALL_PREFIX not set!" && exit 1
-
-   PATH=${CYLC_INSTALL_PREFIX}/bin:$PATH
-   unset PYTHONPATH
-   cylc "$@"
-
-   > alias
-   
-   alias cylc='/path/to/cylc-wrapper'
-
+Additional guidance and cautions on chaining Spack environments can be found in the [Spack documentation](https://spack.readthedocs.io/en/latest/chain.html?highlight=chaining%20spack%20installations). In particular, avoid deleting module files or dependencies from the upstream environment.
