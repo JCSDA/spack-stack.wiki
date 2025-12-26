@@ -37,7 +37,7 @@ spack-stack is a mainly a collection of Spack configuration files, including com
 * [Creating new site configurations, user systems, prerequisites](New-Site-Configs)
 * [Creating and maintaining Spack mirrors](Spack-Mirrors)
 * [Containers](Containers)
-* [Automated builds](Automated-building-and-testing)
+* [Automated building and testing](Automated-building-and-testing)
 * [Spack extension](Spack-Extension)
 * [Utilities](Utilities)
 * [Known Issues](Known-Issues)
