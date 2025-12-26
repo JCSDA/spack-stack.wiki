@@ -84,5 +84,5 @@ The newly created local mirror should be listed at the top, which means that spa
 
 Proceed with the installation as usual on the air-gapped system.
 
-**Note** Depending on the environment to be installed, additional mirrors for `cargo` and `go` may be required. See [here](MISSING LINK TO UTILITIES) for more information.
+**Note** Depending on the environment to be installed, additional mirrors for `cargo` and `go` may be required. See [here](Utilities) for more information.
 
