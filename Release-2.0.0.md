@@ -12,11 +12,11 @@ This page provides end user documentation for spack-stack-2.0.0 of 2026/01/05. T
 
 | Compiler                                | Versions                          | Spack compiler identifiers                 |
 | --------------------------------------- | --------------------------------- | ------------------------------------------ |
-| Intel classic (icc, icpc, ifort)        | 2021.3.0 to 2021.10.0 \*          | `intel` / `intel-oneapi-compilers-classic` |
+| Intel classic (icc, icpc, ifort)        | 2021.3.0 to 2021.10.0             | `intel` / `intel-oneapi-compilers-classic` |
 | Intel mixed (icx, icpx, ifort)          | 2024.1.2 to 2024.2.1              | `oneapi` / `intel-oneapi-compilers`        |
 | Intel LLVM (icx, icpx, ifx)             | 2025.0.0 to 2025.3.0              | `oneapi` / `intel-oneapi-compilers`        |
 | GNU (gcc, g++, gfortran)                | 9.2.0 to 13.3.1                   | `gcc`                                      |
-| LLVM (clang, clang++, flang(-new))      | 20.1.x \*\*                       | `clang` / `llvm`                           |
+| LLVM (clang, clang++, flang(-new))      | 20.1.x                            | `clang` / `llvm`                           |
 
 ### Preconfigured sites
 
@@ -35,6 +35,8 @@ Fully supported sites for this release are listed in the order of deployment. Th
 The following subsections describe the necessary commands to use spack-stack-2.0.0 environments on the respective platforms.
 
 #### U.S. Navy (NRL Atlantis)
+
+The instructions below load the NEPTUNE/JEDI environment instead of the unified environment. For all compilers except LLVM, the unified environment can be loaded with the same instructions by replacing `ne-<compiler>-<version>` with `ue-<compiler>-<version>`.
 
 GCC
 ```
@@ -78,6 +80,8 @@ module load stack-openmpi/4.1.8
 The Cylc environment `ce-gcc-13.4.0` is available on this platform. See [below](Release-2.0.0#special-environments) for using it.
 
 #### U.S. Navy HPCMP Blueback
+
+The instructions below load the NEPTUNE/JEDI environment instead of the unified environment. For all compilers, the unified environment can be loaded with the same instructions by replacing `ne-<compiler>-<version>` with `ue-<compiler>-<version>`.
 
 GCC
 ```
@@ -129,6 +133,8 @@ The Cylc environment `ce-gcc-13.3.0` is available on this platform. See [below](
 
 #### U.S. Navy HPCMP Narwhal
 
+The instructions below load the NEPTUNE/JEDI environment instead of the unified environment. For all compilers, the unified environment can be loaded with the same instructions by replacing `ne-<compiler>-<version>` with `ue-<compiler>-<version>`.
+
 GCC
 ```
 module unload PrgEnv-cray
@@ -177,6 +183,8 @@ The Cylc environment `ce-gcc-12.2.0` is available on this platform. See [below](
 
 #### U.S. Navy HPCMP Nautilus
 
+The instructions below load the NEPTUNE/JEDI environment instead of the unified environment. For all compilers, the unified environment can be loaded with the same instructions by replacing `ne-<compiler>-<version>` with `ue-<compiler>-<version>`.
+
 GCC
 ```
 module purge
@@ -201,6 +209,8 @@ module load stack-intel-oneapi-mpi/2021.17
 The Cylc environment `ce-gcc-13.3.1` is available on this platform. See [below](Release-2.0.0#special-environments) for using it.
 
 #### U.S. Navy HPCMP ParallelWorks
+
+The instructions below load the NEPTUNE/JEDI environment instead of the unified environment. For all compilers, the unified environment can be loaded with the same instructions by replacing `ne-<compiler>-<version>` with `ue-<compiler>-<version>`.
 
 GCC
 ```
