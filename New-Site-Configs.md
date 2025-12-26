@@ -2,7 +2,9 @@
 
 The instructions here describe how to generate new site configurations. In addition to configuring new production and testing systems, this is the recommended way for developers to use spack-stack locally on their Linux or MacOS workstations. In general, the recommended approach is to start with an empty/default site config (`linux.default` or `macos.default`). The instructions differ slightly for macOS and Linux and assume that the prerequisites for the platform have been installed as described below.
 
-The instructions below are for GNU (`gcc`), since this is the easiest and best supported setup. Creating site configs for other compilers is more involved and not described here. It is recommended to peruse the GitHub actions scripts in `.github/workflows` and `.github/actions` in the spack-stack repository to see how automated spack-stack builds are configured for CI testing. Further, existing site configurations in `configs/sites/tier{1,2}` are useful references.
+The instructions below are for Apple's Clang compiler on macOS and for GCC on Linux, since these are the easiest and best supported setups. Creating site configs for other compilers is more involved and not described here. It is recommended to peruse the GitHub actions scripts in `.github/workflows` and `.github/actions` in the spack-stack repository to see how automated spack-stack builds are configured for CI testing. Further, existing site configurations in `configs/sites/tier{1,2}` are useful references.
+
+The first two sections describe how to create spack-stack environments on macOS and Linux starting from the default site configs (`linux.default` or `macos.default`). The last two sections describe how to add a new site config under `configs/sites/tier{1,2}` from these environments and how to install certain external packages on systems where `sudo` installations via the OS package manager are not possible.
 
 ### macOS
 
@@ -511,3 +513,9 @@ spack stack setup-meta-modules
 You now have a spack-stack environment that can be accessed by running `module use ${SPACK_STACK_DIR}/envs/jedi-mpas-nvidia-env/modules/Core`.
 
 **Warning.** The instructions above may help to build spack-stack with the Nvidia compilers. Testing of building and running JEDI is ongoing; initial results suggest some of the low-level JEDI software components can be compiled with the Nvidia compilers, but many ctests segfault.
+
+### Creating a new site configuration under `configs/sites/tier{1,2}`
+
+New site configurations under `configs/sites/tier{1,2}` can be created in different ways. One method is to start from an existing site config for a system that is similar to the new system, and modify the external packages, compilers, paths etc. manually. Another method is to follow the above instructions to install a spack-stack environment starting from the default (empty) site config. Either method requires familiarity with Spack and goes beyond what we can describe in detail here.
+
+In the latter case, the above instructions ensure that most of the information is already contained in the correct files. A viable approach is to create the new site config directory under `configs/sites/tier{1,2}` and copy the files from `envs/my-newly-created-env/site/` to this directory. If a site needs to support environments for multiple compilers, then the site's `packages.yaml` must be renamed to `packages_<compiler>.yaml` or `packages_<compiler>-<version>.yaml`.
