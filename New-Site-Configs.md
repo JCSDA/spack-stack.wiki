@@ -14,38 +14,31 @@ It is recommended to not use `mpich` or `openmpi` installed by Homebrew, because
 
 #### Mac native architectures
 
-The Mac platforms are equipped with one of two native architectures: Intel or Arm. The Arm based Macs come with an Intel architecture emulator named Rosetta. Due to issues encountered with Rosetta we have decided to not support Rosetta meaning that support is limited to just the native (Intel and Arm) architectures. The Arm architecture is denoted by `arm64` and `aarch64`, while the Intel architecture is denoted by `x86_64` and `i386`.
+The Mac platforms are equipped with one of two native architectures: Intel or Arm. The Arm-based Macs come with an Intel architecture emulator named Rosetta. Due to issues encountered with Rosetta we have decided to not support Rosetta meaning that support is limited to just the native (Intel and Arm) architectures. The Arm architecture is denoted by `arm64` and `aarch64`, while the Intel architecture is denoted by `x86_64` and `i386`.
 
-On the M1 Macs, a number of binaries (Terminal for example) come in a "universal form" meaning they can run as Arm or Intel. MacOS provides a utility called `arch` which is handy for monitoring which architecture you are running on. For example, entering `arch` without any arguments will return which architecture is running in your terminal window. Please take care to make sure your terminal is properly configured to run with the native architecture on your Mac.
+On the Arm based Macs, a number of binaries (Terminal for example) come in a "universal form" meaning they can run as Arm or Intel. MacOS provides a utility called `arch` which is handy for monitoring which architecture you are running on. For example, entering `arch` without any arguments will return which architecture is running in your terminal window. Please take care to make sure your terminal is properly configured to run with the native architecture on your Mac.
 
-Homebrew notes
---------------
+#### Homebrew notes
 
 When running with the Intel architecture, homebrew manages its downloads in `/usr/local` (as it has been doing in the past). When running with the Arm architecture, homebrew manages its downloads in `/opt/homebrew`. Other than the different prefixes for Arm versus Intel, the paths for all the pieces of a given package are identical. This separation allows for both Arm and Intel environments to exist on one machine.
 
 For these instructions we will use the variable `$HOMEBREW_ROOT` to hold the prefix where homebrew manages its downloads (according to the architecture being used).
+```
+# If building on Arm architecture:
+export HOMEBREW_ROOT=/opt/homebrew
 
-.. code-block:: console
+# If building on Intel architecture:
+export HOMEBREW_ROOT=/usr/local
+```
+**Note.** By default, every call to `brew` attempts to update the entire `brew` installation, which often means that existing spack-stack installations and other builds won't work anymore. With `export HOMEBREW_NO_AUTO_UPDATE=1` before running `brew`, this automatic update is disabled.
 
-    # If building on Arm architecture:
-    export HOMEBREW_ROOT=/opt/homebrew
-    
-    # If building on Intel architecture:
-    export HOMEBREW_ROOT=/usr/local
-
-.. note::
-   By default, every call to `brew` attempts to update the entire `brew` installation, which often means that existing spack-stack installations and other builds won't work anymore. With `export HOMEBREW_NO_AUTO_UPDATE=1` before running `brew`, this automatic update is disabled.
-
-Prerequisites (one-off)
------------------------
+#### Prerequisites (one-off)
 
 These instructions are meant to be a reference that users can follow to set up their own system. Depending on the user's setup and needs, some steps will differ, some may not be needed and others may be missing. Also, the package versions may change over time.
 
 1. Install Apple's command line utilities.
-
-   - Launch the Terminal, found in `/Applications/Utilities`
-
-   - Type the following command string:
+  - Launch the Terminal, found in `/Applications/Utilities`
+  - Type the following command string:
 
 .. code-block:: console
 
