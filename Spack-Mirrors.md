@@ -59,7 +59,7 @@ spack bootstrap status
 
 The procedure is similar to using spack mirrors for local reuse, but a few additional steps are needed in between.
 
-On the air-gapped system: Create an environment as usual, activate it and run the concretization step (`spack concretize`), but do not start the installation yet. The concretization step may require configuring a bootstrap mirror first, which is described [below](LINK HERE).
+On the air-gapped system: Create an environment as usual, activate it and run the concretization step (`spack concretize`), but do not start the installation yet. The concretization step may require configuring a bootstrap mirror first, see above.
 
 Copy the file `spack.lock` (in `envs/env-name/`) to the machine with full internet access using `scp`, for example.
 
