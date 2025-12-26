@@ -10,49 +10,50 @@ git clone --recurse-submodules https://github.com/jcsda/spack-stack
 cd spack-stack
 ```
 Ensure Python 3.6+ is available and the default before sourcing spack. Note this is only used for building the environment. Once the environment is built, spack-stack provides the proper python executable which needs to be utilized to build applications with the newly created environment.
+
+Source spack from submodule, set ${SPACK_STACK_DIR}, and more.
 ```
-# Source spack from submodule, set ${SPACK_STACK_DIR}, and more
 source setup.sh
-
-# See a list of sites and templates
+```
+See a list of sites and templates.
+```
 spack stack create env -h
-
-# Create a pre-configured Spack environment (copies site-specific,
-# application-specific, and common config files into the environment directory).
-# Depending on the site, the --compiler argument may require a specific version,
-# for example --compiler=oneapi-2025.3.0 (see packages_*.yaml in site directory).
+```
+Create a pre-configured Spack environment (copies site-specific, application-specific, and common config files into the environment directory). Depending on the site, the --compiler argument may require a specific version, for example --compiler=oneapi-2025.3.0 (see packages_*.yaml in site directory).
+```
 spack stack create env --site=hera --template=unified-dev --name=unified-dev.hera.intel --compiler=intel
-
-# Activate the newly created environment
-# Optional: decorate the command line prompt using -p
-# In some cases, this can mess up long lines in bash, because color codes are not escaped
-# correctly. In this case, use export SPACK_COLOR='never' first.
+```
+Activate the newly created environment Optional: decorate the command line prompt using `-p`. In some cases, this can mess up long lines in bash, because color codes are not escaped correctly. In this case, use `export SPACK_COLOR='never'` first.
+```
 cd envs/unified-dev.hera.intel/
 spack env activate [-p] .
+```
+Optionally edit config files (`spack.yaml`, `packages.yaml`, `modules.yaml`, ...) with your editor of choice.
 
-# Optionally edit config files (spack.yaml, packages.yaml compilers.yaml, modules.yaml, ...)
-
-# Process/concretize the specs; optionally check for duplicate packages
+Process/concretize the specs; optionally check for duplicate packages.
+```
 spack concretize --force --fresh
 ${SPACK_STACK_DIR}/util/show_duplicate_packages.py
-
-# Install the environment, can use --source to install the source code
-# with the compiled binary package. If a build cache is available for
-# the system (check with spack mirror list), add --no-check-signature
-# or --no-cache (install from source).
+```
+Install the environment; use `--source` to install the source code with the compiled binary package. If a build cache is available for the system (check with `spack mirror list`), add `--no-check-signature` to install from the build cache when possible, or `--no-cache` to install from source.
+```
 spack install [--source] [--verbose] [--fail-fast] [--no-check-signature|--no-cache]
-
-# Create lua or tcl module files (check site config modules.yaml)
+```
+Create lua or tcl module files (check site config `modules.yaml` which one is being used).
+```
 spack module [lmod|tcl] refresh
-
-# Create meta-modules for compiler and mpi
+```
+Create meta-modules for compiler and mpi (`stack-<compiler>/<version>`, `stack-<mpi>/<version>`).
+```
 spack stack setup-meta-modules
 ```
-You may want to capture the output from `spack concretize` `spack install` commands in log files. For example:
+Tip: You may want to capture the output from `spack concretize` and `spack install` in log files. For example:
 ```
 spack concretize ... 2>&1 | tee log.concretize
 spack install ... 2>&1 | tee log.install
 ```
+
+
 
 ### Chained environments
 
