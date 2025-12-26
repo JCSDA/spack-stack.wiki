@@ -195,7 +195,7 @@ spack stack setup-meta-modules
 ```
 Unlike preconfigured environments and Linux environments, MacOS users typically need to activate lmod's `module` tool within each shell session. This can be done by running `source $HOMEBREW_ROOT/opt/lmod/init/profile`.
 
-You now have a spack-stack environment that can be accessed by running `module use ${SPACK_STACK_DIR}/envs/unified-env.mymacos/install/modulefiles/Core`. 
+You now have a spack-stack environment that can be accessed by running `module use ${SPACK_STACK_DIR}/envs/unified-env.mymacos/modules/Core`. 
 
 ### Linux
 
@@ -362,7 +362,7 @@ Create meta-modules for the compiler and mpi provider.
 ```
 spack stack setup-meta-modules
 ```
-You now have a spack-stack environment that can be accessed by running `module use ${SPACK_STACK_DIR}/envs/unified-env.mylinux/install/modulefiles/Core`. 
+You now have a spack-stack environment that can be accessed by running `module use ${SPACK_STACK_DIR}/envs/unified-env.mylinux/modules/Core`. 
 
 #### Creating a new environment with Nvidia compilers
 
@@ -508,6 +508,6 @@ Create meta-modules for the compiler and mpi provider.
 ```
 spack stack setup-meta-modules
 ```
-You now have a spack-stack environment that can be accessed by running `module use ${SPACK_STACK_DIR}/envs/jedi-mpas-nvidia-env/install/modulefiles/Core`.
+You now have a spack-stack environment that can be accessed by running `module use ${SPACK_STACK_DIR}/envs/jedi-mpas-nvidia-env/modules/Core`.
 
 **Warning.** The instructions above may help to build spack-stack with the Nvidia compilers. Testing of building and running JEDI is ongoing; initial results suggest some of the low-level JEDI software components can be compiled with the Nvidia compilers, but many ctests segfault.
