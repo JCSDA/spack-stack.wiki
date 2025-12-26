@@ -376,172 +376,138 @@ In order to build environments with the Nvidia compilers, a different approach i
 
 With the recently-added support for building packages with different compilers, we will be able to clean up these instructions to use the Nvidia compiler where possible and fall back to the GNU compiler where necessary, and reduce the need to install packages from the package manager. These instructions will be updated with these improvements.
 
-With all of that in mind, the following instructions were tested on an Azure VM running Ubuntu 24.04 to build an environment based on template `jedi-mpas-nvidia-dev`. These instructions follow the [one-off setup instructions above](New-Site-Configs#prerequisites-ubuntu-one-off) and replace the [instructions to create new environments above](New-Site-Configs#prerequisites-ubuntu-one-off). The instructions worked as of spack-stack commit `26901af`, but are very fragile w.r.t. changes in the underlying OS, the Nvidia HPC SDK version, and the spack-stack version.
+With all of that in mind, the following instructions were tested on an Azure VM running Ubuntu 24.04 to build an environment based on template `jedi-mpas-nvidia-dev`. These instructions follow the [one-off setup instructions above](New-Site-Configs#prerequisites-ubuntu-one-off) and replace the [instructions to create new environments above](New-Site-Configs#creating-a-new-environment). The instructions worked as of spack-stack commit `26901af` but are very fragile w.r.t. changes in the underlying OS, the Nvidia HPC SDK version, and the spack-stack version.
 
-1. Follow the instructions in :numref:`Section %s <NewSiteConfigs_Linux_Ubuntu_Prerequisites>` to install the basic packages. In addition, install the following packages using `apt`:
-
-.. code-block:: console
-
-   sudo su
-   apt update
-   apt install -y cmake
-   apt install -y pkg-config
-   apt install -y libtool
-   apt install -y libbsd-dev
-   apt install -y python3-dev
-   exit
-
-2. Download the latest version of the Nvidia HPC SDK following the instructions on the Nvidia website. For `nvhpc@24.9`:
-
-.. code-block:: console
-
-   curl https://developer.download.nvidia.com/hpc-sdk/ubuntu/DEB-GPG-KEY-NVIDIA-HPC-SDK | sudo gpg --dearmor -o /usr/share/keyrings/nvidia-hpcsdk-archive-keyring.gpg
-   echo 'deb [signed-by=/usr/share/keyrings/nvidia-hpcsdk-archive-keyring.gpg] https://developer.download.nvidia.com/hpc-sdk/ubuntu/amd64 /' | sudo tee /etc/apt/sources.list.d/nvhpc.list
-   sudo su
-   apt update
-   apt install -y nvhpc-24-9
-   exit
-
+Follow the instructions [above](New-Site-Configs#prerequisites-ubuntu-one-off) to install the basic packages. In addition, install the following packages using `apt`:
+```
+sudo su
+apt update
+apt install -y cmake
+apt install -y pkg-config
+apt install -y libtool
+apt install -y libbsd-dev
+apt install -y python3-dev
+apt install -y openmpi
+exit
+```
+Download the latest version of the Nvidia HPC SDK following the instructions on the Nvidia website. For `nvhpc@24.9`:
+```
+curl https://developer.download.nvidia.com/hpc-sdk/ubuntu/DEB-GPG-KEY-NVIDIA-HPC-SDK | sudo gpg --dearmor -o /usr/share/keyrings/nvidia-hpcsdk-archive-keyring.gpg
+echo 'deb [signed-by=/usr/share/keyrings/nvidia-hpcsdk-archive-keyring.gpg] https://developer.download.nvidia.com/hpc-sdk/ubuntu/amd64 /' | sudo tee /etc/apt/sources.list.d/nvhpc.list
+sudo su
+apt update
+apt install -y nvhpc-24-9
+exit
+```
 Optionally, to run code that may use the CUDA runtime libraries, also install:
+```
+sudo su
+apt install -y ubuntu-drivers-common
+ubuntu-drivers install nvidia:550
+exit
+```
+Load the correct module shipped with `nvhpc-24-9`. Note that this is only required for `spack` to detect the compiler and `openmpi` library during the environment configuration below. It is not required when using the new environment to compile code.
+```
+module purge
+module use /opt/nvidia/hpc_sdk/modulefiles
+module load nvhpc-openmpi3/24.9
+```
+Clone spack-stack (selecting your desired spack-stack branch) and its dependencies and activate the spack-stack tool.
+```
+git clone [-b develop OR release/branch-name] --recurse-submodules https://github.com/jcsda/spack-stack
+cd spack-stack
+source setup.sh
+```
+Create a pre-configured environment with the default (nearly empty) site config for Linux and activate it (optional: decorate bash prompt with environment name). At this point, only the `jedi-mpas-nvidia-dev` template is supported.
+```
+spack stack create env --site linux.default --template jedi-mpas-nvidia-dev --name jedi-mpas-nvidia-env --compiler=nvhpc
+cd envs/jedi-mpas-nvidia-env/
+spack env activate [-p] .
+```
+Ignore any warnings that `packages_nvhpc.yaml` cannot be found in the site config directory.
 
-.. code-block:: console
-   sudo su
-   apt install -y ubuntu-drivers-common
-   ubuntu-drivers install nvidia:550
-   exit
+Still in the environment directory, temporarily set environment variable `SPACK_SYSTEM_CONFIG_PATH` to modify site config files in `site` und unset `SPACK_DISABLE_LOCAL_CONFIG`.
+```
+unset SPACK_DISABLE_LOCAL_CONFIG
+export SPACK_SYSTEM_CONFIG_PATH="$PWD/site"
+```
+Find external packages, add to site config's `packages.yaml`. If an external's bin directory hasn't been added to `$PATH`, you will need to prefix the command (`PATH=/missing/path/to/bin:$PATH spack external find ...`).
+```
+spack external find --scope system \
+    --exclude bison --exclude cmake \
+    --exclude curl --exclude openssl \
+    --exclude openssh --exclude python
+spack external find --scope system wget
+spack external find --scope system openmpi
+spack external find --scope system python
+spack external find --scope system curl
+spack external find --scope system cmake
+spack external find --scope system xz
+```
+Next, find compilers, add to `site/packages.yaml` as externals.
+```
+spack compiler find --scope system
+```
+Unset the `SPACK_SYSTEM_CONFIG_PATH` environment variable and restore the `SPACK_DISABLE_LOCAL_CONFIG` variable.
+```
+export SPACK_DISABLE_LOCAL_CONFIG=true
+unset SPACK_SYSTEM_CONFIG_PATH
+```
+Still in the environment directory, add the following block to `spack.yaml` (pay attention to the correct indentation, it should be at the same level as `specs:`):
+```
+packages:
+  all:
+    prefer: ['%nvhpc']
+    providers:
+      mpi: [openmpi@3.1.5]
+      zlib-api: [zlib]
+      blas: [nvhpc]
+  nvhpc:
+    buildable: false
+    externals:
+    - spec: nvhpc@24.9 %nvhpc
+      modules:
+      - nvhpc/24.9
+  python:
+    buildable: false
+    require:
+    - '@3.12.3'
+  curl:
+    buildable: false
+  cmake:
+    buildable: false
+  pkg-config:
+    buildable: false
+  libbsd:
+    buildable: false
+  xz:
+    buildable: false
+```
+Then, add the following code block to `site/packages.yaml` (because `spack external find` doesn't appear to work for this library):
+```
+  libbsd:
+    externals:
+    - spec: libbsd@0.12.1
+      prefix: /usr
+```
+If you have manually installed `lmod`, you will need to update the site module configuration to use `lmod` instead of `tcl`. Skip this step if you followed the Ubuntu instructions above.
+```
+sed -i 's/tcl/lmod/g' site/modules.yaml
+```
+It is recommended to save the output of concretize in a log file and inspect that log file using the `show_duplicate_packages.py` duplicate checker utility. This is done to find and eliminate duplicate package specifications which can cause issues at the module creation step below. Note that in the unified environment, there may be deliberate duplicates; consult the specs in `spack.yaml` and the [GitHub action workflows](https://github.com/JCSDA/spack-stack/tree/develop/.github/workflows) to determine which ones are desired.
+```
+spack concretize --force --fresh 2>&1 | tee log.concretize
+${SPACK_STACK_DIR}/util/show_duplicate_packages.py
+spack install [--verbose] [--fail-fast] 2>&1 | tee log.install
+```
+Create `tcl` module files (replace `tcl` with `lmod` if you have manually installed `lmod`).
+```
+spack module tcl refresh
+```
+Create meta-modules for the compiler and mpi provider.
+```
+spack stack setup-meta-modules
+```
+You now have a spack-stack environment that can be accessed by running `module use ${SPACK_STACK_DIR}/envs/jedi-mpas-nvidia-env/install/modulefiles/Core`.
 
-3. Load the correct module shipped with `nvhpc-24-9`. Note that this is only required for `spack` to detect the compiler and `openmpi` library during the environment configuration below. It is not required when using the new environment to compile code.
-
-.. code-block:: console
-
-   module purge
-   module use /opt/nvidia/hpc_sdk/modulefiles
-   module load nvhpc-openmpi3/24.9
-
-4. Clone spack-stack (selecting your desired spack-stack branch) and its dependencies and activate the spack-stack tool.
-
-.. code-block:: console
-
-   git clone [-b develop OR release/branch-name] --recurse-submodules https://github.com/jcsda/spack-stack.git
-   cd spack-stack
-
-   # Sources Spack from submodule and sets ${SPACK_STACK_DIR}
-   source setup.sh
-
-5. Create a pre-configured environment with the default (nearly empty) site config for Linux and activate it (optional: decorate bash prompt with environment name). At this point, only the `jedi-mpas-nvidia-dev` template is supported.
-
-.. code-block:: console
-
-   spack stack create env --site linux.default --template jedi-mpas-nvidia-dev --name jedi-mpas-nvidia-env --compiler=nvhpc
-   cd envs/jedi-mpas-nvidia-env/
-   spack env activate [-p] .
-
-6. Temporarily set environment variable `SPACK_SYSTEM_CONFIG_PATH` to modify site config files in `envs/jedi-mpas-nvidia-env/site` and unset `SPACK_DISABLE_LOCAL_CONFIG`
-
-.. code-block:: console
-
-   unset SPACK_DISABLE_LOCAL_CONFIG
-   export SPACK_SYSTEM_CONFIG_PATH="$PWD/site"
-
-7. Find external packages, add to site config's `packages.yaml`. If an external's bin directory hasn't been added to `$PATH`, need to prefix command.
-
-.. code-block:: console
-
-   spack external find --scope system \
-       --exclude bison --exclude cmake \
-       --exclude curl --exclude openssl \
-       --exclude openssh --exclude python
-   spack external find --scope system wget
-   spack external find --scope system openmpi
-   spack external find --scope system python
-   spack external find --scope system curl
-   spack external find --scope system cmake
-   spack external find --scope system xz
-
-8. Find compilers, add to `site/packages.yaml` as externals
-
-.. code-block:: console
-
-   spack compiler find --scope system
-
-9. Unset the `SPACK_SYSTEM_CONFIG_PATH` environment variable and restore the `SPACK_DISABLE_LOCAL_CONFIG` variable
-
-.. code-block:: console
-
-   export SPACK_DISABLE_LOCAL_CONFIG=true
-   unset SPACK_SYSTEM_CONFIG_PATH
-
-10. Add the following block to `envs/jedi-mpas-nvidia-env/spack.yaml` (pay attention to the correct indendation, it should be at the same level as `specs:`):
-
-.. code-block:: console
-
-   packages:
-     all:
-       prefer: ['%nvhpc']
-       providers:
-         mpi: [openmpi@3.1.5]
-         zlib-api: [zlib]
-         blas: [nvhpc]
-     nvhpc:
-       externals:
-       - spec: nvhpc@24.9 %nvhpc
-         modules:
-         - nvhpc/24.9
-       buildable: false
-     python:
-       buildable: false
-       require:
-       - '@3.12.3'
-     curl:
-       buildable: false
-     cmake:
-       buildable: false
-     pkg-config:
-       buildable: false
-     libbsd:
-       buildable: false
-     xz:
-       buildable: false
-
-Then, add the following code block to `envs/jedi-mpas-nvidia-env/site/packages.yaml` (because `spack external find` doesn't appear to work for this library):
-
-.. code-block:: console
-   libbsd:
-     externals:
-     - spec: libbsd@0.12.1
-       prefix: /usr
-
-11. If you have manually installed lmod, you will need to update the site module configuration to use lmod instead of tcl. Skip this step if you followed the Ubuntu instructions above.
-
-.. code-block:: console
-
-   sed -i 's/tcl/lmod/g' site/modules.yaml
-
-12. Process the specs and install
-
-It is recommended to save the output of concretize in a log file and inspect that log file using the :ref:`show_duplicate_packages.py <Duplicate_Checker>` utility.
-This is done to find and eliminate duplicate package specifications which can cause issues at the module creation step below. Specifically for this environment, the
-concretizer log must be inspected to ensure that all packages being built are built with the Nvidia compiler (`%nvhpc`) except for those described at the beginning of this section.
-
-.. code-block:: console
-
-   spack concretize 2>&1 | tee log.concretize
-   ${SPACK_STACK_DIR}/util/show_duplicate_packages.py
-   spack install [--verbose] [--fail-fast] 2>&1 | tee log.install
-
-13. Create tcl module files (replace `tcl` with `lmod` if you have manually installed lmod)
-
-.. code-block:: console
-
-   spack module tcl refresh
-
-14. Create meta-modules for compiler, mpi, python
-
-.. code-block:: console
-
-   spack stack setup-meta-modules
-
-15. You now have a spack-stack environment that can be accessed by running `module use ${SPACK_STACK_DIR}/envs/jedi-mpas-nvidia-env/install/modulefiles/Core`. The modules defined here can be loaded to build and run code as described in :numref:`Section %s <UsingSpackEnvironments>`.
-
-.. warning::
-   The instructions above may help to build spack-stack with the Nvidia compilers. Testing of building and running JEDI is ongoing; initial results suggest some of the low-level JEDI software components can be compiled with the Nvidia compilers, but many ctests segfault.
+**Warning.** The instructions above may help to build spack-stack with the Nvidia compilers. Testing of building and running JEDI is ongoing; initial results suggest some of the low-level JEDI software components can be compiled with the Nvidia compilers, but many ctests segfault.
