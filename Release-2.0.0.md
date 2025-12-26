@@ -1,35 +1,36 @@
-- COMPILER COMPATIBILITY MATRIX
-- SPECIAL ENVIRONMENTS
-- PRECONFIGURED SITES
-- POST-RELEASE UPDATES
-- KNOWN ISSUES
+## Overview
+
+This page provides end user documentation for spack-stack-2.0.0 of 2026/01/05. The purpose of this document is mainly to provide information on using spack-stack environments on fully supported tier 1 platforms; certain additional information is included (e.g. supported compilers) that differs between releases of spack-stack. For all other information not covered here, refer to the [Developer and advanced user docs](Developer-Corner).
+
+* [Supported compilers](Release-2.0.0#supported-compilers)
+* [Preconfigured (tier-1) sites](Release-2.0.0#preconfigured-sites)
+* [Post-release updates](Release-2.0.0#post-release-updates)
+* [Special environments](Release-2.0.0#special-environments)
+* [Known Issues](Release-2.0.0#known-issues)
+
+### Supported compilers
+
+| Compiler                                | Versions                          | Spack compiler identifiers                 |
+| --------------------------------------- | --------------------------------- | ------------------------------------------ |
+| Intel classic (icc, icpc, ifort)        | 2021.3.0 to 2021.10.0 \*          | `intel` / `intel-oneapi-compilers-classic` |
+| Intel mixed (icx, icpx, ifort)          | 2024.1.2 to 2024.2.1              | `oneapi` / `intel-oneapi-compilers`        |
+| Intel LLVM (icx, icpx, ifx)             | 2025.0.0 to 2025.3.0              | `oneapi` / `intel-oneapi-compilers`        |
+| GNU (gcc, g++, gfortran)                | 9.2.0 to 13.3.1                   | `gcc`                                      |
+| LLVM (clang, clang++, flang(-new))      | 20.1.x \*\*                       | `clang` / `llvm`                           |
+
+### Preconfigured sites
+
+### Post-release updates
 
 ### Special environments
 
-For installing chained environments, the user is referred to section :numref:`%s <Add_Test_Packages>`.
+Instructions for special environments are provided here.
 
-The `cylc` environment is another special environment. This environment is not chained, thus the instructions provided above until and including the `spack install` are still valid. The following differences apply:
+#### Cylc environment
 
-1. The `cylc` environment can only be built with a reasonably recent version of the GNU compilers (`gcc` version `10` or later, as long as spack-stack in general supports the version; see section :numref:`%s <NewSiteConfigs>` for a compiler compatibility matrix). Further, on Cray systems, the Cray compiler wrappers can not be used (see the comment in `configs/sites/tier1/narwhal/compilers.yaml`). Note that, as long as the `cylc` environment does not use MPI (which is currently the case), it is not necessary to toggle the `wrappers` variant for the external `cray-mpich` package when using the native compilers without the Cray wrappers.
+The use of the Cylc environment is described [here](Configuration-Files-And-Templates#cylc-environment).
 
-2. Instead of creating `tcl` or `lmod` modules and the associated meta-modules, this environment creates a spack environment view in `/path/to/spack-stack/envs/env-name/view`. In order to use the `cylc` installation provided in that view, the user is advised to create a `cylc-wrapper` similar to the following bash script, and then create an alias `cylc` pointing to the wrapper script. This approach ensures that the environment in which `cylc` operates is encapsulated from the environment that users or `cylc` tasks operate in.
+### Known issues
 
-.. code-block:: bash
-
-   > cat cylc-wrapper
-
-   #!/bin/bash
-
-   # Define environment variable CYLC_INSTALL_PREFIX here,
-   # pointing to /path/to/spack-stack/envs/env-name/view,
-   # or make sure the user did set it before calling the wrapper
-   [ -z ${CYLC_INSTALL_PREFIX} ] && echo "CYLC_INSTALL_PREFIX not set!" && exit 1
-
-   PATH=${CYLC_INSTALL_PREFIX}/bin:$PATH
-   unset PYTHONPATH
-   cylc "$@"
-
-   > alias
-   
-   alias cylc='/path/to/cylc-wrapper'
+Issues specific to this release of spack-stack are summarized below. Please also consult the [Known Issues](Known-Issues) in the developer and advanced user docs.
 
