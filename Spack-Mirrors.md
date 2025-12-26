@@ -102,4 +102,33 @@ The `go` mirror in `$GOMODCACHE` can then be transferred to an air-gapped system
 
 ## Binary caches
 
-Spack provides the capability ...
+Spack provides the capability to compress and archive installed packages in binary cache and reinstall from the cache through a process called "binary relocation" instead of building from source **if and only if** the package hash matches. That is, all specs for a given package must be identical: compiler, build options, dependencies, etc. The ability to reinstall from a binary cache instead of building from source is a powerful feature that can be used to install on air-gapped systems, to mirror spack-stack installations on identical twins, and in general to greatly speed up the deployment of new spack-stack environments.
+
+Because the library headers need to provide sufficient space (number of characters in a string) to hold the final path to the library in the installed environment, Spack provides an option to pad the length of the install tree when building packages for populating or updating a binary cache. In principle, these installations can be used as is. However, some downstream applications and some systems do not work well with exceedingly long paths in `LD_LIBRARY_PATH` etc.
+
+The recommendation is therefore to use binary caches in a two-step process:
+
+In a first step, create the environment and build all packages from source (or an existing binary cache) with an added config option `padded_length` in the Spack config section. This option can be added via
+```
+spack config add config:install_tree:padded_length:200
+```
+prior to concretizing and installing the environment. Following a successful build, the Spack binary cache must be added to the site config, if not already present - check for `local-binary` in the output of `spack mirror list`:
+```
+spack mirror list
+spack mirror add local-binary file:///path/to/spack-build-cache
+```
+Next, push any new packages to the binary cache and update the binary cache index with:
+```
+spack buildcache push -u
+spack buildcache update-index local-binary
+```
+Note that the `-u` option forces Spack to push unsigned packages to the binary cache, which is acceptable for deployments on local systems.
+
+In the second step, a new environment is created that is identical to the one used for creating the binary cache, except that the `padded_length` config option is omitted. After creating the environment and verifying that the binary cache is configured as a mirror, concretize and install the environment as follows:
+```
+spack concretize --force --fresh 2>&1 | tee log.concretize
+spack install [--verbose] --no-check-signature 2>&1 | tee log.install
+```
+Note the `--no-check-signature` to install unsigned packages, and the `--force --fresh` for the concretization step. The latter ensures that the concretization of the final Spack environment is identical to the one that was used to populate the binary cache. 
+
+Users wishing to adopt Spack binary caches and integrate them in their workflows are encouraged to inspect the [GitHub actions workflows](https://github.com/JCSDA/spack-stack/blob/develop/.github/workflows) as well as the [NRL batch install script](https://github.com/JCSDA/spack-stack/blob/develop/util/nrl/batch_install.sh) in the spack-stack repository.
