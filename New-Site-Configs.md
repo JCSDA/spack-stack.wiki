@@ -376,7 +376,7 @@ In order to build environments with the Nvidia compilers, a different approach i
 
 With the recently-added support for building packages with different compilers, we will be able to clean up these instructions to use the Nvidia compiler where possible and fall back to the GNU compiler where necessary, and reduce the need to install packages from the package manager. These instructions will be updated with these improvements.
 
-With all of that in mind, the following instructions were tested on an Azure VM running Ubuntu 24.04 to build an environment based on template `jedi-mpas-nvidia-dev`. These instructions follow the one-off setup instructions [above]() in :numref:`Section %s <NewSiteConfigs_Linux_Ubuntu_Prerequisites>` and replace the instructions in Section :numref:`Section %s <NewSiteConfigs_Linux_CreateEnv>`. The instructions worked as of spack-stack commit `26901af`, but are very fragile w.r.t. changes in the underlying OS, the Nvidia HPC SDK version, and the spack-stack version.
+With all of that in mind, the following instructions were tested on an Azure VM running Ubuntu 24.04 to build an environment based on template `jedi-mpas-nvidia-dev`. These instructions follow the [one-off setup instructions above](New-Site-Configs#prerequisites-ubuntu-one-off) and replace the [instructions to create new environments above](New-Site-Configs#prerequisites-ubuntu-one-off). The instructions worked as of spack-stack commit `26901af`, but are very fragile w.r.t. changes in the underlying OS, the Nvidia HPC SDK version, and the spack-stack version.
 
 1. Follow the instructions in :numref:`Section %s <NewSiteConfigs_Linux_Ubuntu_Prerequisites>` to install the basic packages. In addition, install the following packages using `apt`:
 
