@@ -35,6 +35,12 @@ source setup.sh
   util/                         # Miscellaneous utilities and scripts
 ```
 
+### Supported compilers
+
+The following compilers are currently supported for the `develop` version of spack-stack. Check the end user release docs for supported compilers for specific releases. New or older versions of the following compilers, or different compilers may or may not work. Note that the spack-stack developers cannot provide support for compilers not covered in this table.
+
+ADD TABLE HERE
+
 ### Navigation
 
 * [Configuration files and templates](Configuration-Files-And-Templates)
