@@ -4,7 +4,7 @@ The instructions here describe how to generate new site configurations. In addit
 
 The instructions below are for Apple's Clang compiler on macOS and for GCC on Linux, since these are the easiest and best supported setups. Creating site configs for other compilers is more involved and not described here. It is recommended to peruse the GitHub actions scripts in `.github/workflows` and `.github/actions` in the spack-stack repository to see how automated spack-stack builds are configured for CI testing. Further, existing site configurations in `configs/sites/tier{1,2}` are useful references.
 
-The first two sections describe how to create spack-stack environments on macOS and Linux starting from the default site configs (`linux.default` or `macos.default`). The last two sections describe how to add a new site config under `configs/sites/tier{1,2}` from these environments and how to install certain external packages on systems where `sudo` installations via the OS package manager are not possible.
+The first two sections describe how to create spack-stack environments on [macOS](New-Site-Configs#macos) and [Linux](New-Site-Configs#linux) starting from the default site configs (`linux.default` or `macos.default`). The last two sections describe how to add a new site config under `configs/sites/tier{1,2}` from these environments and how to install certain external packages on systems where `sudo` installations via the OS package manager are not possible.
 
 ### macOS
 
