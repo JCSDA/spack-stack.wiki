@@ -47,7 +47,7 @@ Create meta-modules for compiler and mpi (`stack-<compiler>/<version>`, `stack-<
 ```
 spack stack setup-meta-modules
 ```
-Tip: You may want to capture the output from `spack concretize` and `spack install` in log files. For example:
+**Tip.** You may want to capture the output from `spack concretize` and `spack install` in log files. For example:
 ```
 spack concretize ... 2>&1 | tee log.concretize
 spack install ... 2>&1 | tee log.install
@@ -56,6 +56,7 @@ spack install ... 2>&1 | tee log.install
 #### Adding new packages
 
 New packages can be added to newly created environments in the same way as for chained environments, either via the command line or by editing the environment's `spack.yaml`. See the next section for details.
+
 
 ### Chained environments
 
@@ -106,7 +107,7 @@ upstreams:
 ```
 This configuration instructs Spack to reuse packages already installed in the upstream environment unless overridden in the downstream environment. Multiple upstream environments may be listed; Spack will search them in order during concretization.
 
-#### Adding Packages After Creating the Chained Environment
+#### Adding packages after creating the chained environment
 
 Once the chained environment has been created and activated, additional packages may be added either directly from the command line, or by editing `spack.yaml`.
 
@@ -119,89 +120,41 @@ spack add ufs-weather-model-env%intel ^netcdf-c@4.9.2
 
 ##### Adding packages by editing `spack.yaml`
 
-Users may alternatively edit ``spack.yaml`` (and configuration files under ``./site/`` and ``./common/``, if needed) in the same way as for a base environment installation. This approach is useful when adding multiple packages or making broader specification adjustments.
+Users may alternatively edit `spack.yaml` (and configuration files under `./site/` and `./common/`, if needed) in the same way as for a base environment installations. This approach is useful when adding multiple packages or making broader specification adjustments.
 
-Example of ``specs``: entry:
+Example of a `specs` entry:
+```
+  specs:
+  - ufs-weather-model-env%gcc ^netcdf-c@4.9.2
+  - netcdf-fortran@4.6.1 %gcc
+  - nco@5.0.6 %gcc
+```
 
-.. code-block:: console
+#### Concretization and Installation
 
-   specs:
-     - ufs-weather-model-env%intel ^netcdf-c@4.9.2
-     - netcdf-fortran@4.6.1 %intel
-     - nco@5.0.6 %intel
+After adding new or modifying packages in the chained environment definition, proceed with concretization and installation. Use the `--upstream-modules`` flag when refreshing the module files:
+```
+spack concretize --force --fresh 2>&1 | tee log.concretize
+spack install [--verbose] [--no-check-signature|--no-cache] 2>&1 | tee log.install
+spack module [lmod|tcl] refresh --upstream-modules
+spack stack setup-meta-modules
+```
 
-Concretization and Installation
-^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+#### Using the Chained Environment
 
-After adding new packages using method (i) or (ii), proceed with concretization and installation. Use the ``--upstream-modules`` flag when refreshing **Lmod** modulefiles:
+To use the chained environment, access it in the same way as a regular spack-stack installation: add the directory returned by `spack stack setup-meta-modules` (ending in `*/modulefiles/Core`) to your `$MODULEPATH`.
 
-.. code-block:: console
-
-   spack concretize 2>&1 | tee log.concretize
-   spack install 2>&1 | tee log.install
-   spack module lmod refresh --upstream-modules
-   spack stack setup-meta-modules
-
-Using the Chained Environment
-^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-
-To use the chained environment, access it in the same way as a regular spack-stack installation: add the directory returned by ``spack stack setup-meta-modules`` (ending in */modulefiles/Core*) to your ``$MODULEPATH``.
-
-This ensures that the correct combination of upstream and downstream modulefiles is available, while avoiding conflicts.
+This ensures that the correct combination of upstream and downstream module files is available, while avoiding conflicts.
 
 Do not add the *upstream environment’s* module directory directly to ``$MODULEPATH``.
 
+**Note.** The `--upstream` option for the `spack stack create env` command adds a specified spack-stack installation path as an upstream environment in the resulting `spack.yaml` and may be invoked multiple times. The command will **warn but not fail** if an invalid directory is provided. If the path does not exist, check for typos and ensure you are using the correct path to the upstream environment, in particular that the `install` suffix is present. The command will also *warn but not fail* if the environment configuration files in `common/` or `site/` differ between the upstream environment and the chained environment. In this case, carefully check for differences between these files.
 
-.. note::
-   The ``--upstream`` option for the ``spack stack create env`` command adds a specified Spack/spack-stack installation path as an upstream environment in the resulting ``spack.yaml``, and may be invoked multiple times. The command will *warn but not fail* if an invalid directory is provided. If the path does not exist, check for typos and ensure you are using the correct system path from the table in :numref:`Section %s <Preconfigured_Sites>`.
+**Note.** The `--modify-pkg` option for the `spack stack create env` command should be used by spack-stack maintainers when a package recipe needs to be modified between-release deployments (i.e., chained environments within an official release). This option creates a separate custom Spack repository under `$SPACK_ENV/envrepo/`, updates the environment’s repo configuration automatically, and prevents accidental modifications to the upstream installation.
 
-.. note::
-   The ``--modify-pkg`` option for the ``spack stack create env`` command should be used by spack-stack maintainers when a package recipe needs to be modified for between-release deployments (i.e., chained environments within an official release). This option creates a separate custom Spack repository under ``$SPACK_ENV/envrepo/``, updates the environment’s repo configuration automatically, and prevents accidental modifications to the upstream installation.
-
-.. note::
-   Additional guidance and cautions on chaining Spack environments can be found in the `Spack documentation <https://spack.readthedocs.io/en/latest/chain.html?highlight=chaining%20spack%20installations>`_. In particular, avoid deleting modulefiles or dependencies from the upstream environment.
+Additional guidance and cautions on chaining Spack environments can be found in the (Spack documentation)[https://spack.readthedocs.io/en/latest/chain.html?highlight=chaining%20spack%20installations]. In particular, avoid deleting module files or dependencies from the upstream environment.
 
 
-
-.. _Preconfigured_Sites_ExtendingEnvironments:
-
-======================
-Extending environments
-======================
-
-Additional packages (and their dependencies) or new versions of packages can be added to existing environments. It is recommended to take a backup of the existing environment directory (e.g. using `rsync`) or test this first as described in :numref:`Section %s <MaintainersSection_Testing_New_Packages>`, especially if new versions of packages are added that act themselves as dependencies for other packages. In some cases, adding new versions of packages will require rebuilding large portions of the stack, for example if a new version of `hdf5` is needed. In this case, it is recommended to start over with an entirely new environment.
-
-In the simplest case, a new package (and its basic dependencies) or a new version of an existing package that is not a dependency for other packages can be added as described in the following example for a new version of `ecmwf-atlas`.
-
-1. Check if the package has any variants defined in the common (`env_dir/common/packages.yaml`) or site (`env_dir/site/packages.yaml`) package config and make sure that these are reflected
-   correctly in the `spec` command:
-
-.. code-block:: console
-
-   spack spec ecmwf-atlas@0.29.0
-
-2. Add package to environment specs:
-
-.. code-block:: console
-
-   spack add ecmwf-atlas@0.29.0
-
-3. Run `concretize` step
-
-.. code-block:: console
-
-   spack concretize
-
-4. Install
-
-.. code-block:: console
-
-   spack install [--verbose] [--fail-fast]
-
-Further information on how to define variants for new packages, how to use these non-standard versions correctly as dependencies, ..., can be found in the `Spack Documentation <https://spack.readthedocs.io/en/latest>`_. Details on the `spack stack` extension of the `spack` are provided in :numref:`Section %s <SpackStackExtension>`.
-
-.. note::
-   Instead of `spack add ecmwf-atlas@0.29.0`, `spack concretize` and `spack install`, one can also just use `spack install ecmwf-atlas@0.29.0` after checking in the first step (`spack spec`) that the package will be installed as desired.
 
 ### Special environments
 
