@@ -4,10 +4,11 @@ This page provides general information on the supported platforms, such as the l
 
 **Note.** To support users who consistently want the latest release, on NOAA RDHPCS tier 1 platforms, soft links pointing to the modulefiles associated with the latest release of the Unified Environment are provided under the main spack-stack directory. The usage consists of `module use /path/to/spack-stack/latest-ue-<compiler>`, and then loading the spack-stack meta-modules as usual. These soft links should be updated when each release is finalized.
 
-### Tier 1 HPC systems
 
-| Organization        | HPC system            | Compilers          | Location of top-level spack-stack directory          | Maintainers     |
+| Organization        | System                | Compilers          | Location of top-level spack-stack directory          | Maintainers     |
 | ------------------- | --------------------- | ------------------ | ---------------------------------------------------- | --------------- |
+|                     | **HPC systems**       |
+| MSU                 | Hercules              | GCC, oneAPI        | `/apps/contrib/spack-stack/`                         | EPIC / JCSDA    |
 | MSU                 | Hercules              | GCC, oneAPI        | `/apps/contrib/spack-stack/`                         | EPIC / JCSDA    |
 |                     | Orion                 | oneAPI             | `/apps/contrib/spack-stack/`                         | EPIC / JCSDA    |
 | NASA                | Discover SCU17        | GCC, Intel         | `/gpfsm/dswdev/jcsda/spack-stack/scu17/`             | JCSDA           |
@@ -21,11 +22,7 @@ This page provides general information on the supported platforms, such as the l
 | U.S. Navy (HPCMP)   | Blueback              | GCC, oneAPI        | `/p/app/projects/NEPTUNE/spack-stack/`               | NRL             |
 |                     | Narwhal               | GCC, oneAPI        | `/p/app/projects/NEPTUNE/spack-stack/`               | NRL             |
 |                     | Nautilus              | GCC, oneAPI        | `/p/app/projects/NEPTUNE/spack-stack/`               | NRL             |
-
-### Tier 1 cloud platforms
-
-| Organization        | Cloud platform        | Compilers          | Location of top-level spack-stack directory          | Maintainers     |
-| ------------------- | --------------------- | ------------------ | ---------------------------------------------------- | --------------- |
+|                     | **Cloud platforms**   |
 | NOAA (RDHPCS)       | RDHPCS Parallel Works | Intel              | `/contrib/spack-stack-rocky8/`                       | EPIC / JCSDA    |
 | U.S. Navy (HPCMP)   | HPCMP Parallel Works  | GCC, oneAPI        | `/project/spack-stack/`                              | NRL             |
 
