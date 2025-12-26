@@ -20,7 +20,65 @@ This page provides end user documentation for spack-stack-2.0.0 of 2026/01/05. T
 
 ### Preconfigured sites
 
+Fully supported sites for this release are listed in the order of deployment. The spack-stack-2.0.0 release is deployed in subdirectory `spack-stack-2.0.0` under the top-level spack-stack directory in the table on each of the systems.
+
+| Organization        | System                | Compilers          | Location of top-level spack-stack directory          | Maintainers     |
+| ------------------- | --------------------- | ------------------ | ---------------------------------------------------- | --------------- |
+|                     | **HPC systems**       |
+| U.S. Navy (NRL)     | Atlantis              | GCC, oneAPI, LLVM  | `/gpfs/neptune/spack-stack/`                         | NRL             |
+| U.S. Navy (HPCMP)   | Blueback              | GCC, oneAPI        | `/p/app/projects/NEPTUNE/spack-stack/`               | NRL             |
+|                     | Narwhal               | GCC, oneAPI        | `/p/app/projects/NEPTUNE/spack-stack/`               | NRL             |
+|                     | Nautilus              | GCC, oneAPI        | `/p/app/projects/NEPTUNE/spack-stack/`               | NRL             |
+|                     | **Cloud platforms**   |
+| U.S. Navy (HPCMP)   | HPCMP Parallel Works  | GCC, oneAPI        | `/project/spack-stack/`                              | NRL             |
+
+The following subsections describe the necessary commands to use spack-stack-2.0.0 environments on the respective platforms.
+
+#### U.S. Navy (NRL Atlantis)
+
+GCC
+```
+module purge
+module load slurm
+
+module use /gpfs/neptune/spack-stack/gcc-13.4.0/modulefiles
+module use /gpfs/neptune/spack-stack/openmpi-4.1.8/gcc-13.4.0/modulefiles
+module use /gpfs/neptune/spack-stack/spack-stack-2.0.0/envs/ne-gcc-13.4.0/modules/Core
+
+module load stack-gcc/13.4.0
+module load stack-openmpi/4.1.8
+```
+
+Intel oneAPI
+```
+module purge
+module load slurm
+module load gcc/11.2.0
+
+module use /gpfs/neptune/spack-stack/oneapi-2025.3.0/modulefiles
+module use /gpfs/neptune/spack-stack/spack-stack-v2-rc1/envs/ne-oneapi-2025.3.0/modules/Core
+
+module load stack-intel-oneapi-compilers/2025.3.0
+module load stack-intel-oneapi-mpi/2021.17
+```
+
+LLVM
+```
+module purge
+module load slurm
+
+module use /gpfs/neptune/spack-stack/llvm-21.1.0/modulefiles
+module use /gpfs/neptune/spack-stack/openmpi-4.1.8/llvm-21.1.0/modulefiles
+module use /gpfs/neptune/spack-stack/spack-stack-v2-rc1/envs/ne-clang-21.1.0/modules/Core
+module load stack-llvm/21.1.0
+module load stack-openmpi/4.1.8
+```
+
+The Cylc environment `ce-gcc-13.4.0` is available on this platform. See [below](Release-2.0.0#special-environments) for using it.
+
 ### Post-release updates
+
+None yet.
 
 ### Special environments
 
