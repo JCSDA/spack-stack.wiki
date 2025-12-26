@@ -40,3 +40,4 @@ spack-stack is a mainly a collection of Spack configuration files, including com
 * [Automated builds](Automated-builds)
 * [Spack extension](Spack-Extension)
 * [Utilities](Utilities)
+* [Known Issues](Known-Issues)
