@@ -53,92 +53,60 @@ spack concretize ... 2>&1 | tee log.concretize
 spack install ... 2>&1 | tee log.install
 ```
 
-
-
 ### Chained environments
 
+Releases of spack-stack are deployed quarterly on supported platforms. Between releases, additional or modified packages may be installed by the spack-stack maintainers or advanced users. While some environment modifications, for example a new compiler, will require installing entire environments as described in the previous section, in many cases chained environments are sufficient. These chained environments leverage Spack's *environment chaining* capabilities. This mechanism allows parts of the stack to be replaced, and a new chained environment created while leaving the base release environment untouched.
 
+#### What a "Chained Environment" Means
 
-.. _Add_Test_Packages:
-
-Adding Test Packages (Chained Environments)
-********************************************
-
-Releases of spack-stack are deployed quarterly on supported platforms. Between releases, additional packages may be installed using Spack's *environment chaining* capabilities. This mechanism allows parts of the stack to be replaced and a new *chained environment* created while leaving the base release environment untouched.
-
-What a "Chained Environment" Means
-^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-
-A *chained environment* is a Spack environment ("downstream") that builds on top of one or more existing environments ("upstream"). Instead of creating a standalone installation, the downstream environment reuses the install tree(s) of previously deployed environments. The upstream environment provides a fully configured collection of packages and modulefiles, which the downstream environment can incorporate without rebuilding them.
+A *chained environment* is a Spack environment ("downstream") that builds on top of one or more existing environments ("upstream"). Instead of creating a standalone installation, the downstream environment reuses the install tree(s) of previously deployed environments. The upstream environment provides a fully configured collection of packages and modules, which the downstream environment can incorporate without rebuilding them.
 
 In a chained environment, users may override specific packages (for example, to test a newer version) or add new packages on top of those supplied by the upstream stack. Because the downstream environment references the upstream installation without modifying it, the result is a chain of environments: the new environment extends or customizes the existing software stack while preserving the stability and integrity of the base installation.
 
-Setting Up the Spack-Stack Environment
-^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+#### Setting Up the Spack-Stack Environment
 
-To install an additional environment within an official spack-stack installation space, change into the appropriate spack-stack root directory and run: ``. setup.sh`` before proceeding with the steps below. To create a chained environment in a personal space outside an official installation, it is recommended that you use the same *spack-stack release* as the one providing the upstream environment.
+To install an additional environment within an official spack-stack installation space, change into the appropriate spack-stack root directory and run: `source setup.sh` before proceeding with the steps below. To create a chained environment in a personal space outside an official installation, it is recommended that you use the same *spack-stack release* as the one providing the upstream environment.
 
-For example, if you are targeting an environment installed under *spack-stack-1.4.1/*, clone and check out the matching release branch:
+For example, if you are targeting an environment installed under `spack-stack-1.4.1/envs`, clone and check out the matching release branch:
+```
+git clone --recurse-submodules -b release/1.4.1 https://github.com/jcsda/spack-stack spack-stack-1.4.1
+cd spack-stack-1.4.1
+source setup.sh
+```
+Then proceed with environment creation.
 
-.. code-block:: console
+#### Example: Creating a "netcdf-test" chained environment on Hera
 
-   git clone --recurse-submodules -b  release/1.4.1 https://github.com/jcsda/spack-stack spack-stack-1.4.1
+The example below demonstrates creating a `netcdf-test` chained environment on Hera using an existing GCC-based upstream environment. In this example, a newer version of NetCDF-C is built with the GCC compiler along with all dependencies required by the UFS Weather Model.
 
-
-Then, in the newly created spack-stack directory:
-
-.. code-block:: console
-
-   . setup.sh
-
-and proceed with environment creation.
-
-Example: Creating a "netcdf-test" Chained Environment on Hera
-^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-
-The example below demonstrates creating a ``netcdf-test`` chained environment on Hera using an existing GCC-based upstream environment. In this example, a newer version of NetCDF-C is built with the Intel compiler along with all dependencies required by the UFS Weather Model.
-
-It is recommended to use one or more meta-modules (e.g., ``ufs-weather-model-env``) rather than individual packages. Meta-modules ensure that all required modulefiles from the upstream environment are made available in the downstream environment when:
-
-.. code-block:: console
-
-   spack module lmod refresh --upstream-modules
-
-
+It is recommended to use one or more meta-modules (e.g., `ufs-weather-model-env`) rather than individual packages. Meta-modules ensure that all required modules from the upstream environment are made available in the downstream environment when
+```
+spack module lmod refresh --upstream-modules
+```
 is invoked. Make sure to use the same compiler family as the upstream environment unless you intentionally override it and rebuild all dependent packages.
+```
+spack stack create env --name netcdf-test --template empty --site hera --compiler gcc \
+    --upstream /scratch1/NCEPDEV/nems/role.epic/spack-stack/spack-stack-1.4.1/envs/ue-gcc/install \
+    [--upstream /path/to/second/install] [--modify-pkg netcdf-c]
+cd envs/netcdf-test
+spack env activate .
+```
 
-.. code-block:: console
+#### Upstream environment declaration
 
-   spack stack create env --name netcdf-test --template empty --site hera --compiler gcc \
-      --upstream /scratch1/NCEPDEV/nems/role.epic/spack-stack/spack-stack-1.4.1/envs/ue-gcc/install \
-     [--upstream /path/to/second/install] [--modify-pkg netcdf-c]
-
-   cd envs/netcdf-test
-   spack env activate .
-
-
-Upstream Environment Declaration in spack.yaml
-^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-
-When a chained environment is created, it includes an ``upstreams``: section at the end of its ``spack.yaml.`` This section records the name of each upstream environment and the location of its install tree. For example:
-
-.. code-block:: console
-
-   upstreams:
-     my-base-env:
-       install_tree: /full/path/to/spack-stack/envs/my-base-env/install
-
+When a chained environment is created, it includes an `upstreams` section at the end of its `spack.yaml`. This section records the name of each upstream environment and the location of its install tree. For example:
+```
+upstreams:
+  my-base-env:
+    install_tree: /full/path/to/spack-stack/envs/my-base-env/install
+```
 This configuration instructs Spack to reuse packages already installed in the upstream environment unless overridden in the downstream environment. Multiple upstream environments may be listed; Spack will search them in order during concretization.
 
-Adding Packages After Creating the Chained Environment
-^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+#### Adding Packages After Creating the Chained Environment
 
-Once the chained environment has been created and activated, additional packages may be added either:
+Once the chained environment has been created and activated, additional packages may be added either directly from the command line, or by editing `spack.yaml`.
 
- * directly from the command line, or
- * by editing spack.yaml.
-
-*(i) Adding Packages from the Command Line*
+##### Adding Packages from the Command Line*
 
 For example, the following command adds the ufs-weather-model-env meta-environment and requests a new version of NetCDF-C:
 
