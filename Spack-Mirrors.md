@@ -1,0 +1,88 @@
+## Creating and maintaining spack mirrors
+
+Spack support different types of mirrors, often also referred to as "caches": source mirrors, binary mirrors, bootstrap mirrors. In addition, spack-stack provides utilities to create `cargo` and `go` mirrors. The purpose of these mirrors is to speed up the provisoning of new spack-stack environments (binary mirrors) and to support installing on air-gapped systems (systems without access to the internet; all types of mirrors).
+
+### Source mirrors
+
+Spack source mirrors allow downloading the source code required to build environments once to a local directory and then use this directory for subsequent installations. If a package cannot be found in the mirror (e.g. because a newer version is required), it will automatically be pulled from the web. It won’t be added to the source cache automatically; this is a step that needs to be done manually.
+
+Spack mirrors also make it possible to download the source code for an air-gapped machine on another system, then transferring the entire mirror to the system without internet access and using it during the installation.
+
+#### Spack source mirrors for local reuse
+
+Since all spack-stack installations are based on environments, we only cover Spack mirrors for environments here. For a more general discussion, users are referred to the [Spack Documentation](https://spack.readthedocs.io/en/latest).
+
+Create an environment as usual, activate it and run the concretization step (`spack concretize`), but do not start the installation yet.
+ Next, create the Spack source mirror in `/path/to/spack-mirror`.
+
+```
+spack mirror create -a -d /path/to/spack-source
+```
+If the spack mirror already exists, then existing packages will be ignored and only new packages will be added to the mirror.
+
+If not already included in the environment (i.e., via the spack-stack site config), add the mirror:
+
+```
+spack mirror list
+spack mirror add local-source file:///path/to/spack-source-mirror
+```
+The newly created local mirror should be listed at the top, which means that spack will search this directory first.
+
+Proceed with the installation as usual. The benefit of maintaining a local source mirror, even on a machine with internet access, is that it avoids repeated downloads of the same packages every time a new spack environment is created.
+
+#### Bootstrap mirrors for air-gapped systems
+
+To use Spack on an air-gapped system, the first step is to create a mirror that allows Spack to bootstrap from. The logic is similar to that for creating source caches for Spack installations. On a system with access to the internet, a series of commands is run to create a bootstrap mirror. The bootstrap mirror is then copied over to the air-gapped system and registered so that Spack can use it.
+
+On the system with access to the internet, check out the same version of spack-stack (and its `spack` submodule) as on the air-gapped target system. After running `source setup.sh` in the spack-stack top-level directory, create a bootstrap mirror:
+```
+spack bootstrap mirror --binary-packages ./bootstrap-mirror
+```
+Transfer `./bootstrap-mirror` to the air-gapped system, preferably to the same location inside the spack-stack top-level directory (i.e. `${SPACK_STACK_DIR}/bootstrap-mirror/`).
+
+On the air-gapped system, run the following series of commands after running `source setup.sh` to register the bootstrap mirror:
+```
+spack bootstrap add --trust local-sources /absolute/path/to/spack-stack/bootstrap-mirror/metadata/sources
+spack bootstrap add --trust local-binaries /absolute/path/to/spack-stack/bootstrap-mirror/metadata/sources
+```
+Update the boostrap binary cache index (silent response to this command means success)
+```
+spack buildcache update-index /absolute/path/to/spack-stack/bootstrap-mirror/bootstrap_cache
+```
+Bootstrap Spack explicitly before creating environments and check the status. There may be error messages along the way, but as long as the command completes and spack bootstrap status shows PASS for both "Core Functionalities" and "Binary Packages", it was successful.
+```
+spack bootstrap now
+spack bootstrap status
+```
+
+#### Spack source mirrors for air-gapped systems
+
+The procedure is similar to using spack mirrors for local reuse, but a few additional steps are needed in between.
+
+On the air-gapped system: Create an environment as usual, activate it and run the concretization step (`spack concretize`), but do not start the installation yet. The concretization step may require configuring a bootstrap mirror first, which is described [below](LINK HERE).
+
+Copy the file `spack.lock` (in `envs/env-name/`) to the machine with full internet access using `scp`, for example.
+
+On the machine with full internet access: Load the basic external modules, if using a machine that is preconfigured for spack-stack, and make sure that `git-lfs` support is available (if necessary, load the external modules that spack-stack also uses). Check out the same version of spack-stack, run `setup.sh`, and then the following sequence of commands. The source mirror based on `spack.lock` will be placed in the directory specified by the `-d` argument passed to `spack mirror create`.
+
+```
+spack env create air_gapped_mirror_env spack.lock
+
+spack env activate air_gapped_mirror_env
+spack mirror create -a -d ./mirror/
+```
+On the air-gapped system: Copy the directory from the system with internet access to the local destination for the spack mirror. It is recommended to use `rsync` to avoid deleting existing packages, if updating an existing mirror on the air-gapped system.
+
+On the air-gapped system: Add the mirror to the spack environment’s mirror list, unless already included in the site config.
+
+```
+spack mirror add locals-source file:///path/to/spack-source-mirror
+spack mirror list
+
+```
+The newly created local mirror should be listed at the top, which means that spack will search this directory first.
+
+Proceed with the installation as usual on the air-gapped system.
+
+**Note** Depending on the environment to be installed, additional mirrors for `cargo` and `go` may be required. See [here](MISSING LINK TO UTILITIES) for more information.
+
