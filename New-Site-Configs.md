@@ -105,421 +105,278 @@ git clone [-b develop OR release/branch-name] --recurse-submodules https://githu
 cd spack-stack
 source setup.sh
 ```
-Create a pre-configured environment with a default (nearly empty) site config and activate it (optional: decorate bash prompt with environment name; warning: this can scramble the prompt for long lines). The choice of the template depends on the applications you want to run, see [here](Configuration-Files-And-Templates#templates) and `configs/templates/` in the spack-stack repo for the available options. The `unified-dev` templates creates the largest of all environments, because it contains everything needed for the NOAA Unified Forecast System, the JCSDA JEDI application, ...
+Create a pre-configured environment with a default (nearly empty) site config and activate it (optional: decorate bash prompt with environment name; warning: this can scramble the prompt for long lines). The choice of the template depends on the applications you want to run, see [here](Configuration-Files-And-Templates#templates) and `configs/templates/` in the spack-stack repo for the available options.
+```
+spack stack create env --site macos.default [--template unified-dev] --name unified-env.mymacos --compiler=apple-clang
+cd envs/unified-env.mymacos/
+spack env activate [-p] .
+```
+Ignore any warnings that `packages_apple-clang.yaml` cannot be found in the site config directory.
 
-.. code-block:: console
+Still in the environment directory, temporarily set environment variable `SPACK_SYSTEM_CONFIG_PATH` to modify site config files in `site` und unset `SPACK_DISABLE_LOCAL_CONFIG`.
+```
+unset SPACK_DISABLE_LOCAL_CONFIG
+export SPACK_SYSTEM_CONFIG_PATH="$PWD/site"
+```
+Find external packages, add to site config's `packages.yaml`. If an external's bin directory hasn't been added to `$PATH`, you will need to prefix the command (`PATH=/missing/path/to/bin:$PATH spack external find ...`).
+```
+spack external find --scope system \
+    --exclude bison --exclude openssl \
+    --exclude python --exclude gettext \
+    --exclude m4
+spack external find --scope system grep
+spack external find --scope system perl
+spack external find --scope system wget
+```
+Some dependency paths may be complicated by the use of homebrew casks. These dependencies require PATH modification to enable `spack external find`.
+```
+PATH="$HOMEBREW_ROOT/opt/libiconv/bin:$PATH" \
+    spack external find --scope system libiconv
+PATH="$HOMEBREW_ROOT/opt/curl/bin:$PATH" \
+    spack external find --scope system curl
+PATH="$HOMEBREW_ROOT/opt/qt5/bin:$PATH" \
+     spack external find --scope system qt
+PATH="$HOMEBREW_ROOT/opt/m4/bin:$PATH" \
+    spack external find --scope system m4
+```
+Optional, only if planning to build jedi-tools environment with LaTeX support. The texlive `bin` directory must have been added to `PATH` (see above)
+```
+spack external find --scope system texlive
+```
+On an Intel based Mac, you need to add the following spack config command to prevent spack from building pkg-config. This will force spack to use the pkg-config installed by homebrew (see above).
+```
+# Intel based Mac only
+spack config --scope system add packages:pkg-config:buildable:false  
+```
+Next, find compilers, add to `site/packages.yaml` as externals.
+```
+spack compiler find --scope system
+```
+**Note.** When using `apple-clang@15.x` (or newer) compilers, you need to manually add the following `ldflags` spec in the `site/packages.yaml` file. There are known issues with new features in the Apple linker/loader that comes with the 15.x compiler set, and this change tells the linker/loader to use its legacy features which work fine. Apple is aware of this issue (Apple ticket number FB13208302) and working on a solution, so this is a temporary workaround that will be removed once the linker/loader issues are repaired.
+```
+apple-clang:
+  externals:
+  - spec: apple-clang@=15.0.0
+    prefix: /usr
+    extra_attributes:
+      compilers:
+        c: /usr/bin/clang
+        cxx: /usr/bin/clang++
+      flags:
+        ldflags: '-Wl,-ld_classic' # Add this ldflags spec
+```
+Do **not** forget to unset the `SPACK_SYSTEM_CONFIG_PATH` environment variable and restore the `SPACK_DISABLE_LOCAL_CONFIG` variable before the next steps.
+```
+export SPACK_DISABLE_LOCAL_CONFIG=true
+unset SPACK_SYSTEM_CONFIG_PATH
+```
+Set default compiler and MPI library (make sure to use the correct `apple-clang` version for your system and the desired `openmpi` version)
+```
+# Check your clang version then add it to your site compiler config.
+clang --version
+spack config add "packages:all:prefer:['%apple-clang@YOUR-VERSION']"
+spack config add "packages:mpi:require:['openmpi@5.0.8']"
+```
+If needed, edit site config files and common config files, for example to remove duplicate versions of external packages that are unwanted, add additional specs, etc. (`spack.yaml`, `common/*.yaml`, `site/*.yaml`).
 
-   spack stack create env --site macos.default [--template unified-dev] --name unified-env.mymacos --compiler=apple-clang
-   cd envs/unified-env.mymacos/
-   spack env activate [-p] .
+Process the specs and install. It is recommended to save the output of concretize in a log file and inspect that log file using the `show_duplicate_packages.py` duplicate checker utility. This is done to find and eliminate duplicate package specifications which can cause issues at the module creation step below. Note that in the unified environment, there may be deliberate duplicates; consult the specs in `spack.yaml` and the [GitHub action workflows](https://github.com/JCSDA/spack-stack/tree/develop/.github/workflows) to determine which ones are desired.
+```
+spack concretize --force --fresh 2>&1 | tee log.concretize
+${SPACK_STACK_DIR}/util/show_duplicate_packages.py
+spack install [--verbose] [--fail-fast] 2>&1 | tee log.install
+```
+Create `lmod` module files.
+```
+spack module lmod refresh
+```
+Create meta-modules for the compiler and mpi provider.
+```
+spack stack setup-meta-modules
+```
+Unlike preconfigured environments and Linux environments, MacOS users typically need to activate lmod's `module` tool within each shell session. This can be done by running `source $HOMEBREW_ROOT/opt/lmod/init/profile`.
 
-3. Still in the environment directory, temporarily set environment variable `SPACK_SYSTEM_CONFIG_PATH` to modify site config files in `site` und unset `SPACK_DISABLE_LOCAL_CONFIG`.
+You now have a spack-stack environment that can be accessed by running `module use ${SPACK_STACK_DIR}/envs/unified-env.mymacos/install/modulefiles/Core`. 
 
-.. code-block:: console
-   
-   unset SPACK_DISABLE_LOCAL_CONFIG
-   export SPACK_SYSTEM_CONFIG_PATH="$PWD/site"
-
-4. Find external packages, add to site config's `packages.yaml`. If an external's bin directory hasn't been added to `$PATH`, need to prefix command.
-
-.. code-block:: console
-
-   spack external find --scope system \
-       --exclude bison --exclude openssl \
-       --exclude python --exclude gettext \
-       --exclude m4
-   spack external find --scope system grep
-   spack external find --scope system perl
-   spack external find --scope system wget
-
-   # Note - only needed for running JCSDA's
-   # JEDI-Skylab system (using R2D2 localhost)
-   spack external find --scope system mysql
-
-   # Some dependency paths may be complicated by the use of homebrew casks.
-   # These dependencies require PATH modification to enable spack external find.
-   PATH="$HOMEBREW_ROOT/opt/libiconv/bin:$PATH" \
-        spack external find --scope system libiconv
-
-   PATH="$HOMEBREW_ROOT/opt/curl/bin:$PATH" \
-        spack external find --scope system curl
-
-   PATH="$HOMEBREW_ROOT/opt/qt5/bin:$PATH" \
-        spack external find --scope system qt
-
-   PATH="$HOMEBREW_ROOT/opt/m4/bin:$PATH" \
-        spack external find --scope system m4
-
-   # Optional, only if planning to build jedi-tools environment with LaTeX support
-   # The texlive bin directory must have been added to PATH (see above)
-   spack external find --scope system texlive
-
-.. note::
-  On an Intel based Mac, you need to add the following spack config command to prevent spack from building pkg-config.
-  This will force spack to use the pkg-config installed by homebrew (see above).
-
-.. code-block:: console
-
-  spack config --scope system add packages:pkg-config:buildable:false  # Intel based Mac only
-
-5. Find compilers, add to `site/packages.yaml` as externals
-
-.. code-block:: console
-
-   spack compiler find --scope system
-
-.. _apple-clang-15-workaround:
-.. note::
-  When using apple-clang@15.x (or newer) compilers, you need to manually add the following ldflags spec in the `site/packages.yaml` file.
-  There are known issues with new features in the Apple linker/loader that comes with the 15.x compiler set, and this change tells the linker/loader to use its legacy features which work fine.
-
-.. code-block:: yaml
-  :emphasize-lines: 9,10
-
-  apple-clang:
-    externals:
-    - spec: apple-clang@=15.0.0
-      prefix: /usr
-      extra_attributes:
-        compilers:
-          c: /usr/bin/clang
-          cxx: /usr/bin/clang++
-        flags:
-          ldflags: '-Wl,-ld_classic'         # Add this ldflags spec
-
-.. note::
-  Apple is aware of this issue (Apple ticket number FB13208302) and working on a solution, so this is a temporary workaround that will be removed once the linker/loader issues are repaired.
-
-6. Do **not** forget to unset the `SPACK_SYSTEM_CONFIG_PATH` environment variable and restore the `SPACK_DISABLE_LOCAL_CONFIG` variable!
-
-.. code-block:: console
-
-   export SPACK_DISABLE_LOCAL_CONFIG=true
-   unset SPACK_SYSTEM_CONFIG_PATH
-
-7. Set default compiler and MPI library (make sure to use the correct `apple-clang` version for your system and the desired `openmpi` version)
-
-.. code-block:: console
-
-   # Check your clang version then add it to your site compiler config.
-   clang --version
-   spack config add "packages:all:compiler:[apple-clang@YOUR-VERSION]"
-   spack config add "packages:all:providers:mpi:[openmpi@5.0.3]"
-
-8. If the environment will be used to run JCSDA's JEDI-Skylab experiments using R2D2 with a local MySQL server, run the following command:
-
-.. code-block:: console
-
-   spack config add "packages:ewok-env:variants:+mysql"
-
-9. If needed, edit site config files and common config files, for example to remove duplicate versions of external packages that are unwanted, add specs in `envs/unified-env.mymacos/spack.yaml`, etc.
-
-.. code-block:: console
-
-   vi spack.yaml
-   vi common/*.yaml
-   vi site/*.yaml
-
-10. Process the specs and install
-
-It is recommended to save the output of concretize in a log file and inspect that log file using the :ref:`show_duplicate_packages.py <Duplicate_Checker>` utility.
-This is done to find and eliminate duplicate package specifications which can cause issues at the module creation step below.
-Note that in the unified environment, there may be deliberate duplicates; consult the specs in spack.yaml to determine which ones are desired.
-See the :ref:`documentation <Duplicate_Checker>` for usage information including command line options.
-
-.. code-block:: console
-
-   spack concretize 2>&1 | tee log.concretize
-   ${SPACK_STACK_DIR}/util/show_duplicate_packages.py
-   spack install [--verbose] [--fail-fast] 2>&1 | tee log.install
-
-11. Create lmod module files
-
-.. code-block:: console
-
-   spack module lmod refresh
-
-12. Create meta-modules for compiler, mpi, python. This will create a meta module at `envs/unified-env.mymacos/modulefiles/Core`.
-
-.. code-block:: console
-
-   spack stack setup-meta-modules
-
-.. note::
-   Unlike preconfigured environments and Linux environments, MacOS users typically need to activate lmod's `module` tool within each shell session. This can be done by running `source $HOMEBREW_ROOT/opt/lmod/init/profile`
-
-13. You now have a spack-stack environment that can be accessed by running `module use ${SPACK_STACK_DIR}/envs/unified-env.mymacos/install/modulefiles/Core`. The modules defined here can be loaded to build and run code as described in :numref:`Section %s <UsingSpackEnvironments>`.
-
-
-..  _NewSiteConfigs_Linux:
-
-------------------------------
-Linux
-------------------------------
+### Linux
 
 Note. Some Linux systems do not support recent `lua/lmod` environment modules, which are default in the spack-stack site configs. The instructions below therefore use `tcl/tk` environment modules.
 
-Prerequisites: Red Hat/CentOS 8 (one-off)
------------------------------------------
+#### Prerequisites: Red Hat/CentOS 9 (one-off)
 
-The following instructions were used to prepare a basic Red Hat 8 system as it is available on Amazon Web Services to build and install all of the environments available in spack-stack (see :numref:`Sections %s <Environments>`).
+The following instructions were used to prepare a basic Red Hat 9 system as it is available on Amazon Web Services to build and install all of the environments available in spack-stack. These instructions are also valid for various derivatives of Red Hat Linux.
 
-1. Install basic OS packages as `root`
+Install basic OS packages as `root`. Do **not** install MPI with yum, this will be done with Spack.
+```
+sudo su
+yum -y update
 
-.. code-block:: console
+# Compilers - this includes environment module support
+yum -y install gcc-toolset-13-gcc-c++
+yum -y install gcc-toolset-13-gcc-gfortran
+yum -y install gcc-toolset-13-gdb
 
-   sudo su
-   yum -y update
+# Miscellaneous
+yum -y install binutils-devel
+yum -y install m4
+yum -y install wget
+yum -y install cmake
+yum -y install git
+yum -y install git-lfs
+yum -y install bash-completion
+yum -y install bzip2 bzip2-devel
+yum -y install unzip
+yum -y install patch
+yum -y install automake
+yum -y install xorg-x11-xauth
+yum -y install xterm
+yum -y install perl-IPC-Cmd
+yum -y install gettext-devel
+yum -y install texlive
+yum -y install bison
 
-   # Compilers - this includes environment module support
-   yum -y install gcc-toolset-11-gcc-c++
-   yum -y install gcc-toolset-11-gcc-gfortran
-   yum -y install gcc-toolset-11-gdb
+# For screen utility (optional)
+yum -y remove https://dl.fedoraproject.org/pub/epel/epel-release-latest-8.noarch.rpm
+yum -y update --nobest
+yum -y install screen
 
-   # Do *not* install MPI with yum, this will be done with spack-stack
+# Exit root session
+exit
+```
+Log out and back in to be able to use the `tcl/tk` environment modules. 
 
-   # Misc
-   yum -y install binutils-devel
-   yum -y install m4
-   yum -y install wget
-   # Do not install cmake (it's 3.20.2, which doesn't work with eckit)
-   yum -y install git
-   yum -y install git-lfs
-   yum -y install bash-completion
-   yum -y install bzip2 bzip2-devel
-   yum -y install unzip
-   yum -y install patch
-   yum -y install automake
-   yum -y install xorg-x11-xauth
-   yum -y install xterm
-   yum -y install perl-IPC-Cmd
-   yum -y install gettext-devel
-   yum -y install texlive
-   # Do not install qt@5 for now
-   yum -y install bison
+#### Prerequisites: Ubuntu (one-off)
 
-   # Note - only needed for running JCSDA's
-   # JEDI-Skylab system (using R2D2 localhost)
-   yum -y install mysql-server
+The following instructions were used to prepare a basic Ubuntu 20.04 or 22.04 LTS system as it is available on Amazon Web Services to build and install all of the environments available in spack-stack.
 
-   # For screen utility (optional)
-   yum -y remove https://dl.fedoraproject.org/pub/epel/epel-release-latest-8.noarch.rpm
-   yum -y update --nobest
-   yum -y install screen
+Install basic OS packages as `root`. Do **not** install MPI with yum, this will be done with Spack.
+```
+sudo su
+apt-get update
+apt-get upgrade
 
-   # Python
-   yum -y install python39-devel
-   alternatives --set python3 /usr/bin/python3.9
+# Compilers. Note you can select other versions of gcc, g++, and gfortran by changing the version number.
+apt install -y gcc-13 g++-13 gfortran-13 gdb
+update-alternatives --install /usr/bin/g++ g++ /usr/bin/g++-13 100 && \
+update-alternatives --install /usr/bin/gcc gcc /usr/bin/gcc-13 100 && \
+update-alternatives --install /usr/bin/gfortran gfortran /usr/bin/gfortran-13 100
 
-   # Exit root session
-   exit
+# Environment module support
+# Note: lmod is available in 22.04, but is out of date: https://github.com/JCSDA/spack-stack/issues/593
+apt install -y environment-modules
 
-2. Log out and back in to be able to use the `tcl/tk` environment modules
+# Miscellaneous
+apt install -y build-essential
+apt install -y libkrb5-dev
+apt install -y m4
+apt install -y git
+apt install -y git-lfs
+apt install -y bzip2
+apt install -y unzip
+apt install -y automake
+apt install -y autopoint
+apt install -y gettext
+apt install -y texlive
+apt install -y libcurl4-openssl-dev
+apt install -y libssl-dev
+apt install -y wget
 
-3. As regular user, set up the environment to build spack-stack environments
+# For building documentation such as jedi-docs using LaTeX
+apt install -y texlive
 
-.. code-block:: console
+# Exit root session
+exit
+```
+Log out and back in to be able to use the environment modules.
 
-   scl enable gcc-toolset-11 bash
-
-This environment enables working with spack and building new software environments, as well as loading modules that are created by spack for building JEDI and UFS software.
-
-..  _NewSiteConfigs_Linux_Ubuntu_Prerequisites:
-
-Prerequisites: Ubuntu (one-off)
--------------------------------------
-
-The following instructions were used to prepare a basic Ubuntu 20.04 or 22.04 LTS system as it is available on Amazon Web Services to build and install all of the environments available in spack-stack (see :numref:`Sections %s <Environments>`).
-
-1. Install basic OS packages as `root`
-
-.. code-block:: console
-
-   sudo su
-   apt-get update
-   apt-get upgrade
-
-   # Compilers. Note you can select other versions of gcc, g++, and gfortran by changing the version number.
-   apt install -y gcc-13 g++-13 gfortran-13 gdb
-   update-alternatives --install /usr/bin/g++ g++ /usr/bin/g++-13 100 && \
-   update-alternatives --install /usr/bin/gcc gcc /usr/bin/gcc-13 100 && \
-   update-alternatives --install /usr/bin/gfortran gfortran /usr/bin/gfortran-13 100
-
-   # Environment module support
-   # Note: lmod is available in 22.04, but is out of date: https://github.com/JCSDA/spack-stack/issues/593
-   apt install -y environment-modules
-
-   # Misc
-   apt install -y build-essential
-   apt install -y libkrb5-dev
-   apt install -y m4
-   apt install -y git
-   apt install -y git-lfs
-   apt install -y bzip2
-   apt install -y unzip
-   apt install -y automake
-   apt install -y autopoint
-   apt install -y gettext
-   apt install -y texlive
-   apt install -y libcurl4-openssl-dev
-   apt install -y libssl-dev
-   apt install -y wget
-
-   # Note - only needed for running JCSDA's
-   # JEDI-Skylab system (using R2D2 localhost)
-   apt install -y mysql-server
-   apt install -y libmysqlclient-dev
-
-   # Exit root session
-   exit
-
-2. Log out and back in to be able to use the environment modules
-
-3. As regular user, set up the environment to build spack-stack environments
-
-This environment enables working with spack and building new software environments, as well as loading modules that are created by spack for building JEDI and UFS software.
-
-..  _NewSiteConfigs_Linux_CreateEnv:
-
-Creating a new environment
---------------------------
+#### Creating a new environment
 
 It is recommended to increase the stacksize limit by using `ulimit -S -s unlimited`, and to test if the module environment functions correctly (`module available`).
 
-1. You will need to clone spack-stack (selecting your desired spack-stack branch) and its dependencies and activate the spack-stack tool. It is also a good idea to save the directory in your environment for later use.
+You will need to clone spack-stack (selecting your desired spack-stack branch) and its dependencies and activate the spack-stack tool. It is also a good idea to save the directory in your environment for later use.
+```
+git clone [-b develop OR release/branch-name] --recurse-submodules https://github.com/jcsda/spack-stack
+cd spack-stack
+source setup.sh
+```
+Create a pre-configured environment with a default (nearly empty) site config and activate it (optional: decorate bash prompt with environment name; warning: this can scramble the prompt for long lines). The choice of the template depends on the applications you want to run, see [here](Configuration-Files-And-Templates#templates) and `configs/templates/` in the spack-stack repo for the available options.
+```
+spack stack create env --site linux.default [--template unified-dev] --name unified-env.mylinux --compiler=gcc
+cd envs/unified-env.mylinux/
+spack env activate [-p] .
+```
+Ignore any warnings that `packages_apple-clang.yaml` cannot be found in the site config directory.
 
-.. code-block:: console
+Still in the environment directory, temporarily set environment variable `SPACK_SYSTEM_CONFIG_PATH` to modify site config files in `site` und unset `SPACK_DISABLE_LOCAL_CONFIG`.
+```
+unset SPACK_DISABLE_LOCAL_CONFIG
+export SPACK_SYSTEM_CONFIG_PATH="$PWD/site"
+```
+Find external packages, add to site config's `packages.yaml`. If an external's bin directory hasn't been added to `$PATH`, you will need to prefix the command (`PATH=/missing/path/to/bin:$PATH spack external find ...`).
+```
+spack external find --scope system \
+    --exclude bison --exclude meson \
+    --exclude curl --exclude openssl \
+    --exclude openssh --exclude python
+spack external find --scope system grep
+spack external find --scope system wget
 
-   git clone [-b develop OR release/branch-name] --recurse-submodules https://github.com/jcsda/spack-stack.git
-   cd spack-stack
+# Note - only needed for generating documentation
+spack external find --scope system texlive
+```
+Next, find compilers, add to `site/packages.yaml` as externals. If you have multiple versions of a compiler you will need to manually remove the unwanted versions from `site/packages.yaml` to prevent their use.
+```
+# Add compilers to the top of site/packages.yaml.
+spack compiler find --scope system
 
-   # Sources Spack from submodule and sets ${SPACK_STACK_DIR}
-   source setup.sh
+# Edit site/packages.yaml to delete or comment unwanted compiler versions.
+```
+Do **not** forget to unset the `SPACK_SYSTEM_CONFIG_PATH` environment variable and restore the `SPACK_DISABLE_LOCAL_CONFIG` variable before the next steps.
+```
+export SPACK_DISABLE_LOCAL_CONFIG=true
+unset SPACK_SYSTEM_CONFIG_PATH
+```
+Set default compiler and MPI library (make sure to use the correct `gcc` version for your system and the desired `openmpi` version)
+```
+# Configure preferred mpi and compiler for your environment
+gcc --version
+spack config add "packages:all:prefer:['%gcc@YOUR-VERSION']"
+spack config add "packages:mpi:require:['openmpi@5.0.8']"
+```
+If you have manually installed lmod, you will need to update the site module configuration to use `lmod` instead of `tcl`. Skip this step if you followed the Ubuntu or Red Hat instructions above.
+```
+sed -i 's/tcl/lmod/g' site/modules.yaml
+```
+If needed, edit site config files and common config files, for example to remove duplicate versions of external packages that are unwanted, add additional specs, etc. (`spack.yaml`, `common/*.yaml`, `site/*.yaml`).
 
+Process the specs and install. It is recommended to save the output of concretize in a log file and inspect that log file using the `show_duplicate_packages.py` duplicate checker utility. This is done to find and eliminate duplicate package specifications which can cause issues at the module creation step below. Note that in the unified environment, there may be deliberate duplicates; consult the specs in `spack.yaml` and the [GitHub action workflows](https://github.com/JCSDA/spack-stack/tree/develop/.github/workflows) to determine which ones are desired.
+```
+spack concretize --force --fresh 2>&1 | tee log.concretize
+${SPACK_STACK_DIR}/util/show_duplicate_packages.py
+spack install [--verbose] [--fail-fast] 2>&1 | tee log.install
+```
+Create `tcl` module files (replace `tcl` with `lmod` if you have manually installed `lmod`).
+```
+spack module tcl refresh
+```
+Create meta-modules for the compiler and mpi provider.
+```
+spack stack setup-meta-modules
+```
+You now have a spack-stack environment that can be accessed by running `module use ${SPACK_STACK_DIR}/envs/unified-env.mylinux/install/modulefiles/Core`. 
 
-2. Create a pre-configured environment with a default (nearly empty) site config and activate it (optional: decorate bash prompt with environment name; warning: this can scramble the prompt for long lines). The choice of the template depends on the applications you want to run, see `configs/templates/` in the spack-stack repo for the available options. The `unified-dev` templates creates the largest of all environments, because it contains everything needed for the NOAA Unified Forecast System, the JCSDA JEDI application, ...
+#### Creating a new environment with Nvidia compilers
 
-.. code-block:: console
+**Warning.** Support for Nvidia compilers is experimental and limited to a small subset of packages of the unified environment. The Nvidia compilers are known for their bugs and flaws, and many packages simply don't build. The strategy for building environments with Nvidia is therefore the opposite of what it is with other supported compilers.
 
-   spack stack create env --site linux.default [--template unified-dev] --name unified-env.mylinux --compiler=gcc
-   cd envs/unified-env.mylinux/
-   spack env activate [-p] .
-
-3. Temporarily set environment variable `SPACK_SYSTEM_CONFIG_PATH` to modify site config files in `envs/unified-env.mylinux/site` and unset `SPACK_DISABLE_LOCAL_CONFIG`
-
-.. code-block:: console
-
-   unset SPACK_DISABLE_LOCAL_CONFIG
-   export SPACK_SYSTEM_CONFIG_PATH="$PWD/site"
-
-4. Find external packages, add to site config's `packages.yaml`. If an external's bin directory hasn't been added to `$PATH`, need to prefix command.
-
-.. code-block:: console
-
-   spack external find --scope system \
-       --exclude bison --exclude meson \
-       --exclude curl --exclude openssl \
-       --exclude openssh --exclude python
-   spack external find --scope system grep
-   spack external find --scope system wget
-
-   # Note - only needed for running JCSDA's
-   # JEDI-Skylab system (using R2D2 localhost)
-   spack external find --scope system mysql
-
-   # Note - only needed for generating documentation
-   spack external find --scope system texlive
-
-5. Find compilers, add to site config's `packages.yaml`.
-
-.. note::
-   As of spack-stack 2.0, this step no longer adds compilers to `compilers.yaml`. Instead, compilers are added at the top of `packages.yaml` as externals. If you have multiple versions of a compiler you will need to manually remove the unwanted versions prevent their use.
-
-.. code-block:: console
-
-   # Add compilers to the top of site/packages.yaml.
-   spack compiler find --scope system
-
-   # Edit site/packages.yaml to delete or comment unwanted compiler versions.
-   vi site/packages.yaml
-
-6. Do **not** forget to unset the `SPACK_SYSTEM_CONFIG_PATH` environment variable and restore the `SPACK_DISABLE_LOCAL_CONFIG` variable!
-
-.. code-block:: console
-
-   export SPACK_DISABLE_LOCAL_CONFIG=true
-   unset SPACK_SYSTEM_CONFIG_PATH
-
-7. Set default compiler and MPI library (make sure to use the correct `gcc` version for your system and the desired `openmpi` version)
-
-.. code-block:: console
-
-   # Configure preferred mpi and compiler for your environment.
-   spack config add "packages:mpi:require:['openmpi@5.0.8']"
-   spack config add "packages:all:prefer:['%gcc']"
-
-8. If you have manually installed lmod, you will need to update the site module configuration to use lmod instead of tcl. Skip this step if you followed the Ubuntu or Red Hat instructions above.
-
-.. code-block:: console
-
-   sed -i 's/tcl/lmod/g' site/modules.yaml
-
-9. Edit site config files and common config files, for example to remove duplicate versions of external packages that are unwanted, add specs in `spack.yaml`, etc.
-
-.. code-block:: console
-
-   vi spack.yaml
-   vi common/*.yaml
-   vi site/*.yaml
-
-10. Process the specs and install
-
-It is recommended to save the output of concretize in a log file and inspect that log file manually and also using the :ref:`show_duplicate_packages.py <Duplicate_Checker>` utility.
-The former is to ensure that the correct compiler and MPI libraries are being used. The latter is done to find and eliminate duplicate package specifications which can cause issues at the module creation step below.
-Note that in the unified environment, there may be deliberate duplicates; consult the specs in spack.yaml to determine which ones are desired.
-See the :ref:`documentation <Duplicate_Checker>` for usage information including command line options.
-
-.. code-block:: console
-
-   spack concretize 2>&1 | tee log.concretize
-   ${SPACK_STACK_DIR}/util/show_duplicate_packages.py
-   spack install [--verbose] [--fail-fast] 2>&1 | tee log.install
-
-11. Create tcl module files (replace `tcl` with `lmod` if you have manually installed lmod)
-
-.. code-block:: console
-
-   spack module tcl refresh
-
-11. Create meta-modules for compiler, mpi, python
-
-.. code-block:: console
-
-   spack stack setup-meta-modules
-
-12. You now have a spack-stack environment that can be accessed by running `module use ${SPACK_STACK_DIR}/envs/unified-env.mylinux/install/modulefiles/Core`. The modules defined here can be loaded to build and run code as described in :numref:`Section %s <UsingSpackEnvironments>`.
-
-..  _NewSiteConfigs_Linux_CreateEnv_Nvidia:
-
-Creating a new environment with Nvidia compilers
-------------------------------------------------
-
-.. warning::
-   Support for Nvidia compilers is experimental and limited to a small subset of packages of the unified environment. The Nvidia compilers are known for their bugs and flaws, and many packages simply don't build. The strategy for building environments with Nvidia is therefore the opposite of what it is with other supported compilers.
-
-In order to build environments with the Nvidia compilers, a different approach is needed than for our main compilers (GNU, Intel). Since many packages do not build with the Nvidia compilers, the idea is to provide as many packages as possible as external packages or build them with `gcc`. Because our spack extension `spack stack setup-meta-modules` was only recently updated to support combinations of modules built with different compilers, and these instructions have NOT yet been updated accordingly, we are still subject to former restrictions that packages not being built with the Nvidia compilers need to fulfil the two following criteria:
+In order to build environments with the Nvidia compilers, a different approach is needed than for our main compilers (GNU, Intel). Since many packages do not build with the Nvidia compilers, the idea is to provide as many packages as possible as external packages or build them with `gcc`. Because our Spack extension `spack stack setup-meta-modules` was only recently updated to support combinations of modules built with different compilers, and these instructions have NOT yet been updated accordingly, we are still subject to former restrictions that packages not being built with the Nvidia compilers need to fulfil the two following criteria:
 
 1. The package is used as a utility to build or run the code, but not linked into the application (this may be overly restrictive, but it ensures that the application will be able to leverage all of Nvidia's features, for example run on GPUs).
 
-2. One of the following applies:
-
-    a. The package is installed outside of the spack-stack environment and made available as an external package. A typical use case is a package that is installed using the OS package manager.
-
-    b. The package is built with another compiler (typically `gcc`) within the same environment, and no modulefile is generated for the package. The spack modulefile generator in this case ensures that other packages that depend on this particular package have the necessary paths in their own modules. If the `gcc` compiler itself requires additional `PATH`, `LD_LIBRARY_PATH`, ... variables to be set, then these can be set in the spack compiler config for the Nvidia compiler (similar to how we configure the `gcc` backend for the Intel compiler).
+2. One of the following applies: **Either** the package is installed outside of the spack-stack environment and made available as an external package. A typical use case is a package that is installed using the OS package manager. **Or** the package is built with another compiler (typically `gcc`) within the same environment, and no module is generated for the package. The Spack modulefile generator in this case ensures that other packages that depend on this particular package have the necessary paths in their own modules. If the `gcc` compiler itself requires additional `PATH`, `LD_LIBRARY_PATH`, ... variables to be set, then these can be set in the Spack compiler config for the Nvidia compiler (similar to how we configure the `gcc` backend for the Intel compiler).
 
 With the recently-added support for building packages with different compilers, we will be able to clean up these instructions to use the Nvidia compiler where possible and fall back to the GNU compiler where necessary, and reduce the need to install packages from the package manager. These instructions will be updated with these improvements.
 
-With all of that in mind, the following instructions were tested on an Azure VM running Ubuntu 24.04 to build an environment based on template `jedi-mpas-nvidia-dev`. These instructions follow the one-off setup instructions in :numref:`Section %s <NewSiteConfigs_Linux_Ubuntu_Prerequisites>` and replace the instructions in Section :numref:`Section %s <NewSiteConfigs_Linux_CreateEnv>`. The instructions worked as of spack-stack commit `26901af`, but are very fragile w.r.t. changes in the underlying OS, the Nvidia HPC SDK version, and the spack-stack version.
+With all of that in mind, the following instructions were tested on an Azure VM running Ubuntu 24.04 to build an environment based on template `jedi-mpas-nvidia-dev`. These instructions follow the one-off setup instructions [above]() in :numref:`Section %s <NewSiteConfigs_Linux_Ubuntu_Prerequisites>` and replace the instructions in Section :numref:`Section %s <NewSiteConfigs_Linux_CreateEnv>`. The instructions worked as of spack-stack commit `26901af`, but are very fragile w.r.t. changes in the underlying OS, the Nvidia HPC SDK version, and the spack-stack version.
 
 1. Follow the instructions in :numref:`Section %s <NewSiteConfigs_Linux_Ubuntu_Prerequisites>` to install the basic packages. In addition, install the following packages using `apt`:
 
