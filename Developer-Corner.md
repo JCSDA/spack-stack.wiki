@@ -54,4 +54,5 @@ The following compilers are currently supported for the `develop` version of spa
 * [User installations and extensions of environments for existing sites](New-and-chained-environments-for-existing-sites)
 * [Creating new site configurations, user systems](New-Site-Configs)
 * [Containers](Containers)
+* [Automated builds](Automated-builds)
 * [Spack extension](Spack-Extension)
