@@ -48,6 +48,7 @@ The following compilers are currently supported for the `develop` version of spa
 
 ### Navigation
 
+* [Supported compilers](Supported-Compilers)
 * [Configuration files and templates](Configuration-Files-And-Templates)
 * [Preconfigured (tier-1) sites](Preconfigured-Sites)
 * [Configurable (tier-2) sites, user systems](Configurable-Sites)
