@@ -56,7 +56,7 @@ module load slurm
 module load gcc/11.2.0
 
 module use /gpfs/neptune/spack-stack/oneapi-2025.3.0/modulefiles
-module use /gpfs/neptune/spack-stack/spack-stack-v2-rc1/envs/ne-oneapi-2025.3.0/modules/Core
+module use /gpfs/neptune/spack-stack/spack-stack-2.0.0/envs/ne-oneapi-2025.3.0/modules/Core
 
 module load stack-intel-oneapi-compilers/2025.3.0
 module load stack-intel-oneapi-mpi/2021.17
@@ -69,12 +69,114 @@ module load slurm
 
 module use /gpfs/neptune/spack-stack/llvm-21.1.0/modulefiles
 module use /gpfs/neptune/spack-stack/openmpi-4.1.8/llvm-21.1.0/modulefiles
-module use /gpfs/neptune/spack-stack/spack-stack-v2-rc1/envs/ne-clang-21.1.0/modules/Core
+module use /gpfs/neptune/spack-stack/spack-stack-2.0.0/envs/ne-clang-21.1.0/modules/Core
 module load stack-llvm/21.1.0
 module load stack-openmpi/4.1.8
 ```
 
 The Cylc environment `ce-gcc-13.4.0` is available on this platform. See [below](Release-2.0.0#special-environments) for using it.
+
+#### U.S. Navy HPCMP Blueback
+
+GCC
+```
+module unload PrgEnv-cray
+module load PrgEnv-gnu/8.6.0
+module unload gcc-native
+module load gcc-native/13.2
+module unload craype-network-ofi
+module load craype-network-ofi
+module unload cray-mpich
+module load cray-mpich/8.1.32
+module load libfabric/1.22.0
+module unload cray-libsci
+module unload cray-pals
+module unload cray-libpals
+
+module use /p/app/projects/NEPTUNE/spack-stack/spack-stack-2.0.0/envs/ne-gcc-13.3.0/modules/Core
+module load stack-gcc/13.3.0
+module load stack-cray-mpich/8.1.32
+
+export PE_GCC_EXTERNAL="native"
+```
+
+Intel oneAPI
+```
+module unload PrgEnv-cray
+module load PrgEnv-intel/8.6.0
+module unload intel
+module load intel-oneapi/2025.0
+module unload craype-network-ofi
+module load craype-network-ofi
+module unload cray-mpich
+module load cray-mpich/8.1.32
+module load libfabric/1.22.0
+module unload cray-libsci
+module unload cray-pals
+module unload cray-libpals
+
+module use /p/app/projects/NEPTUNE/spack-stack/spack-stack-2.0.0/envs/ne-oneapi-2025.0.4/modules/Core
+module load stack-intel-oneapi-compilers/2025.0.4
+module load stack-cray-mpich/8.1.32
+
+export PATH="/p/app/intel/oneapi-combined/compiler/2025.0/bin/compiler:${PATH}"
+```
+
+The Cylc environment `ce-gcc-13.3.0` is available on this platform. See [below](Release-2.0.0#special-environments) for using it.
+
+#### U.S. Navy HPCMP Narwhal
+
+GCC
+```
+module unload PrgEnv-cray
+module load PrgEnv-gnu/8.4.0
+module unload gcc
+module load gcc/12.2.0
+module unload craype-network-ofi
+module load craype-network-ucx
+module unload cray-mpich
+module load cray-mpich-ucx/8.1.26
+module load libfabric/1.22.0
+module unload cray-libsci
+module unload cray-pals
+module unload cray-libpals
+
+module use /p/app/projects/NEPTUNE/spack-stack/spack-stack-2.0.0/envs/ne-gcc-12.2.0/modules/Core
+module load stack-gcc/12.2.0
+module load stack-cray-mpich/8.1.26
+```
+
+Intel oneAPI
+```
+module unload PrgEnv-cray
+module load PrgEnv-intel/8.4.0
+module unload intel
+module load intel-oneapi/2024.2
+module unload craype-network-ofi
+module load craype-network-ucx
+module unload cray-mpich
+module load cray-mpich-ucx/8.1.26
+module load libfabric/1.22.0
+module unload cray-libsci
+module unload cray-pals
+module unload cray-libpals
+
+module use /p/app/projects/NEPTUNE/spack-stack/spack-stack-2.0.0/envs/ne-oneapi-2024.2.0/modules/Core
+module load stack-intel-oneapi-compilers/2024.2.0
+module load stack-cray-mpich/8.1.26
+
+export INTEL_COMPILER_TYPE="RECOMMENDED"
+```
+
+The Cylc environment `ce-gcc-12.2.0` is available on this platform. See [below](Release-2.0.0#special-environments) for using it.
+
+
+
+
+
+
+
+
 
 ### Post-release updates
 
