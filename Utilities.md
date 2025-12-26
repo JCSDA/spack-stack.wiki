@@ -32,37 +32,20 @@ The `util/check_libirc.sh` utility should be run for new installations with Inte
 cd ${SPACK_ENV} && ../../util/check_libirc.sh
 ```
 
-.. _Parallel_Install:
+### Parallel install
 
-------------------------------
-parallel_install.sh
-------------------------------
+The `util/parallel_install.sh` utility runs parallel installations by launching multiple `spack install` instances as background processes. It can be run as an executable or sourced; the latter option will cause the launched jobs to be associated with the current shell environment. It takes the number of `spack install` instances to launch and the number of threads per instance as arguments, in that order, and accepts optional arguments which are applied to each `spack install` instance. For instance, `util/parallel_install.sh 4 8 --fail-fast` will run four instances of `spack install -j8 --fail-fast &`. Output files are automatically saved under the current Spack environment directory, `$SPACK_ENV`.
 
-The util/parallel_install.sh utility runs parallel installations by launching multiple `spack install` instances as backgrounded processes. It can be run as an executable or sourced; the latter option will cause the launched jobs to be associated with the current shell environment. It takes the number of `spack install` instances to launch and the number of threads per instance as arguments, in that order, and accepts optional arguments which are applied to each `spack install` instance. For instance, `util/parallel_install.sh 4 8 --fail-fast` will run four instances of `spack install -j8 --fail-fast &`. Output files are automatically saved under the current Spack environment directory, `$SPACK_ENV`.
+**Note.** The `parallel_install.sh` utility runs all installation instances on a single node, therefore be respectful of other users and of system usage policies, such as computing limits on HPC login nodes.
 
-.. note::
-   The parallel_install.sh utility runs all installation instances on a single node, therefore be respectful of other users and of system usage policies, such as computing limits on HPC login nodes.
+### Fetch Cargo and Go dependencies
 
-.. _Fetch_Cargo_Dependencies:
--------------------------------------
-fetch_cargo_deps.py / install_rust.sh
--------------------------------------
+The utilities `fetch_cargo_deps.py`, `install_rust.sh`, and `fetch_go_deps.py` are described in the [Creating and maintaining Spack mirrors page](Spack-Mirrors).
 
-This utility downloads Rust/Cargo package dependencies and stores them in a local directory for later use during `spack install`. This is required for installing on systems that do no have access to the internet during the `spack install` phase and complements other mirrors such as the spack source mirror.
+### Acorn utilities
 
-Run this script in an active, concretized Spack environment to fetch Rust dependencies and store them in `${CARGO_HOME}. You must either run it with `spack-python` or have `spack-python` in your `${PATH}`. Ensure `${CARGO_HOME}` has the same value when `spack install` is run. For each spec that is a CargoPackage or a PythonPackage with a rust dependency, the script will attempt to fetch all of its cargo dependencies using `cargo` if available in the user's environment, but will fall back to installing `cargo`/`rustup` from the internet using `install_rust.sh` (located in in the same directory as this script).
+The `util/acorn/` directory provides scripting for spack-stack builds through PBS Pro on Acorn. To use them, copy them into the directory of the Spack environment you wish to build, set the number of nodes to use (make sure `#PBS -l select=X` and `mpiexec -n X` use the same value for `X`), and run `qsub build.pbs`. Note that the temporary directory specification uses a soft link where the referent location depends on the node (this is to avoid compiling directly on LFS, which frequently fails when working with small files as when cloning git repositories). For parallel installations on Acorn, 2-6 is a reasonable range for the number of nodes (MPI proc analogs), and 6-8 is a reasonable number for the number of threads (note that for `#PBS -l ncpus=Y` in build.pbs, `Y` should match the `-j` argument for `spack install` in `spackinstall.sh`).
 
-.. _Fetch_Go_Dependencies:
+### NRL batch install
 
-----------------
-fetch_go_deps.py
-----------------
-
-The `fetch_go_deps.py` utility prefetches Go dependencies, storing them in a local directory for later use during `spack install`. This is required for installing on systems that do no have access to the internet during the `spack install` phase and complements other mirrors such as the spack source mirror. The `$GOMODCACHE` variable must be set, and the utility must be run in an active, concretized environment. It will fetch Spack packages of type GoPackage, and fetch all dependencies based on the dependency listings found in those packages. The utilities will attempt to use each package's `go` dependency, in which case these utilities must be run after `go` is installed. It will revert to using system-installed `go` if available.
-
-.. _Acorn_Utilities:
-
-------------------------------
-Acorn utilities
-------------------------------
-The util/acorn/ directory provides scripting for spack-stack builds through PBS Pro on Acorn. To use them, copy them into the directory of the Spack environment you wish to build, set the number of nodes to use (make sure `#PBS -l select=X` and `mpiexec -n X` use the same value for `X`), and run `qsub build.pbs`. Note that the temporary directory specification uses a soft link where the referent location depends on the node (this is to avoid compiling directly on LFS, which frequently fails when working with small files as when cloning git repositories). For parallel installations on Acorn, 2-6 is a reasonable range for the number of nodes (MPI proc analogs), and 6-8 is a reasonable number for the number of threads (note that for `#PBS -l ncpus=Y` in build.pbs, `Y` should match the `-j` argument for `spack install` in spackinstall.sh).
+The `util/nrl/batch_install.sh` script is used to run complete spack-stack workflows for creating and maintaining mirrors, building environments, populating binary caches, and deploying environments for developpment and operational use on a number of NRL systems.
