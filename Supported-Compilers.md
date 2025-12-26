@@ -1,5 +1,3 @@
-## Supported compilers for spack-stack develop
-
 The following compilers are currently supported for the `develop` version of spack-stack. Check the end user release docs for supported compilers for specific releases. New or older versions of the following compilers, or different compilers may or may not work. Note that we have limited resources available for support. Further note that Intel compiler versions are confusing, because the oneAPI version doesn't match the compiler version. We generally refer to the compiler version being the version string in the path to the compiler, e.g, `oneapi@2025.3.0` for `/apps/oneapi/compiler/2025.3.0/linux/bin/ifx`.
 
 | Compiler                                | Versions                          | Spack compiler identifiers                 |
