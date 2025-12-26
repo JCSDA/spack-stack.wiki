@@ -55,4 +55,36 @@ Each of the available templates corresponds to a specific environment in the fol
 | `cylc-dev `     | Environment for running cylc (separate from other envs) \* | `ce`   |
 | `gsi-addon-dev` | GSI addon (chained) environment on top of unified env.     | `gsi`  |
 
-\* The cylc environment is a special environment that is used differently. See [here](New-and-chained-environments-for-existing-sites#special-environments) for more information.
+\* The cylc environment is a special environment that is used differently. See the next section for more information.
+
+### Special environments
+
+#### Cylc environment
+
+The `cylc` environment differs from the other environments:
+
+1. The `cylc` environment can only be built with a reasonably recent version of the GNU compilers (`gcc` version `10` or later, as long as spack-stack in general supports the version; see [here](LINK MISSING( for a compiler compatibility matrix). Further, on Cray systems, the Cray compiler wrappers cannot be used. Note that, as long as the `cylc` environment does not use MPI (which is currently the case), it is not necessary to toggle the `wrappers` variant for the external `cray-mpich` package when using the native compilers without the Cray wrappers.
+
+2. Instead of creating `tcl` or `lmod` modules and the associated meta-modules, this environment creates a spack environment view in `/path/to/spack-stack/envs/env-name/view`. In order to use the `cylc` installation provided in that view, the user is advised to create a `cylc-wrapper` similar to the following bash script and then create an alias `cylc` pointing to the wrapper script. This approach ensures that the environment in which `cylc` operates is encapsulated from the environment that users or `cylc` tasks operate in.
+
+*Cylc wrapper*
+```
+> cat cylc-wrapper
+
+#!/bin/bash
+
+# Define environment variable CYLC_INSTALL_PREFIX here,
+# pointing to /path/to/spack-stack/envs/env-name/view,
+# or make sure the user did set it before calling the wrapper
+[ -z ${CYLC_INSTALL_PREFIX} ] && echo "CYLC_INSTALL_PREFIX not set!" && exit 1
+
+PATH=${CYLC_INSTALL_PREFIX}/bin:$PATH
+unset PYTHONPATH
+cylc "$@"
+```
+*Cylc alias pointing to cylc wrapper*
+```
+> alias
+   
+alias cylc='/path/to/cylc-wrapper'
+```
