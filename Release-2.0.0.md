@@ -70,6 +70,7 @@ module load slurm
 module use /gpfs/neptune/spack-stack/llvm-21.1.0/modulefiles
 module use /gpfs/neptune/spack-stack/openmpi-4.1.8/llvm-21.1.0/modulefiles
 module use /gpfs/neptune/spack-stack/spack-stack-2.0.0/envs/ne-clang-21.1.0/modules/Core
+
 module load stack-llvm/21.1.0
 module load stack-openmpi/4.1.8
 ```
@@ -94,6 +95,7 @@ module unload cray-pals
 module unload cray-libpals
 
 module use /p/app/projects/NEPTUNE/spack-stack/spack-stack-2.0.0/envs/ne-gcc-13.3.0/modules/Core
+
 module load stack-gcc/13.3.0
 module load stack-cray-mpich/8.1.32
 
@@ -116,6 +118,7 @@ module unload cray-pals
 module unload cray-libpals
 
 module use /p/app/projects/NEPTUNE/spack-stack/spack-stack-2.0.0/envs/ne-oneapi-2025.0.4/modules/Core
+
 module load stack-intel-oneapi-compilers/2025.0.4
 module load stack-cray-mpich/8.1.32
 
@@ -142,6 +145,7 @@ module unload cray-pals
 module unload cray-libpals
 
 module use /p/app/projects/NEPTUNE/spack-stack/spack-stack-2.0.0/envs/ne-gcc-12.2.0/modules/Core
+
 module load stack-gcc/12.2.0
 module load stack-cray-mpich/8.1.26
 ```
@@ -162,6 +166,7 @@ module unload cray-pals
 module unload cray-libpals
 
 module use /p/app/projects/NEPTUNE/spack-stack/spack-stack-2.0.0/envs/ne-oneapi-2024.2.0/modules/Core
+
 module load stack-intel-oneapi-compilers/2024.2.0
 module load stack-cray-mpich/8.1.26
 
@@ -170,13 +175,57 @@ export INTEL_COMPILER_TYPE="RECOMMENDED"
 
 The Cylc environment `ce-gcc-12.2.0` is available on this platform. See [below](Release-2.0.0#special-environments) for using it.
 
+#### U.S. Navy HPCMP Nautilus
 
+GCC
+```
+module purge
 
+module use /p/app/projects/NEPTUNE/spack-stack/spack-stack-v2-rc1/envs/ne-gcc-13.3.1/modules/Core
 
+module load stack-gcc/13.3.1
+module load stack-openmpi/5.0.8
+```
 
+Intel oneAPI
+```
+module purge
 
+module use /p/app/projects/NEPTUNE/spack-stack/oneapi-2025.3.0/modulefiles
+module use /p/app/projects/NEPTUNE/spack-stack/spack-stack-v2-rc1/envs/ne-oneapi-2025.3.0/modules/Core
 
+module load stack-intel-oneapi-compilers/2025.3.0
+module load stack-intel-oneapi-mpi/2021.17
+```
 
+The Cylc environment `ce-gcc-13.3.1` is available on this platform. See [below](Release-2.0.0#special-environments) for using it.
+
+#### U.S. Navy HPCMP ParallelWorks
+
+GCC
+```
+module purge
+
+module use /project/spack-stack/gcc-13.3.1/modulefiles
+module use /project/spack-stack/openmpi-4.1.8/gcc-13.3.1/modulefiles
+module use /project/spack-stack/spack-stack-2.0.0/envs/ne-gcc-13.3.1/modules/Core
+
+module load stack-gcc/13.3.1
+module load stack-openmpi/4.1.8
+```
+
+Intel oneAPI
+```
+module purge
+
+module use /project/spack-stack/oneapi-2025.3.0/modulefiles
+module use /project/spack-stack/spack-stack-v2-rc1/envs/ne-oneapi-2025.3.0/modules/Core
+
+module load stack-intel-oneapi-compilers/2025.3.0
+module load stack-intel-oneapi-mpi/2021.17
+```
+
+The Cylc environment `ce-gcc-13.3.1` is available on this platform. See [below](Release-2.0.0#special-environments) for using it.
 
 ### Post-release updates
 
