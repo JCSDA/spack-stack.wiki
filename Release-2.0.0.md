@@ -14,6 +14,7 @@ Fully supported sites for this release are listed in the order of deployment. Th
 | Organization        | System                | Compilers          | Location of top-level spack-stack directory          | Maintainers     |
 | ------------------- | --------------------- | ------------------ | ---------------------------------------------------- | --------------- |
 |                     | **HPC systems**       |
+| NASA                | NAS (Electra/Aitken)  | GCC, oneAPI        | `/nobackup/gmao_SIteam/spack-stack/`                 | NASA GMAO             |
 | U.S. Navy (NRL)     | Atlantis              | GCC, oneAPI, LLVM  | `/gpfs/neptune/spack-stack/`                         | NRL             |
 | U.S. Navy (HPCMP)   | Blueback              | GCC, oneAPI        | `/p/app/projects/NEPTUNE/spack-stack/`               | NRL             |
 |                     | Narwhal               | GCC, oneAPI        | `/p/app/projects/NEPTUNE/spack-stack/`               | NRL             |
@@ -22,6 +23,34 @@ Fully supported sites for this release are listed in the order of deployment. Th
 | U.S. Navy (HPCMP)   | HPCMP Parallel Works  | GCC, oneAPI        | `/project/spack-stack/`                              | NRL             |
 
 The following subsections describe the necessary commands to use spack-stack-2.0.0 environments on the respective platforms.
+
+#### NASA NAS
+
+The instructions below are for the [NASA NAS facility](https://www.nas.nasa.gov/hecc/index.html) for use on the Electra and Aitken machines. NOTE: These modules will *NOT* work on the new TOSS5-based Athena platform (aka the AMD Turin nodes) due to the different operating system and compiler environment.
+
+##### GCC
+
+```
+module purge
+
+module use /nobackup/gmao_SIteam/modulefiles
+module use /nobackup/gmao_SIteam/spack-stack/spack-stack-2.0.0/envs/ue-gcc-13.2.0/modules/Core
+
+module load stack-gcc/13.2.0
+module load stack-openmpi/4.1.8
+```
+
+##### Intel oneAPI (`ifort`)
+
+```
+module purge
+
+module use /nobackup/gmao_SIteam/modulefiles
+module use /nobackup/gmao_SIteam/spack-stack/spack-stack-2.0.0/envs/ue-oneapi-2024.2.0/modules/Core
+
+module load stack-intel-oneapi-compilers/2024.2.0
+module load stack-mpt/2.30
+```
 
 #### U.S. Navy (NRL Atlantis)
 
