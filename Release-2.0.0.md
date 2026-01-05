@@ -205,7 +205,7 @@ GCC
 ```
 module purge
 
-module use /p/app/projects/NEPTUNE/spack-stack/spack-stack-v2-rc1/envs/ne-gcc-13.3.1/modules/Core
+module use /p/app/projects/NEPTUNE/spack-stack/spack-stack-2.0.0/envs/ne-gcc-13.3.1/modules/Core
 
 module load stack-gcc/13.3.1
 module load stack-openmpi/5.0.8
@@ -216,7 +216,7 @@ Intel oneAPI
 module purge
 
 module use /p/app/projects/NEPTUNE/spack-stack/oneapi-2025.3.0/modulefiles
-module use /p/app/projects/NEPTUNE/spack-stack/spack-stack-v2-rc1/envs/ne-oneapi-2025.3.0/modules/Core
+module use /p/app/projects/NEPTUNE/spack-stack/spack-stack-2.0.0/envs/ne-oneapi-2025.3.0/modules/Core
 
 module load stack-intel-oneapi-compilers/2025.3.0
 module load stack-intel-oneapi-mpi/2021.17
@@ -232,11 +232,11 @@ GCC
 ```
 module purge
 
-module use /project/spack-stack/gcc-13.3.1/modulefiles
-module use /project/spack-stack/openmpi-4.1.8/gcc-13.3.1/modulefiles
-module use /project/spack-stack/spack-stack-2.0.0/envs/ne-gcc-13.3.1/modules/Core
+module use /project/spack-stack/gcc-13.4.0/modulefiles
+module use /project/spack-stack/openmpi-4.1.8/gcc-13.4.0/modulefiles
+module use /project/spack-stack/spack-stack-2.0.0/envs/ne-gcc-13.4.0/modules/Core
 
-module load stack-gcc/13.3.1
+module load stack-gcc/13.4.0
 module load stack-openmpi/4.1.8
 ```
 
@@ -245,13 +245,13 @@ Intel oneAPI
 module purge
 
 module use /project/spack-stack/oneapi-2025.3.0/modulefiles
-module use /project/spack-stack/spack-stack-v2-rc1/envs/ne-oneapi-2025.3.0/modules/Core
+module use /project/spack-stack/spack-stack-2.0.0/envs/ne-oneapi-2025.3.0/modules/Core
 
 module load stack-intel-oneapi-compilers/2025.3.0
 module load stack-intel-oneapi-mpi/2021.17
 ```
 
-The Cylc environment `ce-gcc-13.3.1` is available on this platform. See [below](Release-2.0.0#special-environments) for using it.
+The Cylc environment `ce-gcc-13.4.0` is available on this platform. See [below](Release-2.0.0#special-environments) for using it.
 
 ### Post-release updates
 
