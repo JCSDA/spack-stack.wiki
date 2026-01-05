@@ -28,8 +28,7 @@ The following subsections describe the necessary commands to use spack-stack-2.0
 
 The instructions below are for the [NASA NAS facility](https://www.nas.nasa.gov/hecc/index.html) for use on the Electra and Aitken machines. NOTE: These modules will *NOT* work on the new TOSS5-based Athena platform (aka the AMD Turin nodes) due to the different operating system and compiler environment.
 
-##### GCC
-
+GCC
 ```
 module purge
 
@@ -40,8 +39,7 @@ module load stack-gcc/13.2.0
 module load stack-openmpi/4.1.8
 ```
 
-##### Intel oneAPI (`ifort`)
-
+Intel oneAPI (`ifort`)
 ```
 module purge
 
