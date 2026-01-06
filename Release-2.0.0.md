@@ -5,6 +5,7 @@ This page provides end user documentation for spack-stack-2.0.0 of 2026/01/05. T
 * [Preconfigured (tier-1) sites](Release-2.0.0#preconfigured-sites)
 * [Post-release updates](Release-2.0.0#post-release-updates)
 * [Special environments](Release-2.0.0#special-environments)
+* [Versions](Release-2.0.0#versions)
 * [Known Issues](Release-2.0.0#known-issues)
 
 ### Preconfigured sites
@@ -362,6 +363,134 @@ Instructions for special environments are provided here.
 #### Cylc environment
 
 The use of the Cylc environment is described [here](Configuration-Files-And-Templates#cylc-environment).
+
+### Versions
+
+|  Package name                    |  Version        |
+|  ---                             |  ---            |
+|  awscli-v2                       |  2.24.24        |
+|  bacio                           |  2.6.0          |
+|  bison                           |  3.8.2          |
+|  boost                           |  1.84.0         |
+|  bufr                            |  12.1.0         |
+|  cdo                             |  2.5.2          |
+|  cloc                            |  2.00           |
+|  cmake                           |  3.31.8         |
+|  cprnc                           |  1.0.8          |
+|  crtm                            |  v2.4.1-jedi.2  |
+|  crtm                            |  3.1.2          |
+|  curl                            |  8.11.1         |
+|  ecbuild                         |  3.12.0         |
+|  eccodes                         |  2.33.0         |
+|  eckit                           |  1.32.3         |
+|  ecmwf-atlas                     |  0.44.1         |
+|  ectrans                         |  1.7.0          |
+|  eigen                           |  3.4.0          |
+|  esmf                            |  8.6.1          |
+|  esmf                            |  8.8.0          |
+|  esmf                            |  8.9.1          |
+|  fargparse                       |  1.10.0         |
+|  fckit                           |  0.14.1         |
+|  fiat                            |  1.6.1          |
+|  flex                            |  2.6.4          |
+|  fms                             |  2024.02        |
+|  fms                             |  2024.02        |
+|  g2                              |  3.5.1          |
+|  g2tmpl                          |  1.17.0         |
+|  gfsio                           |  1.4.2          |
+|  gftl-shared                     |  1.11.0         |
+|  gh                              |  2.74.2         |
+|  git                             |  2.48.1         |
+|  git-lfs                         |  2.10.0         |
+|  grib-util                       |  1.4.0          |
+|  gsi-ncdiag                      |  1.1.2          |
+|  gsl-lite                        |  0.41.0         |
+|  hdf                             |  4.2.15         |
+|  hdf5                            |  1.14.5         |
+|  intel-oneapi-mkl                |  2024.2         |
+|  ip                              |  5.4.0          |
+|  jasper                          |  4.2.4          |
+|  jedi-cmake                      |  1.4.0          |
+|  landsfcutil                     |  2.4.2          |
+|  libyaml                         |  0.2.5          |
+|  mapl                            |  2.53.0         |
+|  mapl                            |  2.53.4         |
+|  mct                             |  2.11.0         |
+|  mepo                            |  2.4.0          |
+|  met                             |  12.0.1         |
+|  metis                           |  5.1.0          |
+|  metplus                         |  6.0.0          |
+|  nccmp                           |  1.9.0.1        |
+|  ncio                            |  1.1.2          |
+|  nco                             |  5.3.3          |
+|  ncview                          |  2.1.9          |
+|  nemsio                          |  2.5.5          |
+|  nemsiogfs                       |  2.5.4          |
+|  netcdf-c                        |  4.9.2          |
+|  netcdf-cxx4                     |  4.3.1          |
+|  netcdf-fortran                  |  4.6.1          |
+|  nlohmann-json                   |  3.11.3         |
+|  nlohmann-json-schema-validator  |  2.3.0          |
+|  numactl                         |  2.0.18         |
+|  odc                             |  1.6.1          |
+|  p4est                           |  2.8.7          |
+|  parallel-netcdf                 |  1.12.3         |
+|  parallelio                      |  2.6.2          |
+|  pflogger                        |  1.17.0         |
+|  prod-util                       |  2.1.2          |
+|  py-arch                         |  7.0.0          |
+|  py-boto3                        |  1.34.162       |
+|  py-cartopy                      |  0.24.1         |
+|  py-cfgrib                       |  0.9.14.1       |
+|  py-cftime                       |  1.6.4          |
+|  py-click                        |  8.1.8          |
+|  py-contourpy                    |  1.3.0          |
+|  py-cython                       |  0.29.36        |
+|  py-cython                       |  3.0.12         |
+|  py-dask                         |  2021.3.0       |
+|  py-eccodes                      |  1.5.0          |
+|  py-f90nml                       |  1.4.3          |
+|  py-fortranformat                |  2.0.0          |
+|  py-gitpython                    |  3.1.43         |
+|  py-globus-cli                   |  3.16.0         |
+|  py-h5py                         |  3.10.0         |
+|  py-jinja2                       |  3.1.4          |
+|  py-matplotlib                   |  3.7.4          |
+|  py-netcdf4                      |  1.7.2          |
+|  py-numpy                        |  1.26.4         |
+|  py-pandas                       |  1.5.3          |
+|  py-pip                          |  25.1.1         |
+|  py-pkgconfig                    |  1.4.0          |
+|  py-pybind11                     |  2.13.6         |
+|  py-pycodestyle                  |  2.11.0         |
+|  py-pyhdf                        |  0.11.4         |
+|  py-pytest                       |  8.2.1          |
+|  py-python-dateutil              |  2.8.2          |
+|  py-pyyaml                       |  6.0.2          |
+|  py-regionmask                   |  0.12.1         |
+|  py-requests                     |  2.32.3         |
+|  py-ruamel-yaml                  |  0.17.16        |
+|  py-ruamel-yaml-clib             |  0.2.12         |
+|  py-scipy                        |  1.16.0         |
+|  py-setuptools                   |  69.2.0         |
+|  py-setuptools-scm               |  8.2.1          |
+|  py-urllib3                      |  1.26.20        |
+|  py-wheel                        |  0.45.1         |
+|  py-xarray                       |  2023.7.0       |
+|  python                          |  3.11.11        |
+|  scotch                          |  7.0.10         |
+|  sfcio                           |  1.4.2          |
+|  sigio                           |  2.3.3          |
+|  udunits                         |  2.2.28         |
+|  uwtools                         |  2.7.2          |
+|  w3emc                           |  2.11.0         |
+|  w3nco                           |  2.4.1          |
+|  wget                            |  1.24.5         |
+|  wgrib2                          |  3.6.0          |
+|  wrf-io                          |  1.3.0          |
+|  zlib                            |  1.2.11         |
+
+_Versions taken from Narwhal:/p/app/projects/NEPTUNE/spack-stack/spack-stack-2.0.0/envs/ue-oneapi-2024.2.0_
 
 ### Known issues
 
