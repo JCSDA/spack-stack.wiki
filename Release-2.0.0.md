@@ -22,8 +22,10 @@ Fully supported sites for this release are listed in the order of deployment. Th
 |                     | Nautilus              | GCC, oneAPI        | `/p/app/projects/NEPTUNE/spack-stack/`               | NRL             |
 |                     | **Cloud platforms**   |
 | U.S. Navy (HPCMP)   | HPCMP Parallel Works  | GCC, oneAPI        | `/project/spack-stack/`                              | NRL             |
-| NOAA                | Derecho               | oneAPI             | `/glade/work/epicufsrt/contrib/spack-stack/derecho/` | EPIC
-
+| NOAA                | Derecho               | oneAPI             | `/glade/work/epicufsrt/contrib/spack-stack/derecho/` | EPIC             |
+| NOAA                | Gaea-C6               | oneAPI             | `/ncrc/proj/epic/spack-stack/c6`                     | EPIC             |
+| NOAA                | Hercules              | GCC                | `/apps/contrib/spack-stack`                          | EPIC             |
+| NOAA                | Ursa                  | oneAPI             | `/contrib/spack-stack`                               | EPIC             |
 
 The following subsections describe the necessary commands to use spack-stack-2.0.0 environments on the respective platforms.
 
@@ -281,6 +283,73 @@ module load stack-intel-oneapi-mpi/2021.17
 ```
 
 The Cylc environment `ce-gcc-13.4.0` is available on this platform. See [below](Release-2.0.0#special-environments) for using it.
+
+#### NOAA EPIC Derecho
+
+The instructions below load the unified environment.
+
+Intel oneAPI
+```
+module purge
+
+module use /glade/work/epicufsrt/contrib/spack-stack/derecho/spack-stack-2.0.0/envs/ue-oneapi-2025.2.1/modules/Core
+
+module load stack-intel-oneapi-compilers/2025.2.1
+module load stack-cray-mpich/8.1.32
+```
+
+#### NOAA EPIC Gaea-C6
+
+The instructions below load the unified environment.
+
+Intel oneAPI
+```
+module purge
+
+module use /ncrc/proj/epic/spack-stack/c6/spack-stack-2.0.0/envs/ue-oneapi-2025.2.1/modules/Core
+
+module load stack-intel-oneapi-compilers/2025.2.1
+module load stack-cray-mpich/8.1.32
+```
+
+#### NOAA EPIC Hercules
+
+The instructions below load the unified environment.
+
+GCC
+```
+module purge
+
+module use /apps/contrib/spack-stack/spack-stack-2.0.0/envs/ue-gcc-12.2.0/modules/Core
+
+module load stack-gcc/12.2.0
+module load stack-openmpi/4.1.4
+```
+
+#### NOAA EPIC Ursa
+
+The instructions below load the unified environment.
+
+Intel oneAPI / oneAPI MPI
+```
+module purge
+
+module use /apps/contrib/spack-stack/spack-stack-2.0.0/envs/ue-gcc-12.2.0/modules/Core
+
+module load stack-intel-oneapi-compilers/2025.2.1
+module load stack-intel-oneapi-mpi/2021.13
+```
+
+Intel oneAPI / HPC-X MPI
+```
+module purge
+
+module use /contrib/spack-stack/spack-stack-2.0.0/envs/ue-oneapi-2025.2.1-hpcx/modules/Core
+
+module load stack-intel-oneapi-compilers/2025.2.1
+module load stack-hpcx-mpi/2.18.1
+```
+
 
 ### Post-release updates
 
