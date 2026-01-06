@@ -14,6 +14,7 @@ Fully supported sites for this release are listed in the order of deployment. Th
 | Organization        | System                | Compilers          | Location of top-level spack-stack directory          | Maintainers     |
 | ------------------- | --------------------- | ------------------ | ---------------------------------------------------- | --------------- |
 |                     | **HPC systems**       |
+| NASA                | Discover SCU17        | GCC, oneAPI        | `/gpfsm/dswdev/jcsda/spack-stack/scu17`              | JCSDA           |
 | NASA                | NAS (Electra/Aitken)  | GCC, oneAPI        | `/nobackup/gmao_SIteam/spack-stack/`                 | NASA GMAO             |
 | U.S. Navy (NRL)     | Atlantis              | GCC, oneAPI, LLVM  | `/gpfs/neptune/spack-stack/`                         | NRL             |
 | U.S. Navy (HPCMP)   | Blueback              | GCC, oneAPI        | `/p/app/projects/NEPTUNE/spack-stack/`               | NRL             |
@@ -23,6 +24,32 @@ Fully supported sites for this release are listed in the order of deployment. Th
 | U.S. Navy (HPCMP)   | HPCMP Parallel Works  | GCC, oneAPI        | `/project/spack-stack/`                              | NRL             |
 
 The following subsections describe the necessary commands to use spack-stack-2.0.0 environments on the respective platforms.
+
+#### NASA Discover SCU17
+
+The following is required for using spack to build and run software with any of the compilers below. 
+
+GCC
+```
+module purge
+module use /discover/swdev/gmao_SIteam/modulefiles-SLES15
+module use /discover/swdev/jcsda/spack-stack/scu17/modulefiles
+
+module use /gpfsm/dswdev/jcsda/spack-stack/scu17/spack-stack-2.0.0/envs/ue-gcc-13.4.0/modules/Core
+module load stack-gcc/13.4.0
+module load stack-openmpi/4.1.8
+```
+
+Intel oneAPI
+```
+module purge
+module use /discover/swdev/gmao_SIteam/modulefiles-SLES15
+module use /discover/swdev/jcsda/spack-stack/scu17/modulefiles
+
+module use /gpfsm/dswdev/jcsda/spack-stack/scu17/spack-stack-2.0.0/envs/ue-oneapi-2024.2.0/modules/Core
+module load stack-intel-oneapi-compilers/2024.2.0
+module load stack-intel-oneapi-mpi/2021.13
+```
 
 #### NASA NAS
 
