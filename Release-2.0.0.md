@@ -22,6 +22,8 @@ Fully supported sites for this release are listed in the order of deployment. Th
 |                     | Nautilus              | GCC, oneAPI        | `/p/app/projects/NEPTUNE/spack-stack/`               | NRL             |
 |                     | **Cloud platforms**   |
 | U.S. Navy (HPCMP)   | HPCMP Parallel Works  | GCC, oneAPI        | `/project/spack-stack/`                              | NRL             |
+| NOAA                | Derecho               | oneAPI             | `/glade/work/epicufsrt/contrib/spack-stack/derecho/` | EPIC
+
 
 The following subsections describe the necessary commands to use spack-stack-2.0.0 environments on the respective platforms.
 
