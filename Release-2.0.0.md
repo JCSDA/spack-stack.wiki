@@ -16,15 +16,15 @@ Fully supported sites for this release are listed in the order of deployment. Th
 | ------------------- | --------------------- | ------------------ | ---------------------------------------------------- | --------------- |
 | **HPC systems**     |
 | NASA                | Discover SCU17        | GCC, oneAPI        | `/gpfsm/dswdev/jcsda/spack-stack/scu17`              | JCSDA           |
-|                     | NAS (Electra/Aitken)  | GCC, oneAPI        | `/nobackup/gmao_SIteam/spack-stack/`                 | NASA GMAO             |
+|                     | NAS (Electra/Aitken)  | GCC, oneAPI        | `/nobackup/gmao_SIteam/spack-stack/`                 | NASA GMAO       |
 | U.S. Navy (NRL)     | Atlantis              | GCC, oneAPI, LLVM  | `/gpfs/neptune/spack-stack/`                         | NRL             |
 | U.S. Navy (HPCMP)   | Blueback              | GCC, oneAPI        | `/p/app/projects/NEPTUNE/spack-stack/`               | NRL             |
 |                     | Narwhal               | GCC, oneAPI        | `/p/app/projects/NEPTUNE/spack-stack/`               | NRL             |
 |                     | Nautilus              | GCC, oneAPI        | `/p/app/projects/NEPTUNE/spack-stack/`               | NRL             |
-| NOAA                | Derecho               | oneAPI             | `/glade/work/epicufsrt/contrib/spack-stack/derecho/` | EPIC             |
-|                     | Gaea-C6               | oneAPI             | `/ncrc/proj/epic/spack-stack/c6`                     | EPIC             |
-|                     | Hercules              | GCC                | `/apps/contrib/spack-stack`                          | EPIC             |
-|                     | Ursa                  | oneAPI             | `/contrib/spack-stack`                               | EPIC             |
+| NOAA                | Derecho               | oneAPI             | `/glade/work/epicufsrt/contrib/spack-stack/derecho/` | EPIC            |
+|                     | Gaea-C6               | oneAPI             | `/ncrc/proj/epic/spack-stack/c6`                     | EPIC            |
+|                     | Hercules              | GCC                | `/apps/contrib/spack-stack`                          | EPIC            |
+|                     | Ursa                  | oneAPI             | `/contrib/spack-stack`                               | EPIC            |
 | **Cloud platforms** |
 | U.S. Navy (HPCMP)   | HPCMP Parallel Works  | GCC, oneAPI        | `/project/spack-stack/`                              | NRL             |
 
