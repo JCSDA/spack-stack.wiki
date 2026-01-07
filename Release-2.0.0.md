@@ -14,7 +14,7 @@ Fully supported sites for this release are listed in the order of deployment. Th
 
 | Organization        | System                | Compilers          | Location of top-level spack-stack directory          | Maintainers     |
 | ------------------- | --------------------- | ------------------ | ---------------------------------------------------- | --------------- |
-|                     | **HPC systems**       |
+| **HPC systems**     |
 | NASA                | Discover SCU17        | GCC, oneAPI        | `/gpfsm/dswdev/jcsda/spack-stack/scu17`              | JCSDA           |
 | NASA                | NAS (Electra/Aitken)  | GCC, oneAPI        | `/nobackup/gmao_SIteam/spack-stack/`                 | NASA GMAO             |
 | U.S. Navy (NRL)     | Atlantis              | GCC, oneAPI, LLVM  | `/gpfs/neptune/spack-stack/`                         | NRL             |
@@ -25,7 +25,7 @@ Fully supported sites for this release are listed in the order of deployment. Th
 |                     | Gaea-C6               | oneAPI             | `/ncrc/proj/epic/spack-stack/c6`                     | EPIC             |
 |                     | Hercules              | GCC                | `/apps/contrib/spack-stack`                          | EPIC             |
 |                     | Ursa                  | oneAPI             | `/contrib/spack-stack`                               | EPIC             |
-|                     | **Cloud platforms**   |
+| **Cloud platforms** |
 | U.S. Navy (HPCMP)   | HPCMP Parallel Works  | GCC, oneAPI        | `/project/spack-stack/`                              | NRL             |
 
 The following subsections describe the necessary commands to use spack-stack-2.0.0 environments on the respective platforms.
