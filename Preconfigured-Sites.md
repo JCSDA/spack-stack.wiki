@@ -8,7 +8,6 @@ This page provides general information on the supported platforms, such as the l
 | ------------------- | --------------------- | ------------------ | ---------------------------------------------------- | --------------- |
 |                     | **HPC systems**       |
 | MSU                 | Hercules              | GCC, oneAPI        | `/apps/contrib/spack-stack/`                         | EPIC / JCSDA    |
-| MSU                 | Hercules              | GCC, oneAPI        | `/apps/contrib/spack-stack/`                         | EPIC / JCSDA    |
 |                     | Orion                 | oneAPI             | `/apps/contrib/spack-stack/`                         | EPIC / JCSDA    |
 | NASA                | Discover SCU17        | GCC, Intel         | `/gpfsm/dswdev/jcsda/spack-stack/scu17/`             | JCSDA           |
 |                     | NAS                   | GCC, Intel         | `/nobackup/gmao_SIteam/spack-stack/`                 | GMAO            |
