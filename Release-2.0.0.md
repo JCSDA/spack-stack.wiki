@@ -15,8 +15,8 @@ Fully supported sites for this release are listed in the order of deployment. Th
 | Organization        | System                | Compilers          | Location of top-level spack-stack directory          | Maintainers     |
 | ------------------- | --------------------- | ------------------ | ---------------------------------------------------- | --------------- |
 | **HPC systems**     |
-| JCSDA               | Discover SCU17        | GCC, oneAPI        | `/gpfsm/dswdev/jcsda/spack-stack/scu17`              | JCSDA           |
-| NASA                | NAS (Electra/Aitken)  | GCC, oneAPI        | `/nobackup/gmao_SIteam/spack-stack/`                 | NASA GMAO             |
+| NASA                | Discover SCU17        | GCC, oneAPI        | `/gpfsm/dswdev/jcsda/spack-stack/scu17`              | JCSDA           |
+|                     | NAS (Electra/Aitken)  | GCC, oneAPI        | `/nobackup/gmao_SIteam/spack-stack/`                 | NASA GMAO             |
 | U.S. Navy (NRL)     | Atlantis              | GCC, oneAPI, LLVM  | `/gpfs/neptune/spack-stack/`                         | NRL             |
 | U.S. Navy (HPCMP)   | Blueback              | GCC, oneAPI        | `/p/app/projects/NEPTUNE/spack-stack/`               | NRL             |
 |                     | Narwhal               | GCC, oneAPI        | `/p/app/projects/NEPTUNE/spack-stack/`               | NRL             |
