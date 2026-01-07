@@ -21,12 +21,12 @@ Fully supported sites for this release are listed in the order of deployment. Th
 | U.S. Navy (HPCMP)   | Blueback              | GCC, oneAPI        | `/p/app/projects/NEPTUNE/spack-stack/`               | NRL             |
 |                     | Narwhal               | GCC, oneAPI        | `/p/app/projects/NEPTUNE/spack-stack/`               | NRL             |
 |                     | Nautilus              | GCC, oneAPI        | `/p/app/projects/NEPTUNE/spack-stack/`               | NRL             |
+| NOAA                | Derecho               | oneAPI             | `/glade/work/epicufsrt/contrib/spack-stack/derecho/` | EPIC             |
+|                     | Gaea-C6               | oneAPI             | `/ncrc/proj/epic/spack-stack/c6`                     | EPIC             |
+|                     | Hercules              | GCC                | `/apps/contrib/spack-stack`                          | EPIC             |
+|                     | Ursa                  | oneAPI             | `/contrib/spack-stack`                               | EPIC             |
 |                     | **Cloud platforms**   |
 | U.S. Navy (HPCMP)   | HPCMP Parallel Works  | GCC, oneAPI        | `/project/spack-stack/`                              | NRL             |
-| NOAA                | Derecho               | oneAPI             | `/glade/work/epicufsrt/contrib/spack-stack/derecho/` | EPIC             |
-| NOAA                | Gaea-C6               | oneAPI             | `/ncrc/proj/epic/spack-stack/c6`                     | EPIC             |
-| NOAA                | Hercules              | GCC                | `/apps/contrib/spack-stack`                          | EPIC             |
-| NOAA                | Ursa                  | oneAPI             | `/contrib/spack-stack`                               | EPIC             |
 
 The following subsections describe the necessary commands to use spack-stack-2.0.0 environments on the respective platforms.
 
