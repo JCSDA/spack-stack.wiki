@@ -256,35 +256,6 @@ module load stack-intel-oneapi-mpi/2021.17
 
 The Cylc environment `ce-gcc-13.3.1` is available on this platform. See [below](Release-2.0.0#special-environments) for using it.
 
-#### U.S. Navy HPCMP ParallelWorks
-
-The instructions below load the NEPTUNE/JEDI environment instead of the unified environment. For all compilers, the unified environment can be loaded with the same instructions by replacing `ne-<compiler>-<version>` with `ue-<compiler>-<version>`.
-
-GCC
-```
-module purge
-
-module use /project/spack-stack/gcc-13.4.0/modulefiles
-module use /project/spack-stack/openmpi-4.1.8/gcc-13.4.0/modulefiles
-module use /project/spack-stack/spack-stack-2.0.0/envs/ne-gcc-13.4.0/modules/Core
-
-module load stack-gcc/13.4.0
-module load stack-openmpi/4.1.8
-```
-
-Intel oneAPI
-```
-module purge
-
-module use /project/spack-stack/oneapi-2025.3.0/modulefiles
-module use /project/spack-stack/spack-stack-2.0.0/envs/ne-oneapi-2025.3.0/modules/Core
-
-module load stack-intel-oneapi-compilers/2025.3.0
-module load stack-intel-oneapi-mpi/2021.17
-```
-
-The Cylc environment `ce-gcc-13.4.0` is available on this platform. See [below](Release-2.0.0#special-environments) for using it.
-
 #### NOAA EPIC Derecho
 
 The instructions below load the unified environment.
@@ -351,6 +322,34 @@ module load stack-intel-oneapi-compilers/2025.2.1
 module load stack-hpcx-mpi/2.18.1
 ```
 
+#### U.S. Navy HPCMP ParallelWorks
+
+The instructions below load the NEPTUNE/JEDI environment instead of the unified environment. For all compilers, the unified environment can be loaded with the same instructions by replacing `ne-<compiler>-<version>` with `ue-<compiler>-<version>`.
+
+GCC
+```
+module purge
+
+module use /project/spack-stack/gcc-13.4.0/modulefiles
+module use /project/spack-stack/openmpi-4.1.8/gcc-13.4.0/modulefiles
+module use /project/spack-stack/spack-stack-2.0.0/envs/ne-gcc-13.4.0/modules/Core
+
+module load stack-gcc/13.4.0
+module load stack-openmpi/4.1.8
+```
+
+Intel oneAPI
+```
+module purge
+
+module use /project/spack-stack/oneapi-2025.3.0/modulefiles
+module use /project/spack-stack/spack-stack-2.0.0/envs/ne-oneapi-2025.3.0/modules/Core
+
+module load stack-intel-oneapi-compilers/2025.3.0
+module load stack-intel-oneapi-mpi/2021.17
+```
+
+The Cylc environment `ce-gcc-13.4.0` is available on this platform. See [below](Release-2.0.0#special-environments) for using it.
 
 ### Post-release updates
 
