@@ -42,7 +42,7 @@ module use /discover/swdev/jcsda/spack-stack/scu17/modulefiles
 
 module use /gpfsm/dswdev/jcsda/spack-stack/scu17/spack-stack-2.0.0/envs/ue-gcc-13.4.0/modules/Core
 module load stack-gcc/13.4.0
-module load stack-openmpi/4.1.8
+module load stack-openmpi/4.1.6
 ```
 
 Intel oneAPI
