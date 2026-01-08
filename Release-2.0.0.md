@@ -65,9 +65,9 @@ GCC
 module purge
 
 module use /nobackup/gmao_SIteam/modulefiles
-module use /nobackup/gmao_SIteam/spack-stack/spack-stack-2.0.0/envs/ue-gcc-13.2.0/modules/Core
+module use /nobackup/gmao_SIteam/spack-stack/spack-stack-2.0.0/envs/ue-gcc-13.4.0/modules/Core
 
-module load stack-gcc/13.2.0
+module load stack-gcc/13.4.0
 module load stack-openmpi/4.1.8
 ```
 
