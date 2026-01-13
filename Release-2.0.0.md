@@ -22,7 +22,7 @@ Fully supported sites for this release are listed in the order of deployment. Th
 |                     | Narwhal               | GCC, oneAPI        | `/p/app/projects/NEPTUNE/spack-stack/`               | NRL             |
 |                     | Nautilus              | GCC, oneAPI        | `/p/app/projects/NEPTUNE/spack-stack/`               | NRL             |
 | NOAA                | Derecho               | oneAPI             | `/glade/work/epicufsrt/contrib/spack-stack/derecho/` | EPIC            |
-|                     | Gaea-C6               | oneAPI             | `/ncrc/proj/epic/spack-stack/c6`                     | EPIC            |
+|                     | Gaea-C6               | GCC, oneAPI         | `/ncrc/proj/epic/spack-stack/c6`                     | EPIC            |
 |                     | Hercules              | GCC                | `/apps/contrib/spack-stack`                          | EPIC            |
 |                     | Ursa                  | oneAPI             | `/contrib/spack-stack`                               | EPIC            |
 | **Cloud platforms** |
@@ -273,6 +273,16 @@ module load stack-cray-mpich/8.1.32
 #### NOAA EPIC Gaea-C6
 
 The instructions below load the unified environment.
+
+GCC
+```
+module purge
+
+module use /ncrc/proj/epic/spack-stack/c6/spack-stack-2.0.0/envs/ue-oneapi-2025.2.1/modules/Core
+
+module load stack-gcc/12.3.0
+module load stack-cray-mpich/8.1.32
+```
 
 Intel oneAPI
 ```
