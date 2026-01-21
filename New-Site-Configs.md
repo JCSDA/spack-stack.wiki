@@ -172,11 +172,8 @@ Do **not** forget to unset the `SPACK_SYSTEM_CONFIG_PATH` environment variable a
 export SPACK_DISABLE_LOCAL_CONFIG=true
 unset SPACK_SYSTEM_CONFIG_PATH
 ```
-Set default compiler and MPI library (make sure to use the correct `apple-clang` version for your system and the desired `openmpi` version)
+Set default MPI library (make sure to use the desired `openmpi` version)
 ```
-# Check your clang version then add it to your site compiler config.
-clang --version
-spack config add "packages:all:prefer:['%apple-clang@YOUR-VERSION']"
 spack config add "packages:mpi:require:['openmpi@5.0.8']"
 ```
 If needed, edit site config files and common config files, for example to remove duplicate versions of external packages that are unwanted, add additional specs, etc. (`spack.yaml`, `common/*.yaml`, `site/*.yaml`).
@@ -216,6 +213,7 @@ yum -y update
 yum -y install gcc-toolset-13-gcc-c++
 yum -y install gcc-toolset-13-gcc-gfortran
 yum -y install gcc-toolset-13-gdb
+yum -y install gcc-toolset-13-gcc-plugin-devel
 
 # Miscellaneous
 yum -y install binutils-devel
@@ -257,7 +255,8 @@ apt-get update
 apt-get upgrade
 
 # Compilers. Note you can select other versions of gcc, g++, and gfortran by changing the version number.
-apt install -y gcc-13 g++-13 gfortran-13 gdb
+apt install -y gcc-13 g++-13 gfortran-13
+apt install -y gdb gcc-plugin-dev # check that gcc-plugin-dev is the correct version for your compiler
 update-alternatives --install /usr/bin/g++ g++ /usr/bin/g++-13 100 && \
 update-alternatives --install /usr/bin/gcc gcc /usr/bin/gcc-13 100 && \
 update-alternatives --install /usr/bin/gfortran gfortran /usr/bin/gfortran-13 100
@@ -337,11 +336,9 @@ Do **not** forget to unset the `SPACK_SYSTEM_CONFIG_PATH` environment variable a
 export SPACK_DISABLE_LOCAL_CONFIG=true
 unset SPACK_SYSTEM_CONFIG_PATH
 ```
-Set default compiler and MPI library (make sure to use the correct `gcc` version for your system and the desired `openmpi` version)
+Set default MPI library (make sure to use the desired `openmpi` version)
 ```
-# Configure preferred mpi and compiler for your environment
-gcc --version
-spack config add "packages:all:prefer:['%gcc@YOUR-VERSION']"
+# Configure preferred mpi for your environment
 spack config add "packages:mpi:require:['openmpi@5.0.8']"
 ```
 If you have manually installed lmod, you will need to update the site module configuration to use `lmod` instead of `tcl`. Skip this step if you followed the Ubuntu or Red Hat instructions above.
@@ -458,8 +455,13 @@ unset SPACK_SYSTEM_CONFIG_PATH
 Still in the environment directory, add the following block to `spack.yaml` (pay attention to the correct indentation, it should be at the same level as `specs:`):
 ```
 packages:
-  all:
+  c:
     prefer: ['%nvhpc']
+  cxx:
+    prefer: ['%nvhpc']
+  fortran:
+    prefer: ['%nvhpc']
+  all:
     providers:
       mpi: [openmpi@3.1.5]
       zlib-api: [zlib]
