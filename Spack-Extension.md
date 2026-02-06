@@ -14,7 +14,11 @@ spack stack create env --help
 ```
 **Note. At the time of writing the container creation is not supported. Do not use `spack stack create ctr`.**
 
-After concretization of an environment (not a container), the `spack stack check-preferred-compiler` command can be used to check if the concretizer used the desired compiler(s) for the environment. For environments that typically use only one compiler (`gcc`, `llvm`), the extension simply checks that this compiler is being used for all packages that do depend on a compiler. For environments that use a default preferred compiler (e.g., `intel-oneapi-compilers`) but fall back to another compiler for certain packages (e.g., `gcc`), the extension checks that the latter packages are compiled with the explicitly required (or preferred) compiler, and that all other packages are compiled with the default compiler.
+After concretization of an environment (not a container), the `spack stack check-preferred-compiler` command can be used to check if the concretizer used the desired compiler(s) for the environment. For environments that typically use only one compiler (`gcc`, `llvm`), the extension simply checks that this compiler is being used for all packages that do depend on a compiler. Usage:
+```
+spack stack check-preferred-compiler
+```
+For environments that use a default preferred compiler (e.g., `intel-oneapi-compilers`) but fall back to another compiler for certain packages (e.g., `gcc`), the extension checks that the latter packages are compiled with the explicitly required (or preferred) compiler, and that all other packages are compiled with the default compiler.
 
 Following a successful installation of an environment (not a container), and the generation of the `spack` `lmod/tcl` module files via `spack module [lmod|tcl] refresh`, the meta modules for the compiler and MPI library are generated with
 ```
