@@ -178,10 +178,11 @@ spack config add "packages:mpi:require:['openmpi@5.0.8']"
 ```
 If needed, edit site config files and common config files, for example to remove duplicate versions of external packages that are unwanted, add additional specs, etc. (`spack.yaml`, `common/*.yaml`, `site/*.yaml`).
 
-Process the specs and install. It is recommended to save the output of concretize in a log file and inspect that log file using the `show_duplicate_packages.py` duplicate checker utility. This is done to find and eliminate duplicate package specifications which can cause issues at the module creation step below. Note that in the unified environment, there may be deliberate duplicates; consult the specs in `spack.yaml` and the [GitHub action workflows](https://github.com/JCSDA/spack-stack/tree/develop/.github/workflows) to determine which ones are desired.
+Process the specs and install. It is recommended to save the output of concretize in a log file and inspect that log file using the `show_duplicate_packages.py` duplicate checker utility. This is done to find and eliminate duplicate package specifications which can cause issues at the module creation step below. Note that in the unified environment, there may be deliberate duplicates; consult the specs in `spack.yaml` and the [GitHub action workflows](https://github.com/JCSDA/spack-stack/tree/develop/.github/workflows) to determine which ones are desired. Further, the Spack extension `spack stack check-preferred-compiler` checks that the explicitly preferred/required compilers for the environment and for individual packages are being used.
 ```
 spack concretize --force --fresh 2>&1 | tee log.concretize
 ${SPACK_STACK_DIR}/util/show_duplicate_packages.py
+spack stack check-preferred-compiler
 spack install [--verbose] [--fail-fast] 2>&1 | tee log.install
 ```
 Create `lmod` module files.
@@ -347,10 +348,11 @@ sed -i 's/tcl/lmod/g' site/modules.yaml
 ```
 If needed, edit site config files and common config files, for example to remove duplicate versions of external packages that are unwanted, add additional specs, etc. (`spack.yaml`, `common/*.yaml`, `site/*.yaml`).
 
-Process the specs and install. It is recommended to save the output of concretize in a log file and inspect that log file using the `show_duplicate_packages.py` duplicate checker utility. This is done to find and eliminate duplicate package specifications which can cause issues at the module creation step below. Note that in the unified environment, there may be deliberate duplicates; consult the specs in `spack.yaml` and the [GitHub action workflows](https://github.com/JCSDA/spack-stack/tree/develop/.github/workflows) to determine which ones are desired.
+Process the specs and install. It is recommended to save the output of concretize in a log file and inspect that log file using the `show_duplicate_packages.py` duplicate checker utility. This is done to find and eliminate duplicate package specifications which can cause issues at the module creation step below. Note that in the unified environment, there may be deliberate duplicates; consult the specs in `spack.yaml` and the [GitHub action workflows](https://github.com/JCSDA/spack-stack/tree/develop/.github/workflows) to determine which ones are desired. Further, the Spack extension `spack stack check-preferred-compiler` checks that the explicitly preferred/required compilers for the environment and for individual packages are being used.
 ```
 spack concretize --force --fresh 2>&1 | tee log.concretize
 ${SPACK_STACK_DIR}/util/show_duplicate_packages.py
+spack stack check-preferred-compiler
 spack install [--verbose] [--fail-fast] 2>&1 | tee log.install
 ```
 Create `tcl` module files (replace `tcl` with `lmod` if you have manually installed `lmod`).
@@ -498,10 +500,11 @@ If you have manually installed `lmod`, you will need to update the site module c
 ```
 sed -i 's/tcl/lmod/g' site/modules.yaml
 ```
-It is recommended to save the output of concretize in a log file and inspect that log file using the `show_duplicate_packages.py` duplicate checker utility. This is done to find and eliminate duplicate package specifications which can cause issues at the module creation step below. Note that in the unified environment, there may be deliberate duplicates; consult the specs in `spack.yaml` and the [GitHub action workflows](https://github.com/JCSDA/spack-stack/tree/develop/.github/workflows) to determine which ones are desired.
+It is recommended to save the output of concretize in a log file and inspect that log file using the `show_duplicate_packages.py` duplicate checker utility. This is done to find and eliminate duplicate package specifications which can cause issues at the module creation step below. Note that in the unified environment, there may be deliberate duplicates; consult the specs in `spack.yaml` and the [GitHub action workflows](https://github.com/JCSDA/spack-stack/tree/develop/.github/workflows) to determine which ones are desired. Further, the Spack extension `spack stack check-preferred-compiler` checks that the explicitly preferred/required compilers for the environment and for individual packages are being used.
 ```
 spack concretize --force --fresh 2>&1 | tee log.concretize
 ${SPACK_STACK_DIR}/util/show_duplicate_packages.py
+spack stack  check-preferred-compiler
 spack install [--verbose] [--fail-fast] 2>&1 | tee log.install
 ```
 Create `tcl` module files (replace `tcl` with `lmod` if you have manually installed `lmod`).
