@@ -16,10 +16,6 @@ Blackpearl is an Oracle Linux 9 installation running under Windows Subsystem for
 
 Bounty is an Alma Linux 9 installation running under Windows Subsystem for Linux (WSL2) on Windows 11. This is the development system of one of the spack-stack developers and maybe useful as an example configuration for users with a similar setup.
 
-### NCAR-Wyoming Casper
-
-**NEEDS UPDATING OR REMOVE SITE CONFIG**
-
 ### ARL HPCMP Jean
 
 The following is required for building new spack environments with Intel oneAPI on this platform.
@@ -37,14 +33,6 @@ umask 0022
 module purge
 module use /p/global/Projects/NEPTUNE/spack-stack/oneapi-2024.2.1/modulefiles
 ```
-
-### EMC RedHat Enterprise Linux 8
-
-**NEEDS UPDATING OR REMOVE SITE CONFIG**
-
-### TACC Frontera
-
-**NEEDS UPDATING OR REMOVE SITE CONFIG**
 
 ### AWS Ubuntu 24.04
 
