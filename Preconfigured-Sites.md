@@ -11,7 +11,7 @@ This page provides general information on the supported platforms, such as the l
 |                     | Orion                 | oneAPI             | `/apps/contrib/spack-stack/`                         | EPIC / JCSDA    |
 | NASA                | Discover SCU17        | GCC, Intel         | `/gpfsm/dswdev/jcsda/spack-stack/scu17/`             | JCSDA           |
 |                     | NAS                   | GCC, Intel         | `/nobackup/gmao_SIteam/spack-stack/`                 | GMAO            |
-| NCAR-Wyoming        | Derecho               | GCC, Intel         | `/glade/work/epicufsrt/contrib/spack-stack/derecho/` | EPIC / JCSDA    |
+| NCAR-Wyoming        | Derecho               | GCC, oneAPI        | `/glade/work/epicufsrt/contrib/spack-stack/derecho/` | EPIC / JCSDA    |
 | NOAA (NCEP)         | Acorn                 | Intel              | `/lfs/h1/emc/nceplibs/noscrub/spack-stack/`          | NOAA-EMC        |
 | NOAA (RDHPCS)       | Gaea C6               | Intel              | `/ncrc/proj/epic/spack-stack/c6/`                    | EPIC / NOAA-EMC |
 |                     | Hera                  | GCC, Intel         | `/contrib/spack-stack/`                              | EPIC / NOAA-EMC |
@@ -73,10 +73,7 @@ module purge
 
 ### NCAR-Wyoming Derecho
 
-The following is required for building new spack environments with any supported compiler on this platform.
-```
-module --force purge
-```
+All necessary steps are taken when `source setup.sh` is run; no further action is necessary.
 
 ### NOAA Acorn (WCOSS2 test system)
 
