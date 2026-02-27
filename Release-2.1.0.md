@@ -20,7 +20,7 @@ Fully supported sites for this release are listed in the order of deployment. Th
 | ------------------- | --------------------- | ------------------ | ---------------------------------------------------- | --------------- |
 | **HPC systems**     |
 | NASA                | Discover SCU17        | GCC, oneAPI        | `/gpfsm/dswdev/jcsda/spack-stack/scu17`              | JCSDA           |
-|                     | NAS (Electra/Aitken)  | GCC, oneAPI        | `/nobackup/gmao_SIteam/spack-stack`                  | NASA GMAO       |
+|                     | NAS                   | GCC, oneAPI        | `/nobackup/gmao_SIteam/spack-stack`                  | NASA GMAO       |
 | U.S. Navy (NRL)     | Atlantis              | GCC, oneAPI, LLVM  | `/gpfs/neptune/spack-stack`                          | NRL             |
 | U.S. Navy (HPCMP)   | Blueback              | GCC, oneAPI        | `/p/app/projects/NEPTUNE/spack-stack`                | NRL             |
 |                     | Narwhal               | GCC, oneAPI        | `/p/app/projects/NEPTUNE/spack-stack`                | NRL             |
@@ -63,9 +63,7 @@ module load stack-intel-oneapi-compilers/2024.2.0
 module load stack-intel-oneapi-mpi/2021.13
 ```
 
-#### NASA NAS
-
-** NEEDS REVIEW **
+#### NASA NAS - TOSS4
 
 The instructions below are for the [NASA NAS facility](https://www.nas.nasa.gov/hecc/index.html) for use on the Electra and Aitken machines. NOTE: These modules will *NOT* work on the new TOSS5-based Athena platform (aka the AMD Turin nodes) due to the different operating system and compiler environment.
 
@@ -89,6 +87,61 @@ module use /nobackup/gmao_SIteam/spack-stack/spack-stack-2.1.0/envs/ue-oneapi-20
 
 module load stack-intel-oneapi-compilers/2024.2.0
 module load stack-mpt/2.30
+```
+
+Intel oneAPI (`ifx`)
+```
+module purge
+
+module use /nobackup/gmao_SIteam/modulefiles
+module use /nobackup/gmao_SIteam/spack-stack/spack-stack-2.1.0/envs/ue-oneapi-2025.3.0/modules/Core
+
+module load stack-intel-oneapi-compilers/2025.3.0
+module load stack-intel-oneapi-mpi/2021.17
+```
+
+#### NASA NAS - TOSS5
+
+The instructions below are for the [NASA NAS facility](https://www.nas.nasa.gov/hecc/index.html) for use on the Athena machines. NOTE: These modules will *NOT* work on the TOSS4-based platforms due to the different operating system and compiler environment.
+
+GCC
+```
+module purge
+
+module use /nobackup/gmao_SIteam/modulefiles-TOSS5
+module use /nobackup/gmao_SIteam/spack-stack/spack-stack-2.1.0-TOSS5/envs/ue-gcc-14.2.1/modules/Core
+
+module load PrgEnv-gnu/8.6.0
+module load stack-gcc/14.2.1
+module load stack-cray-mpich/8.1.33
+```
+
+Intel oneAPI (`ifort`)
+```
+module purge
+
+module use /nobackup/gmao_SIteam/modulefiles-TOSS5
+module use /nobackupp28/gmao_SIteam/spack-stack/spack-stack-2.1.0-TOSS5/envs/ue-oneapi-2024.2.0/modules/Core
+
+module load comp-gcc/12.5.0
+module load PrgEnv-intel/8.6.0
+module load cray-mpich/8.1.33
+module load stack-intel-oneapi-compilers/2024.2.0
+module load stack-cray-mpich/8.1.33
+```
+
+Intel oneAPI (`ifx`)
+```
+module purge
+
+module use /nobackup/gmao_SIteam/modulefiles-TOSS5
+module use /nobackupp28/gmao_SIteam/spack-stack/spack-stack-2.1.0-TOSS5/envs/ue-oneapi-2025.3.0/modules/Core
+
+module load comp-gcc/12.5.0
+module load PrgEnv-intel/8.6.0
+module load cray-mpich/8.1.33
+module load stack-intel-oneapi-compilers/2025.3.0
+module load stack-cray-mpich/8.1.33
 ```
 
 #### U.S. Navy (NRL Atlantis)
