@@ -343,6 +343,10 @@ module --force purge
 module use /opt/cray/pe/modulefiles
 module load crayenv/25.03
 
+module use /glade/work/epicufsrt/contrib/spack-stack/derecho/spack-stack-2.1.0/envs/ue-gcc-13.3.1/modules/Core
+module load stack-gcc/13.3.1
+module load stack-cray-mpich/8.1.32
+module unload cray-libsci
 ```
 
 #### NOAA EPIC Gaea-C6
