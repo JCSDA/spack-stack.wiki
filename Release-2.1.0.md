@@ -322,18 +322,27 @@ The Cylc environment `ce-gcc-13.3.1` is available on this platform. See [below](
 
 #### NOAA EPIC Derecho
 
-** NEEDS REVIEW **
-
-The instructions below load the unified environment.
+The instructions below load the unified environment. Note that for Intel oneAPI, the oneAPI version is reported as 2025.3.1, but the internal compiler versions are 2025.3.2 by build tools like Cmake.
 
 Intel oneAPI
 ```
-module purge
+module --force purge
+module use /opt/cray/pe/modulefiles
+module load crayenv/25.03
 
-module use /glade/work/epicufsrt/contrib/spack-stack/derecho/spack-stack-2.1.0/envs/ue-oneapi-2025.2.1/modules/Core
-
-module load stack-intel-oneapi-compilers/2025.2.1
+module use /glade/work/epicufsrt/contrib/spack-stack/derecho/installs/oneapi-2025.3.1/modulefiles
+module use /glade/work/epicufsrt/contrib/spack-stack/derecho/spack-stack-2.1.0/envs/ue-oneapi-2025.3.1/modules/Core
+module load stack-intel-oneapi-compilers/2025.3.1
 module load stack-cray-mpich/8.1.32
+module unload cray-libsci
+```
+
+GCC
+```
+module --force purge
+module use /opt/cray/pe/modulefiles
+module load crayenv/25.03
+
 ```
 
 #### NOAA EPIC Gaea-C6
