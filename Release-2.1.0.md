@@ -14,7 +14,7 @@ This page provides end user documentation for spack-stack-2.1.0 of 2026/02/27. T
 
 Fully supported sites for this release are listed in the order of deployment. The spack-stack-2.1.0 release is deployed in subdirectory `spack-stack-2.1.0` under the top-level spack-stack directory in the table on each of the systems.
 
-** TABLE NEEDS REVIEW **
+**TABLE NEEDS REVIEW**
 
 | Organization        | System                | Compilers          | Location of top-level spack-stack directory          | Maintainers     |
 | ------------------- | --------------------- | ------------------ | ---------------------------------------------------- | --------------- |
