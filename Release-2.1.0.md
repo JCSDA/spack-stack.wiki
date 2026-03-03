@@ -31,7 +31,7 @@ Fully supported sites for this release are listed in the order of deployment. Th
 |                     | Orion                 | ???                | `/apps/contrib/spack-stack`                          | EPIC            |
 |                     | Ursa                  | ??? oneAPI         | `/contrib/spack-stack`                               | EPIC            |
 | **Cloud platforms** |
-| U.S. Navy (HPCMP)   | HPCMP Parallel Works  | GCC, oneAPI        | `/project/spack-stack`                               | NRL             |
+| U.S. Navy (HPCMP)   | HPCMP Parallel Works  |                    | not yet supported                                    | NRL             |
 
 The following subsections describe the necessary commands to use spack-stack-2.1.0 environments on the respective platforms.
 
