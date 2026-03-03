@@ -37,6 +37,8 @@ The following subsections describe the necessary commands to use spack-stack-2.1
 
 #### NASA Discover SCU17
 
+**NEEDS REVIEW**
+
 The following is required for using spack to build and run software with any of the compilers below. 
 
 GCC
@@ -349,7 +351,7 @@ module unload cray-libsci
 
 #### NOAA EPIC Gaea-C6
 
-** NEEDS REVIEW **
+**NEEDS REVIEW**
 
 The instructions below load the unified environment.
 
@@ -375,11 +377,11 @@ module load stack-cray-mpich/8.1.32
 
 #### NOAA EPIC Orion
 
-** NEEDS REVIEW **
+**NEEDS REVIEW**
 
 #### NOAA EPIC Hercules
 
-** NEEDS REVIEW **
+**NEEDS REVIEW**
 
 The instructions below load the unified environment.
 
@@ -395,7 +397,7 @@ module load stack-openmpi/4.1.4
 
 #### NOAA EPIC Ursa
 
-** NEEDS REVIEW **
+**NEEDS REVIEW**
 
 The instructions below load the unified environment.
 
@@ -421,34 +423,7 @@ module load stack-hpcx-mpi/2.18.1
 
 #### U.S. Navy HPCMP ParallelWorks
 
-** NEEDS REVIEW **
-
-The instructions below load the NEPTUNE/JEDI environment instead of the unified environment. For all compilers, the unified environment can be loaded with the same instructions by replacing `ne-<compiler>-<version>` with `ue-<compiler>-<version>`.
-
-GCC
-```
-module purge
-
-module use /project/spack-stack/gcc-13.4.0/modulefiles
-module use /project/spack-stack/openmpi-4.1.8/gcc-13.4.0/modulefiles
-module use /project/spack-stack/spack-stack-2.1.0/envs/ne-gcc-13.4.0/modules/Core
-
-module load stack-gcc/13.4.0
-module load stack-openmpi/4.1.8
-```
-
-Intel oneAPI
-```
-module purge
-
-module use /project/spack-stack/oneapi-2025.3.0/modulefiles
-module use /project/spack-stack/spack-stack-2.1.0/envs/ne-oneapi-2025.3.0/modules/Core
-
-module load stack-intel-oneapi-compilers/2025.3.0
-module load stack-intel-oneapi-mpi/2021.17
-```
-
-The Cylc environment `ce-gcc-13.4.0` is available on this platform. See [below](Release-2.1.0#special-environments) for using it.
+spack-stack-2.1.0 is not yet supported on this platform.
 
 ### Post-release updates
 
