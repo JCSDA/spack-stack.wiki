@@ -37,8 +37,6 @@ The following subsections describe the necessary commands to use spack-stack-2.1
 
 #### NASA Discover SCU17
 
-**NEEDS REVIEW**
-
 The following is required for using spack to build and run software with any of the compilers below. 
 
 GCC
