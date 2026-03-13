@@ -21,7 +21,7 @@ This page provides general information on the supported platforms, such as the l
 |                     | Narwhal               | GCC, oneAPI        | `/p/app/projects/NEPTUNE/spack-stack/`               | NRL             |
 |                     | Nautilus              | GCC, oneAPI        | `/p/app/projects/NEPTUNE/spack-stack/`               | NRL             |
 |                     | **Cloud platforms**   |
-| NOAA (RDHPCS)       | RDHPCS Parallel Works | Intel              | `/contrib/spack-stack-rocky8/`                       | EPIC / JCSDA    |
+| NOAA (RDHPCS)       | RDHPCS Parallel Works | Intel              | `/contrib/spack-stack-rocky9/`                       | EPIC / JCSDA    |
 | U.S. Navy (HPCMP)   | HPCMP Parallel Works  | GCC, oneAPI        | `/project/spack-stack/`                              | NRL             |
 
 Many of these sites rely on manually installed external packages (see respective site configurations). In cases where such a package is not available from the OS or from a module provided by the system administrators, the spack-stack maintainers for the platform may have installed the package manually, following a procedure similar to the [generic instructions provided elsewhere in this documentation](New-Site-Configs#manual-installation-of-prerequisites). Check for a file named `README.md` in the site config directory for additional information.
@@ -112,9 +112,9 @@ module purge
 ```
 On Ursa, a dedicated node exists for `ecflow` server jobs is not currently available. It is expected that a dedicated node for `ecflow` will be available when Ursa is available as a production host.
 
-### NOAA Parallel Works (AWS, Azure, Gcloud)
+### NOAA Parallel Works (AWS, Azure)
 
-The following is required for building new spack environments with any supported compiler on this platform. The default module path needs to be removed, otherwise spack detects the system as Cray.
+The following is required for building new spack environments with any supported compiler on this platform.
 ```
 module purge
 ```
