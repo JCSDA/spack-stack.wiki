@@ -569,7 +569,7 @@ The use of the Cylc environment is described [here](Configuration-Files-And-Temp
 |  wrf-io                          |  1.3.0          |
 |  zlib                            |  1.2.13         |
 
-_Versions taken from <SITE>:/p/work1/projects/NEPTUNE/spack-stack/spack-stack-2.1.0/envs/ue-oneapi-2025.0.4_
+_Versions taken from blueback:/p/work1/projects/NEPTUNE/spack-stack/spack-stack-2.1.0/envs/ue-oneapi-2025.0.4_
 
 ### Known issues
 
