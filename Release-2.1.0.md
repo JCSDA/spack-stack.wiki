@@ -407,10 +407,9 @@ module use /apps/contrib/spack-stack/spack-stack-2.1.0/envs/ue-oneapi-2025.3.1/m
 
 module load stack-intel-oneapi-compilers/2025.3.1
 module load stack-intel-oneapi-mpi/2021.17
+```
 
 #### NOAA EPIC Ursa
-
-**NEEDS REVIEW**
 
 The instructions below load the unified environment.
 
@@ -418,19 +417,19 @@ Intel oneAPI / oneAPI MPI
 ```
 module purge
 
-module use /apps/contrib/spack-stack/spack-stack-2.1.0/envs/ue-gcc-12.2.0/modules/Core
+module use /contrib/spack-stack/spack-stack-2.1.0/envs/ue-oneapi-2025.3.1/modules/Core
 
-module load stack-intel-oneapi-compilers/2025.2.1
-module load stack-intel-oneapi-mpi/2021.13
+module load stack-intel-oneapi-compilers/2025.3.1
+module load stack-intel-oneapi-mpi/2021.17
 ```
 
 Intel oneAPI / HPC-X MPI
 ```
 module purge
 
-module use /contrib/spack-stack/spack-stack-2.1.0/envs/ue-oneapi-2025.2.1-hpcx/modules/Core
+module use /contrib/spack-stack/spack-stack-2.1.0/envs/ue-oneapi-2025.3.1-hpcx/modules/Core
 
-module load stack-intel-oneapi-compilers/2025.2.1
+module load stack-intel-oneapi-compilers/2025.3.1
 module load stack-hpcx-mpi/2.18.1
 ```
 
