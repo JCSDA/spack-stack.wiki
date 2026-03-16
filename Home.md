@@ -29,6 +29,6 @@ End users who wish to build software with existing spack-stack installatons on f
 * [Project Charter](Project-Charter)
 * [Overview: Using spack environments, adding Python packages](Introduction-for-using-Spack-environments)
 * [Developers and advanced user docs](Developer-Corner)
-* [End user docs release 2.1.0 - WORK IN PROGRESS](Release-2.1.0)
+* [End user docs release 2.1.0](Release-2.1.0)
 * [End user docs release 2.0.0](Release-2.0.0)
 * [End user docs release 1.9.3 and earlier](spack-stack-v1)
