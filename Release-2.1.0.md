@@ -28,7 +28,7 @@ Fully supported sites for this release are listed in the order of deployment. Th
 |                     | Hercules              | GCC, ???           | `/apps/contrib/spack-stack`                          | EPIC            |
 |                     | Orion                 | ???                | `/apps/contrib/spack-stack`                          | EPIC            |
 |                     | Ursa                  | ??? oneAPI         | `/contrib/spack-stack`                               | EPIC            |
-|                    | Acorn                  | Intel Classic, oneAPI | /lfs/h1/emc/nceplibs/noscrub/spack-stack/         | NOAA EMC        |
+|                    | Acorn                  | Intel Classic, oneAPI | `lfs/h1/emc/nceplibs/noscrub/spack-stack/`         | NOAA EMC        |
 | **Cloud platforms** |
 | NOAA                | Parallel Works AWS    | GCC, oneAPI        | **add missing info here**                            | EPIC            |
 | NOAA                | Parallel Works Azure  | GCC, oneAPI        | **add missing info here**                            | EPIC            |
