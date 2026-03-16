@@ -1,5 +1,3 @@
-# WORK IN PROGRESS - RELEASE NOT YET AVAILABLE
-
 ## Overview
 
 This page provides end user documentation for spack-stack-2.1.0 of 2026/02/27. The purpose of this document is mainly to provide information on using spack-stack environments on fully supported tier 1 platforms; certain additional information is included (e.g. known issues) that likely differs between releases of spack-stack. For all other information not covered here, refer to the [Developer and advanced user docs](Developer-Corner).
@@ -30,8 +28,11 @@ Fully supported sites for this release are listed in the order of deployment. Th
 |                     | Hercules              | GCC, ???           | `/apps/contrib/spack-stack`                          | EPIC            |
 |                     | Orion                 | ???                | `/apps/contrib/spack-stack`                          | EPIC            |
 |                     | Ursa                  | ??? oneAPI         | `/contrib/spack-stack`                               | EPIC            |
-|                 | Acorn                  | Intel Classic, oneAPI  | /lfs/h1/emc/nceplibs/noscrub/spack-stack/ | NOAA EMC         |
+|                    | Acorn                  | Intel Classic, oneAPI | /lfs/h1/emc/nceplibs/noscrub/spack-stack/         | NOAA EMC        |
 | **Cloud platforms** |
+| NOAA                | Parallel Works AWS    | GCC, oneAPI        | **add missing info here**                            | EPIC            |
+| NOAA                | Parallel Works Azure  | GCC, oneAPI        | **add missing info here**                            | EPIC            |
+| NOAA                | Parallel Works Gcloud | GCC, oneAPI        | not yet supported                                    | EPIC            |
 | U.S. Navy (HPCMP)   | HPCMP Parallel Works  |                    | not yet supported                                    | NRL             |
 
 The following subsections describe the necessary commands to use spack-stack-2.1.0 environments on the respective platforms.
@@ -349,8 +350,6 @@ module unload cray-libsci
 ```
 
 #### NOAA EPIC Gaea-C6
-
-**NEEDS REVIEW**
 
 The instructions below load the unified environment.
 
