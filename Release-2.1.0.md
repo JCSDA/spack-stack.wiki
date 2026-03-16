@@ -375,11 +375,18 @@ module load stack-cray-mpich/8.1.32
 
 #### NOAA EPIC Orion
 
-**NEEDS REVIEW**
+The instructions below load the unified environment.
+
+Intel oneAPI
+```
+module use /apps/contrib/spack-stack/modulefiles
+module use /apps/contrib/spack-stack/spack-stack-2.1.0/envs/ue-oneapi-2025.3.1/modules/Core
+
+module load stack-intel-oneapi-compilers/2025.3.1
+module load stack-intel-oneapi-mpi/2021.17
+```
 
 #### NOAA EPIC Hercules
-
-**NEEDS REVIEW**
 
 The instructions below load the unified environment.
 
@@ -392,6 +399,14 @@ module use /apps/contrib/spack-stack/spack-stack-2.1.0/envs/ue-gcc-12.2.0/module
 module load stack-gcc/12.2.0
 module load stack-openmpi/4.1.4
 ```
+
+Intel oneAPI
+```
+module use /apps/contrib/spack-stack/modulefiles
+module use /apps/contrib/spack-stack/spack-stack-2.1.0/envs/ue-oneapi-2025.3.1/modules/Core
+
+module load stack-intel-oneapi-compilers/2025.3.1
+module load stack-intel-oneapi-mpi/2021.17
 
 #### NOAA EPIC Ursa
 
