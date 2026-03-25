@@ -28,10 +28,10 @@ Fully supported sites for this release are listed in the order of deployment. Th
 |                     | Hercules              | GCC, oneAPI        | `/apps/contrib/spack-stack`                          | EPIC            |
 |                     | Orion                 | oneAPI             | `/apps/contrib/spack-stack`                          | EPIC            |
 |                     | Ursa                  | oneAPI             | `/contrib/spack-stack`                               | EPIC            |
-|                    | Acorn                  | Intel Classic, oneAPI | `lfs/h1/emc/nceplibs/noscrub/spack-stack/`         | NOAA EMC        |
+|                    | Acorn                  | Intel Classic, oneAPI | `/lfs/h1/emc/nceplibs/noscrub/spack-stack/`       | NOAA EMC        |
 | **Cloud platforms** |
-| NOAA                | Parallel Works AWS    | GCC, oneAPI        | `/contrib/spack-stack-rocky9/spack-stack-2.1`        | EPIC            |
-| NOAA                | Parallel Works Azure  | GCC, oneAPI        | `/contrib/spack-stack-rocky9/spack-stack-2.1`        | EPIC            |
+| NOAA                | Parallel Works AWS    | GCC, oneAPI        | `/contrib/spack-stack-rocky9/`                       | EPIC            |
+| NOAA                | Parallel Works Azure  | GCC, oneAPI        | `/contrib/spack-stack-rocky9/`                       | EPIC            |
 | NOAA                | Parallel Works Gcloud | GCC, oneAPI        | not yet supported                                    | EPIC            |
 | U.S. Navy (HPCMP)   | HPCMP Parallel Works  |                    | not yet supported                                    | NRL             |
 
