@@ -1,4 +1,4 @@
-## spack-stack Project Charter
+## Spack-stack Project Charter
 
 ### Stakeholders
 
@@ -6,7 +6,8 @@
 - The UCAR Joint Center for Satellite Data Assimilation (JCSDA)
 - The Earth Prediction Innovation Center (EPIC)
 - The U.S. Naval Research Laboratory (NRL)
-- The NASA Global Modeling and Assimilation Office, (GMAO)
+- The NASA Global Modeling and Assimilation Office (GMAO)
+- The NCAR Mesoscale and Microscale Meteorology Laboratory (MMM)
 
 Each stakeholder will designate a small number of developers to assist in spack-stack development by becoming a code manager of the spack-stack repo.
 
@@ -14,11 +15,12 @@ Each stakeholder will designate a small number of developers to assist in spack-
 
 Organization | Code Manager(s)
 -------------|----------------
-NOAA EMC | Alex Richert, Hang Lei
-JCSDA | Ashley Griffin, Evan Parker
-EPIC | Rick Grubin, Ratko Vasic
-NRL | Dom Heinzeller, TBD
-NASA | Matthew Thompson, TBD
+NOAA EMC     | Alex Richert, Hang Lei
+JCSDA        | Ashley Griffin, Evan Parker
+EPIC         | Rick Grubin, Ratko Vasic
+NRL          | Dom Heinzeller
+NASA         | Matthew Thompson
+NCAR         | Jim Wittig
 
 ### Project Process
 
