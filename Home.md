@@ -16,6 +16,7 @@ Spack-stack is a collaborative effort between:
 * [Earth Prediction Innovation Center (EPIC)](https://epic.noaa.gov)
 * [U.S. Naval Research Laboratory (NRL)](https://www.nrl.navy.mil)
 * [NASA Global Modeling and Assimilation Office (GMAO)](https://gmao.gsfc.nasa.gov)
+* [NCAR Mesoscale and Microscale Meteorology (MMM) Laboratory](https://www.mmm.ucar.edu/)
 
 For more information about the organization of the spack-stack project, see the [Project Charter](Project-Charter).
 
