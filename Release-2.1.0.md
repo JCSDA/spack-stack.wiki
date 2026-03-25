@@ -30,8 +30,8 @@ Fully supported sites for this release are listed in the order of deployment. Th
 |                     | Ursa                  | oneAPI             | `/contrib/spack-stack`                               | EPIC            |
 |                    | Acorn                  | Intel Classic, oneAPI | `lfs/h1/emc/nceplibs/noscrub/spack-stack/`         | NOAA EMC        |
 | **Cloud platforms** |
-| NOAA                | Parallel Works AWS    | GCC, oneAPI        | **add missing info here**                            | EPIC            |
-| NOAA                | Parallel Works Azure  | GCC, oneAPI        | **add missing info here**                            | EPIC            |
+| NOAA                | Parallel Works AWS    | GCC, oneAPI        | `/contrib/spack-stack-rocky9/spack-stack-2.1`        | EPIC            |
+| NOAA                | Parallel Works Azure  | GCC, oneAPI        | `/contrib/spack-stack-rocky9/spack-stack-2.1`        | EPIC            |
 | NOAA                | Parallel Works Gcloud | GCC, oneAPI        | not yet supported                                    | EPIC            |
 | U.S. Navy (HPCMP)   | HPCMP Parallel Works  |                    | not yet supported                                    | NRL             |
 
@@ -431,6 +431,54 @@ module use /contrib/spack-stack/spack-stack-2.1.0/envs/ue-oneapi-2025.3.1-hpcx/m
 
 module load stack-intel-oneapi-compilers/2025.3.1
 module load stack-hpcx-mpi/2.18.1
+```
+
+#### NOAA AWS ParallelWorks 
+
+The instructions below are for loading the spack-stack unified environment and building software using Rocky9 ParallelWorks cluster, which was the Marketplace default at the moment of release of spack-stack-2.1.0. A filesystem storage _nagapenonecaepiccontrib_ needs to be attached and mounted on /contrib. 
+
+Intel oneAPI (`ifx`)/ oneAPI MPI
+```
+module purge
+export MODULES_AUTO_HANDLING=1
+module use /pw/apps/modules/intel/2025.3.0
+
+module use /contrib/spack-stack-rocky9/spack-stack-2.1/envs/ue-oneapi-2025.3.0/modules/Core
+module load stack-intel-oneapi-compilers/2025.3.0
+module load stack-intel-oneapi-mpi/2021.17
+```
+
+GCC
+```
+module purge
+
+module use /contrib/spack-stack-rocky9/spack-stack-2.1/envs/ue-gcc-12.4.0/modules/Core
+module load stack-gcc/12.4.0
+module load stack-openmpi/4.1.6
+```
+
+#### NOAA Azure ParallelWorks 
+
+The instructions below are for loading the spack-stack unified environment and building software using Rocky9 ParallelWorks cluster, which was the Marketplace default at the moment of release of spack-stack-2.1.0. A filesystem storage _nfsazclusternoaav2use1_ needs to be attached and mounted on /contrib. 
+
+Intel oneAPI (`ifx`)/ oneAPI MPI
+```
+module purge
+export MODULES_AUTO_HANDLING=1
+module use /pw/apps/modules/intel/2025.3.0
+
+module use /contrib/spack-stack-rocky9/spack-stack-2.1/envs/ue-oneapi-2025.3.0/modules/Core
+module load stack-intel-oneapi-compilers/2025.3.0
+module load stack-intel-oneapi-mpi/2021.17
+```
+
+GCC
+```
+module purge
+
+module use /contrib/spack-stack-rocky9/spack-stack-2.1/envs/ue-gcc-12.4.0/modules/Core
+module load stack-gcc/12.4.0
+module load stack-openmpi/4.1.6
 ```
 
 #### U.S. Navy HPCMP ParallelWorks
