@@ -27,7 +27,7 @@ Fully supported sites for this release are listed in the order of deployment. Th
 |                     | Gaea-C6               | GCC, oneAPI        | `/ncrc/proj/epic/spack-stack/c6`                     | EPIC            |
 |                     | Hercules              | GCC, oneAPI        | `/apps/contrib/spack-stack`                          | EPIC            |
 |                     | Orion                 | oneAPI             | `/apps/contrib/spack-stack`                          | EPIC            |
-|                     | Ursa                  | oneAPI             | `/contrib/spack-stack`                               | EPIC            |
+|                     | Ursa                  | GCC, oneAPI        | `/contrib/spack-stack`                               | EPIC            |
 |                    | Acorn                  | Intel Classic, oneAPI | `/lfs/h1/emc/nceplibs/noscrub/spack-stack/`       | NOAA EMC        |
 | **Cloud platforms** |
 | NOAA                | Parallel Works AWS    | GCC, oneAPI        | `/contrib/spack-stack-rocky9/`                       | EPIC            |
