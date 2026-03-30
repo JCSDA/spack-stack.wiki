@@ -413,6 +413,16 @@ module load stack-intel-oneapi-mpi/2021.17
 
 The instructions below load the unified environment.
 
+GCC
+```
+module purge
+
+module use /contrib/spack-stack/spack-stack-2.1.0/envs/ue-gcc-12.4.0/modules/Core
+
+module load stack-gcc/12.4.0
+module load stack-openmpi/4.1.6
+```
+
 Intel oneAPI / oneAPI MPI
 ```
 module purge
