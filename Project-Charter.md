@@ -38,6 +38,10 @@ Spack-stack uses forks of the authoritative spack and spack-packages repositorie
 
 Regular updates of our spack and spack-packages submodules are necessary to keep the code in sync and simplify the process of sending updates in our fork to upstream.
 
+#### Code reviews
+
+In general, pull requests must be reviewed by at least two of the spack-stack code managers. Certain changes, for example site configuration updates, require approval from the code managers of the respective organization, identified as GitHub `CODEOWNERS` (currently being rolled out). Code managers as well as pull request creators are asked to provide their reviews and subsequent responses to reviews and updates within 5 days each time.
+
 #### Installing on HPC Systems
 
 Each stakeholder will designate developers to install spack-stack on their respective tier-1 platforms and to support users from their organizations.
