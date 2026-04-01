@@ -543,8 +543,8 @@ The use of the Cylc environment is described [here](Configuration-Files-And-Temp
 |  fckit                           |  0.14.1         |
 |  fiat                            |  1.6.1          |
 |  flex                            |  2.6.4          |
-|  fms                             |  2025.03        |
-|  fms                             |  2025.03        |
+|  fms geos-constants              |  2025.03        |
+|  fms gfs-constants               |  2025.03        |
 |  g2                              |  3.5.1          |
 |  g2tmpl                          |  1.17.0         |
 |  gfsio                           |  1.4.2          |
