@@ -499,6 +499,19 @@ module load stack-openmpi/4.1.6
 
 spack-stack-2.1.0 is not yet supported on this platform.
 
+#### NOAA Acorn
+```console
+# Intel 19.1.3.304:
+module use /lfs/h1/emc/nceplibs/noscrub/spack-stack/spack-stack-2.1.0/envs/ue-intel-19.1.3.304/modules/Core
+module load stack-intel-oneapi-compilers-classic/19.1.3.304
+module load stack-cray-mpich/8.1.9
+
+# oneAPI 2024.2.1:
+module use /lfs/h1/emc/nceplibs/noscrub/spack-stack/spack-stack-2.1.0/envs/ue-intel-19.1.3.304/modules/Core
+module load stack-intel-oneapi-compilers/2024.2.1
+module load stack-cray-mpich/8.1.29
+```
+
 ### Post-release updates
 
 None yet.
