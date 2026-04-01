@@ -561,7 +561,6 @@ The use of the Cylc environment is described [here](Configuration-Files-And-Temp
 |  intel-oneapi-mkl                |  2025.0         |
 |  ip                              |  5.4.0          |
 |  jasper                          |  4.2.4          |
-|  png                             |  1.6.37         |
 |  jedi-cmake                      |  1.4.0          |
 |  landsfcutil                     |  2.4.2          |
 |  libpng                          |  1.6.37         |
