@@ -379,6 +379,8 @@ The instructions below load the unified environment.
 
 Intel oneAPI
 ```
+module purge
+
 module use /apps/contrib/spack-stack/modulefiles
 module use /apps/contrib/spack-stack/spack-stack-2.1.0/envs/ue-oneapi-2025.3.1/modules/Core
 
@@ -402,6 +404,8 @@ module load stack-openmpi/4.1.4
 
 Intel oneAPI
 ```
+module purge
+
 module use /apps/contrib/spack-stack/modulefiles
 module use /apps/contrib/spack-stack/spack-stack-2.1.0/envs/ue-oneapi-2025.3.1/modules/Core
 
