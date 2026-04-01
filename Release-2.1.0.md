@@ -559,7 +559,7 @@ The use of the Cylc environment is described [here](Configuration-Files-And-Temp
 |  jasper                          |  4.2.4          |
 |  jedi-cmake                      |  1.4.0          |
 |  landsfcutil                     |  2.4.2          |
-|  libpng                          |  1.6.37.        |
+|  libpng                          |  1.6.37         |
 |  libyaml                         |  0.2.5          |
 |  mapl                            |  2.53.0         |
 |  mapl                            |  2.53.4         |
