@@ -457,7 +457,7 @@ module purge
 export MODULES_AUTO_HANDLING=1
 module use /pw/apps/modules/intel/2025.3.0
 
-module use /contrib/spack-stack-rocky9/spack-stack-2.1/envs/ue-oneapi-2025.3.0/modules/Core
+module use /contrib/spack-stack-rocky9/spack-stack-2.1.0/envs/ue-oneapi-2025.3.0/modules/Core
 module load stack-intel-oneapi-compilers/2025.3.0
 module load stack-intel-oneapi-mpi/2021.17
 ```
@@ -466,7 +466,7 @@ GCC
 ```
 module purge
 
-module use /contrib/spack-stack-rocky9/spack-stack-2.1/envs/ue-gcc-12.4.0/modules/Core
+module use /contrib/spack-stack-rocky9/spack-stack-2.1.0/envs/ue-gcc-12.4.0/modules/Core
 module load stack-gcc/12.4.0
 module load stack-openmpi/4.1.6
 ```
@@ -481,7 +481,7 @@ module purge
 export MODULES_AUTO_HANDLING=1
 module use /pw/apps/modules/intel/2025.3.0
 
-module use /contrib/spack-stack-rocky9/spack-stack-2.1/envs/ue-oneapi-2025.3.0/modules/Core
+module use /contrib/spack-stack-rocky9/spack-stack-2.1.0/envs/ue-oneapi-2025.3.0/modules/Core
 module load stack-intel-oneapi-compilers/2025.3.0
 module load stack-intel-oneapi-mpi/2021.17
 ```
@@ -490,7 +490,7 @@ GCC
 ```
 module purge
 
-module use /contrib/spack-stack-rocky9/spack-stack-2.1/envs/ue-gcc-12.4.0/modules/Core
+module use /contrib/spack-stack-rocky9/spack-stack-2.1.0/envs/ue-gcc-12.4.0/modules/Core
 module load stack-gcc/12.4.0
 module load stack-openmpi/4.1.6
 ```
