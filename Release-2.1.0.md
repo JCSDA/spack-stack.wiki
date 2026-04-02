@@ -12,8 +12,6 @@ This page provides end user documentation for spack-stack-2.1.0 of 2026/02/27. T
 
 Fully supported sites for this release are listed in the order of deployment. The spack-stack-2.1.0 release is deployed in subdirectory `spack-stack-2.1.0` under the top-level spack-stack directory in the table on each of the systems.
 
-**TABLE NEEDS REVIEW**
-
 | Organization        | System                | Compilers          | Location of top-level spack-stack directory          | Maintainers     |
 | ------------------- | --------------------- | ------------------ | ---------------------------------------------------- | --------------- |
 | **HPC systems**     |
@@ -670,3 +668,7 @@ _Versions taken from blueback:/p/work1/projects/NEPTUNE/spack-stack/spack-stack-
 ### Known issues
 
 Issues specific to this release of spack-stack are summarized below. Please also consult the [Known Issues](Known-Issues) in the developer and advanced user docs.
+
+#### py-netcdf4 not working on some systems / with some compiler-mpi combinations
+
+`py-netcdf4` is built with parallel features enabled (`+mpi`) in spack-stack-2.1.0. This can lead to errors when importing the module in Python, depending on the system and compiler/mpi combination. It may also require running the Python code with `srun` or another parallel launcher. See https://github.com/JCSDA/spack-stack/issues/1971 for more information.
