@@ -152,3 +152,41 @@ Do not add the *upstream environment’s* module directory directly to ``$MODULE
 **Note.** The `--modify-pkg` option for the `spack stack create env` command should be used by spack-stack maintainers when a package recipe needs to be modified between-release deployments (i.e., chained environments within an official release). This option creates a separate custom Spack repository under `$SPACK_ENV/envrepo/`, updates the environment’s repo configuration automatically, and prevents accidental modifications to the upstream installation.
 
 Additional guidance and cautions on chaining Spack environments can be found in the [Spack documentation](https://spack.readthedocs.io/en/latest/chain.html?highlight=chaining%20spack%20installations). In particular, avoid deleting module files or dependencies from the upstream environment.
+
+#### Example 2: Creating a chained environment with `py-netcdf4 +mpi`
+
+The following instructions create a chained environment that leverages most packages from an usptream unified environment.
+
+1. Clone the same version of spack-stack that was used to create the upstream unified environment.
+
+2. Then run the following commands, modify site, compiler, and upstream location as applicable.
+  ```
+  spack stack create env \
+    --name=ue-oneapi-2025.3.0-py-netcdf4-parallel \
+    --site=bounty \
+    --template=unified-dev \
+    --compiler=oneapi-2025.3.0 \
+    --upstream=/home/dom/work/spack-stack/spst-pynetcdf4/envs/ue-oneapi-2025.3.0/install
+
+  spack env activate -p envs/py-netcdf4-mpi-oneapi-2025.3.0
+
+  spack config add packages:py-netcdf4:require:+mpi
+
+  spack concretize --force --fresh 2>&1 | tee log.concretize.ue-oneapi-2025.3.0-py-netcdf4-parallel
+  grep -e py-netcdf4 log.concretize.ue-oneapi-2025.3.0-py-netcdf4-parallel # check for +mpi instead of ~mpi
+  ./util/show_duplicate_packages.py -i fms -i py-cython -i crtm -i esmf -i mapl # there should be no other duplicates
+
+  spack install --verbose --no-check-signature
+
+  spack module tcl refresh --yes --upstream-modules
+  spack stack setup-meta-modules
+  ```
+
+3. To use this environment, simply replace the `MODULEPATH` to the upstream environment with the new module path. For example:
+  ```
+  module purge
+  module use /home/dom/work/spack-stack/spst-pynetcdf4/envs/ue-oneapi-2025.3.0-py-netcdf4-parallel/modules/Core
+  module load stack-intel-oneapi-compilers/2025.3.0
+  module load stack-intel-oneapi-mpi/2021.17
+  module load ufs-pyenv/1.0.0
+  ```
