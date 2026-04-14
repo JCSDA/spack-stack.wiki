@@ -379,9 +379,6 @@ module load stack-cray-mpich/8.1.29
 
 # oneAPI 2024.2.1, without metamodules (flat module directory):
 module use /lfs/h1/emc/nceplibs/noscrub/spack-stack/spack-stack-2.0.0/envs/ue-oneapi-2024.2.1/modules_flat/Core
-
-# Add-on environment: GSI dependencies with gsi-ncdiag@1.1.3:
-To use this environment, use the above steps but replacing "ue" with "gsi-ncdiag-1.1.3" in the environment name in the `module use` command argument, e.g., `module use /lfs/h1/emc/nceplibs/noscrub/spack-stack/spack-stack-2.0.0/envs/gsi-ncdiag-1.1.3-oneapi-2024.2.1/modules/Core`.
 ```
 
 ### Post-release updates
@@ -390,7 +387,8 @@ None yet.
 
 ### Special environments
 
-Instructions for special environments are provided here.
+#### Add-on environment GSI dependencies with gsi-ncdiag@1.1.3:
+This environment is currently available on **Acorn**. To use this environment, use the above steps but replacing "ue" with "gsi-ncdiag-1.1.3" in the environment name in the `module use` command argument, e.g., `module use /lfs/h1/emc/nceplibs/noscrub/spack-stack/spack-stack-2.0.0/envs/gsi-ncdiag-1.1.3-oneapi-2024.2.1/modules/Core`.
 
 #### Cylc environment
 
