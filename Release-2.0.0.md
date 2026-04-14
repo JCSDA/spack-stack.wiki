@@ -25,6 +25,7 @@ Fully supported sites for this release are listed in the order of deployment. Th
 |                     | Gaea-C6               | GCC, oneAPI         | `/ncrc/proj/epic/spack-stack/c6`                     | EPIC            |
 |                     | Hercules              | GCC                | `/apps/contrib/spack-stack`                          | EPIC            |
 |                     | Ursa                  | oneAPI             | `/contrib/spack-stack`                               | EPIC            |
+|                     | Acorn                  | Intel Classic, oneAPI | `/lfs/h1/emc/nceplibs/noscrub/spack-stack/`       | NOAA EMC        |
 | **Cloud platforms** |
 | U.S. Navy (HPCMP)   | HPCMP Parallel Works  | GCC, oneAPI        | `/project/spack-stack/`                              | NRL             |
 
@@ -360,6 +361,25 @@ module load stack-intel-oneapi-mpi/2021.17
 ```
 
 The Cylc environment `ce-gcc-13.4.0` is available on this platform. See [below](Release-2.0.0#special-environments) for using it.
+
+#### NOAA Acorn
+```console
+# Intel 19.1.3.304:
+module use /lfs/h1/emc/nceplibs/noscrub/spack-stack/spack-stack-2.0.0/envs/ue-intel-19.1.3.304/modules/Core
+module load stack-intel-oneapi-compilers-classic/19.1.3.304
+module load stack-cray-mpich/8.1.9
+
+# Intel 19.1.3.304, without metamodules (flat module directory):
+module use /lfs/h1/emc/nceplibs/noscrub/spack-stack/spack-stack-2.0.0/envs/ue-intel-19.1.3.304/modules_flat/Core
+
+# oneAPI 2024.2.1:
+module use /lfs/h1/emc/nceplibs/noscrub/spack-stack/spack-stack-2.0.0/envs/ue-oneapi-2024.2.1/modules/Core
+module load stack-intel-oneapi-compilers/2024.2.1
+module load stack-cray-mpich/8.1.29
+
+# oneAPI 2024.2.1, without metamodules (flat module directory):
+module use /lfs/h1/emc/nceplibs/noscrub/spack-stack/spack-stack-2.0.0/envs/ue-oneapi-2024.2.1/modules_flat/Core
+```
 
 ### Post-release updates
 
