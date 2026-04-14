@@ -387,12 +387,14 @@ None yet.
 
 ### Special environments
 
-#### Add-on environment: GSI dependencies with gsi-ncdiag@1.1.3:
-This environment is currently available on **Acorn**. To use this environment, use the above steps but replacing "ue" with "gsi-ncdiag-1.1.3" in the environment name in the `module use` command argument, e.g., `module use /lfs/h1/emc/nceplibs/noscrub/spack-stack/spack-stack-2.0.0/envs/gsi-ncdiag-1.1.3-oneapi-2024.2.1/modules/Core`.
+Instructions for special environments are provided here.
 
 #### Cylc environment
 
 The use of the Cylc environment is described [here](Configuration-Files-And-Templates#cylc-environment).
+
+#### Add-on environment: GSI dependencies with gsi-ncdiag@1.1.3:
+This environment is currently available on **Acorn**. To use this environment, use the above steps but replacing "ue" with "gsi-ncdiag-1.1.3" in the environment name in the `module use` command argument, e.g., `module use /lfs/h1/emc/nceplibs/noscrub/spack-stack/spack-stack-2.0.0/envs/gsi-ncdiag-1.1.3-oneapi-2024.2.1/modules/Core`.
 
 ### Versions
 
