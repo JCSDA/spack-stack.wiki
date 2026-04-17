@@ -11,6 +11,6 @@ The following compilers are currently supported for the `develop` version of spa
 
 \* We have noted problems on some - not all - platforms with `intel@2021.5.0` in spack-stack-1.7.0. These issues went away when using a different version of the compiler (anything between 2021.3.0 and 2021.11.0). It is therefore recommended to avoid using ``intel@2021.5.0`` unless it is the only option.
 
-\*\* Experimental, NEPTUNE standalone environment only).
+\*\* Experimental, NEPTUNE standalone environment only.
 
 \*\*\* Support for Nvidia compilers is experimental and limited to a subset of packages. Please refer to the tier2 site config [here](https://github.com/climbfuji/spack-stack/wiki/Configurable-Sites#azure-ubuntu-2404-with-nvidia-compilers).
