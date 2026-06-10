@@ -675,3 +675,11 @@ Issues specific to this release of spack-stack are summarized below. Please also
 #### py-netcdf4 not working on some systems / with some compiler-mpi combinations
 
 `py-netcdf4` is built with parallel features enabled (`+mpi`) in spack-stack-2.1.0. This can lead to errors when importing the module in Python, depending on the system and compiler/mpi combination. It may also require running the Python code with `srun` or another parallel launcher. See https://github.com/JCSDA/spack-stack/issues/1971 for more information.
+
+#### GSI segfaults when built against gsi-ncdiag@1.1.2
+
+[GSI](https://github.com/NOAA-EMC/GSI) segfaults when built against `gsi-ncdiag/1.1.2` and `ifx@2025.3.1`. This is fixed in `gsi-ncdiag/1.1.3`. See https://github.com/JCSDA/spack-stack/issues/1931 for more information.
+
+#### netcdf-c fails to build plugins when build_system = cmake
+
+`netcdf-c` can be configured with either `autotools` or `cmake` as its build system. When `cmake` is chosen, as is set by default for spack-stack-2.1.0, appropriate compression plugins were not built. This was fixed in the canonical [canonical spack packages recipe](https://github.com/spack/spack-packages/pull/2887). See https://github.com/JCSDA/spack-stack/issues/1997 for more information.
