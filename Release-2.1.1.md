@@ -43,7 +43,7 @@ module use /opt/cray/pe/modulefiles
 module load crayenv/25.03
 
 module use /glade/work/epicufsrt/contrib/spack-stack/derecho/installs/oneapi-2025.3.1/modulefiles
-module use /glade/work/epicufsrt/contrib/spack-stack/derecho/spack-stack-2.1.0/envs/ue-oneapi-2025.3.1/modules/Core
+module use /glade/work/epicufsrt/contrib/spack-stack/derecho/spack-stack-2.1.1/envs/ue-oneapi-2025.3.1/modules/Core
 module load stack-intel-oneapi-compilers/2025.3.1
 module load stack-cray-mpich/8.1.32
 module unload cray-libsci
@@ -69,7 +69,7 @@ GCC
 ```
 module purge
 
-module use /ncrc/proj/epic/spack-stack/c6/spack-stack-2.1.0/envs/ue-gcc-13.3.1/modules/Core
+module use /ncrc/proj/epic/spack-stack/c6/spack-stack-2.1.1/envs/ue-gcc-13.3.1/modules/Core
 
 module load stack-gcc/13.3.1
 module load stack-cray-mpich/8.1.32
@@ -79,7 +79,7 @@ Intel oneAPI
 ```
 module purge
 
-module use /ncrc/proj/epic/spack-stack/c6/spack-stack-2.1.0/envs/ue-oneapi-2025.2.1/modules/Core
+module use /ncrc/proj/epic/spack-stack/c6/spack-stack-2.1.1/envs/ue-oneapi-2025.2.1/modules/Core
 
 module load stack-intel-oneapi-compilers/2025.2.1
 module load stack-cray-mpich/8.1.32
@@ -94,7 +94,7 @@ Intel oneAPI
 module purge
 
 module use /apps/contrib/spack-stack/modulefiles
-module use /apps/contrib/spack-stack/spack-stack-2.1.0/envs/ue-oneapi-2025.3.1/modules/Core
+module use /apps/contrib/spack-stack/spack-stack-2.1.1/envs/ue-oneapi-2025.3.1/modules/Core
 
 module load stack-intel-oneapi-compilers/2025.3.1
 module load stack-intel-oneapi-mpi/2021.17
@@ -108,7 +108,7 @@ GCC
 ```
 module purge
 
-module use /apps/contrib/spack-stack/spack-stack-2.1.0/envs/ue-gcc-12.2.0/modules/Core
+module use /apps/contrib/spack-stack/spack-stack-2.1.1/envs/ue-gcc-12.2.0/modules/Core
 
 module load stack-gcc/12.2.0
 module load stack-openmpi/4.1.4
@@ -119,7 +119,7 @@ Intel oneAPI
 module purge
 
 module use /apps/contrib/spack-stack/modulefiles
-module use /apps/contrib/spack-stack/spack-stack-2.1.0/envs/ue-oneapi-2025.3.1/modules/Core
+module use /apps/contrib/spack-stack/spack-stack-2.1.1/envs/ue-oneapi-2025.3.1/modules/Core
 
 module load stack-intel-oneapi-compilers/2025.3.1
 module load stack-intel-oneapi-mpi/2021.17
@@ -133,7 +133,7 @@ GCC
 ```
 module purge
 
-module use /contrib/spack-stack/spack-stack-2.1.0/envs/ue-gcc-12.4.0/modules/Core
+module use /contrib/spack-stack/spack-stack-2.1.1/envs/ue-gcc-12.4.0/modules/Core
 
 module load stack-gcc/12.4.0
 module load stack-openmpi/4.1.6
@@ -143,7 +143,7 @@ Intel oneAPI / oneAPI MPI
 ```
 module purge
 
-module use /contrib/spack-stack/spack-stack-2.1.0/envs/ue-oneapi-2025.3.1/modules/Core
+module use /contrib/spack-stack/spack-stack-2.1.1/envs/ue-oneapi-2025.3.1/modules/Core
 
 module load stack-intel-oneapi-compilers/2025.3.1
 module load stack-intel-oneapi-mpi/2021.17
@@ -153,7 +153,7 @@ Intel oneAPI / HPC-X MPI
 ```
 module purge
 
-module use /contrib/spack-stack/spack-stack-2.1.0/envs/ue-oneapi-2025.3.1-hpcx/modules/Core
+module use /contrib/spack-stack/spack-stack-2.1.1/envs/ue-oneapi-2025.3.1-hpcx/modules/Core
 
 module load stack-intel-oneapi-compilers/2025.3.1
 module load stack-hpcx-mpi/2.18.1
