@@ -1,10 +1,10 @@
-# WORK IN PROGRESS
+## Preamble
 
-## This page has not been updated yet. Release 2.1.1 is not yet available. Please come back later.
+**spack-stack release 2.1.1 is a limited bug fix release that is only available on a subset of platforms.**
 
 ## Overview
 
-This page provides end user documentation for spack-stack-2.1.1 of 2026/06/**??**. The purpose of this document is mainly to provide information on using spack-stack environments on fully supported tier 1 platforms; certain additional information is included (e.g. known issues) that likely differs between releases of spack-stack. For all other information not covered here, refer to the [Developer and advanced user docs](Developer-Corner).
+This page provides end user documentation for spack-stack-2.1.1 of 2026/07/15. The purpose of this document is mainly to provide information on using spack-stack environments on fully supported tier 1 platforms; certain additional information is included (e.g. known issues) that likely differs between releases of spack-stack. For all other information not covered here, refer to the [Developer and advanced user docs](Developer-Corner).
 
 * [Preconfigured (tier-1) sites](Release-2.1.1#preconfigured-sites)
 * [Post-release updates](Release-2.1.1#post-release-updates)
@@ -24,11 +24,10 @@ Fully supported sites for this release are listed in the order of deployment. Th
 |                     | Hercules              | GCC, oneAPI        | `/apps/contrib/spack-stack`                          | EPIC            |
 |                     | Orion                 | oneAPI             | `/apps/contrib/spack-stack`                          | EPIC            |
 |                     | Ursa                  | GCC, oneAPI        | `/contrib/spack-stack`                               | EPIC            |
-|                    | Acorn                  | Intel Classic, oneAPI | `/lfs/h1/emc/nceplibs/noscrub/spack-stack/`       | NOAA EMC        |
+|                     | Acorn                 | Intel Classic, oneAPI | `/lfs/h1/emc/nceplibs/noscrub/spack-stack/`       | NOAA EMC        |
 | **Cloud platforms** |
 | NOAA                | Parallel Works AWS    | GCC, oneAPI        | `/contrib/spack-stack-rocky9/`                       | EPIC            |
 | NOAA                | Parallel Works Azure  | GCC, oneAPI        | `/contrib/spack-stack-rocky9/`                       | EPIC            |
-| NOAA                | Parallel Works Gcloud | GCC, oneAPI        | not yet supported                                    | EPIC            |
 
 The following subsections describe the necessary commands to use spack-stack-2.1.1 environments on the respective platforms.
 
@@ -55,7 +54,7 @@ module --force purge
 module use /opt/cray/pe/modulefiles
 module load crayenv/25.03
 
-module use /glade/work/epicufsrt/contrib/spack-stack/derecho/spack-stack-2.1.0/envs/ue-gcc-13.3.1/modules/Core
+module use /glade/work/epicufsrt/contrib/spack-stack/derecho/spack-stack-2.1.1/envs/ue-gcc-13.3.1/modules/Core
 module load stack-gcc/13.3.1
 module load stack-cray-mpich/8.1.32
 module unload cray-libsci
@@ -161,7 +160,7 @@ module load stack-hpcx-mpi/2.18.1
 
 #### NOAA AWS ParallelWorks 
 
-The instructions below are for loading the spack-stack unified environment and building software using Rocky9 ParallelWorks cluster, which was the Marketplace default at the moment of release of spack-stack-2.1.0. A filesystem storage _nagapenonecaepiccontrib_ needs to be attached and mounted on /contrib. 
+The instructions below are for loading the spack-stack unified environment and building software using Rocky9 ParallelWorks cluster, which was the Marketplace default at the moment of release of spack-stack-2.1.1. A filesystem storage _nagapenonecaepiccontrib_ needs to be attached and mounted on /contrib. 
 
 Intel oneAPI (`ifx`)/ oneAPI MPI
 ```
@@ -169,7 +168,7 @@ module purge
 export MODULES_AUTO_HANDLING=1
 module use /pw/apps/modules/intel/2025.3.0
 
-module use /contrib/spack-stack-rocky9/spack-stack-2.1.0/envs/ue-oneapi-2025.3.0/modules/Core
+module use /contrib/spack-stack-rocky9/spack-stack-2.1.1/envs/ue-oneapi-2025.3.0/modules/Core
 module load stack-intel-oneapi-compilers/2025.3.0
 module load stack-intel-oneapi-mpi/2021.17
 ```
@@ -178,14 +177,14 @@ GCC
 ```
 module purge
 
-module use /contrib/spack-stack-rocky9/spack-stack-2.1.0/envs/ue-gcc-12.4.0/modules/Core
+module use /contrib/spack-stack-rocky9/spack-stack-2.1.1/envs/ue-gcc-12.4.0/modules/Core
 module load stack-gcc/12.4.0
 module load stack-openmpi/4.1.6
 ```
 
 #### NOAA Azure ParallelWorks 
 
-The instructions below are for loading the spack-stack unified environment and building software using Rocky9 ParallelWorks cluster, which was the Marketplace default at the moment of release of spack-stack-2.1.0. A filesystem storage _nfsazclusternoaav2use1_ needs to be attached and mounted on /contrib. 
+The instructions below are for loading the spack-stack unified environment and building software using Rocky9 ParallelWorks cluster, which was the Marketplace default at the moment of release of spack-stack-2.1.1. A filesystem storage _nfsazclusternoaav2use1_ needs to be attached and mounted on /contrib. 
 
 Intel oneAPI (`ifx`)/ oneAPI MPI
 ```
@@ -193,7 +192,7 @@ module purge
 export MODULES_AUTO_HANDLING=1
 module use /pw/apps/modules/intel/2025.3.0
 
-module use /contrib/spack-stack-rocky9/spack-stack-2.1.0/envs/ue-oneapi-2025.3.0/modules/Core
+module use /contrib/spack-stack-rocky9/spack-stack-2.1.1/envs/ue-oneapi-2025.3.0/modules/Core
 module load stack-intel-oneapi-compilers/2025.3.0
 module load stack-intel-oneapi-mpi/2021.17
 ```
@@ -202,7 +201,7 @@ GCC
 ```
 module purge
 
-module use /contrib/spack-stack-rocky9/spack-stack-2.1.0/envs/ue-gcc-12.4.0/modules/Core
+module use /contrib/spack-stack-rocky9/spack-stack-2.1.1/envs/ue-gcc-12.4.0/modules/Core
 module load stack-gcc/12.4.0
 module load stack-openmpi/4.1.6
 ```
@@ -217,15 +216,13 @@ Not applicable for this release.
 
 ### Versions
 
-**TO UPDATE**
-
 |  Package name                    |  Version        |
 |  ---                             |  ---            |
 |  awscli-v2                       |  2.24.24        |
 |  bacio                           |  2.6.0          |
 |  bison                           |  3.8.2          |
 |  boost                           |  1.84.0         |
-|  bufr                            |  12.1.0         |
+|  bufr                            |  12.3.0         |
 |  bufr-query                      |  0.0.5          |
 |  cdo                             |  2.5.2          |
 |  cloc                            |  2.00           |
@@ -259,7 +256,7 @@ Not applicable for this release.
 |  git                             |  2.35.3         |
 |  git-lfs                         |  3.3.0          |
 |  grib-util                       |  1.4.0          |
-|  gsi-ncdiag                      |  1.1.2          |
+|  gsi-ncdiag                      |  1.1.3          |
 |  gsibec                          |  1.4.2          |
 |  gsl-lite                        |  0.41.0         |
 |  hdf                             |  4.2.15         |
@@ -351,8 +348,6 @@ Not applicable for this release.
 |  wgrib2                          |  3.8.0          |
 |  wrf-io                          |  1.3.0          |
 |  zlib                            |  1.2.13         |
-
-_Versions taken from blueback:/p/work1/projects/NEPTUNE/spack-stack/spack-stack-2.1.0/envs/ue-oneapi-2025.0.4_
 
 ### Known issues
 
