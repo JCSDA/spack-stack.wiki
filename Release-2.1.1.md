@@ -168,10 +168,10 @@ module load stack-cray-mpich/8.1.9
 # Intel 19.1.3.304, without metamodules (flat module directory):
 module use /lfs/h1/emc/nceplibs/noscrub/spack-stack/spack-stack-2.1.1/envs/ue-intel-19.1.3.304/modules_flat/Core
 
-# oneAPI 2024.2.1:
-module use /lfs/h1/emc/nceplibs/noscrub/spack-stack/spack-stack-2.1.1/envs/ue-oneapi-2024.2.1/modules/Core
-module load stack-intel-oneapi-compilers/2024.2.1
-module load stack-cray-mpich/8.1.29
+## oneAPI 2024.2.1: #NOT WORKING currently due to system-wide module changes
+#module use /lfs/h1/emc/nceplibs/noscrub/spack-stack/spack-stack-2.1.1/envs/ue-oneapi-2024.2.1/modules/Core
+#module load stack-intel-oneapi-compilers/2024.2.1
+#module load stack-cray-mpich/8.1.29
 
 # oneAPI 2024.2.1, without metamodules (flat module directory):
 module use /lfs/h1/emc/nceplibs/noscrub/spack-stack/spack-stack-2.1.1/envs/ue-oneapi-2024.2.1/modules_flat/Core
