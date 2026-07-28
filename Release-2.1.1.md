@@ -158,6 +158,25 @@ module load stack-intel-oneapi-compilers/2025.3.1
 module load stack-hpcx-mpi/2.18.1
 ```
 
+#### NOAA Acorn
+```console
+# Intel 19.1.3.304:
+module use /lfs/h1/emc/nceplibs/noscrub/spack-stack/spack-stack-2.1.1/envs/ue-intel-19.1.3.304/modules/Core
+module load stack-intel-oneapi-compilers-classic/19.1.3.304
+module load stack-cray-mpich/8.1.9
+
+# Intel 19.1.3.304, without metamodules (flat module directory):
+module use /lfs/h1/emc/nceplibs/noscrub/spack-stack/spack-stack-2.1.1/envs/ue-intel-19.1.3.304/modules_flat/Core
+
+# oneAPI 2024.2.1:
+module use /lfs/h1/emc/nceplibs/noscrub/spack-stack/spack-stack-2.1.1/envs/ue-oneapi-2024.2.1/modules/Core
+module load stack-intel-oneapi-compilers/2024.2.1
+module load stack-cray-mpich/8.1.29
+
+# oneAPI 2024.2.1, without metamodules (flat module directory):
+module use /lfs/h1/emc/nceplibs/noscrub/spack-stack/spack-stack-2.1.1/envs/ue-oneapi-2024.2.1/modules_flat/Core
+```
+
 #### NOAA AWS ParallelWorks 
 
 The instructions below are for loading the spack-stack unified environment and building software using Rocky9 ParallelWorks cluster, which was the Marketplace default at the moment of release of spack-stack-2.1.1. A filesystem storage _nagapenonecaepiccontrib_ needs to be attached and mounted on /contrib. 
