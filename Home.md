@@ -28,8 +28,6 @@ End users who wish to build software with existing spack-stack installatons on f
 
 * [Home](Home)
 * [Project Charter](Project-Charter)
-* [Overview: Using spack environments, adding Python packages](Introduction-for-using-Spack-environments)
-* [Developers and advanced user docs](Developer-Corner)
 * [End user docs release 2.1.1](Release-2.1.1)
 * [End user docs release 2.1.0](Release-2.1.0)
 * [End user docs release 2.0.0](Release-2.0.0)
@@ -40,3 +38,5 @@ End users who wish to build software with existing spack-stack installatons on f
 * [Directory of Preconfigured Sites](https://github.com/JCSDA/spack-stack/wiki/Preconfigured-Sites#overview)
 * [New Site Configs](https://github.com/JCSDA/spack-stack/wiki/New-Site-Configs)
 * [Known Issues](https://github.com/JCSDA/spack-stack/wiki/Known-Issues)
+* [Overview: Using spack environments, adding Python packages](Introduction-for-using-Spack-environments)
+* [Developers and advanced user docs](Developer-Corner)
