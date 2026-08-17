@@ -34,3 +34,9 @@ End users who wish to build software with existing spack-stack installatons on f
 * [End user docs release 2.1.0](Release-2.1.0)
 * [End user docs release 2.0.0](Release-2.0.0)
 * [End user docs release 1.9.3 and earlier](spack-stack-v1)
+
+## Frequently Referenced Topics
+
+* [Directory of Preconfigured Sites](https://github.com/JCSDA/spack-stack/wiki/Preconfigured-Sites#overview)
+* [New Site Configs](https://github.com/JCSDA/spack-stack/wiki/New-Site-Configs)
+* [Known Issues](https://github.com/JCSDA/spack-stack/wiki/Known-Issues)
