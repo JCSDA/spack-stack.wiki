@@ -24,6 +24,7 @@ This page provides general information on the supported platforms, such as the l
 | NOAA (RDHPCS)       | RDHPCS Parallel Works | GCC, oneAPI       | `/contrib/spack-stack-rocky9/`                        | EPIC / JCSDA    |
 | U.S. Navy (HPCMP)   | HPCMP Parallel Works  | GCC, oneAPI        | `/project/spack-stack/`                              | NRL             |
 | Cloud               | AWS Ubuntu EC2        | GCC, oneAPI        | `/opt/spack-stack/`                                  | JCSDA           |
+
 Many of these sites rely on manually installed external packages (see respective site configurations). In cases where such a package is not available from the OS or from a module provided by the system administrators, the spack-stack maintainers for the platform may have installed the package manually, following a procedure similar to the [generic instructions provided elsewhere in this documentation](New-Site-Configs#manual-installation-of-prerequisites). Check for a file named `README.md` in the site config directory for additional information.
 
 ### MSU Orion
