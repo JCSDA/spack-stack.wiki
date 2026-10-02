@@ -11,7 +11,7 @@ Spack-stack supports installations on a range of R&D and operational platforms. 
 [Spack](https://spack.io/) is a community-supported, multi-platform package manager developed by Lawrence Livermore National Laboratory (LLNL). Spack is provided as a submodule to spack-stack so that a stable version can be referenced. For more information about spack, see the [LLNL project page](https://computing.llnl.gov/projects/spack-hpc-package-manager) and the [spack documentation](https://spack.readthedocs.io/en/latest/).
 
 Spack-stack is a collaborative effort between:
-* [NOAA Environmental Modeling Center (EMC)](https://www.emc.ncep.noaa.gov)
+* [NOAA Office of Modeling and Development (formerly EMC)](https://www.emc.ncep.noaa.gov)
 * [UCAR Joint Center for Satellite Data Assimilation (JCSDA)](https://www.jcsda.org)
 * [Earth Prediction Innovation Center (EPIC)](https://epic.noaa.gov)
 * [U.S. Naval Research Laboratory (NRL)](https://www.nrl.navy.mil)
