@@ -2,7 +2,7 @@
 
 ### Stakeholders
 
-- The NOAA Environmental Modeling Center (EMC)
+- The NOAA Office of Modeling and Development (OMD; formerly EMC)
 - The UCAR Joint Center for Satellite Data Assimilation (JCSDA)
 - The Earth Prediction Innovation Center (EPIC)
 - The U.S. Naval Research Laboratory (NRL)
@@ -15,7 +15,7 @@ Each stakeholder will designate a small number of developers to assist in spack-
 
 Organization | Code Manager(s)
 -------------|----------------
-NOAA EMC     | Alex Richert, Hang Lei
+NOAA OMD     | Alex Richert, Hang Lei, Alyson Stahl
 JCSDA        | Ashley Griffin, Evan Parker
 EPIC         | Rick Grubin, Ratko Vasic
 NRL          | Dom Heinzeller
