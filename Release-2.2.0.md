@@ -19,7 +19,7 @@ Fully supported sites for this release are listed in the order of deployment. Th
 | Organization        | System                | Compilers          | Location of top-level spack-stack directory          | Maintainers     | updated for 2.2.0 |
 | ------------------- | --------------------- | ------------------ | ---------------------------------------------------- | --------------- | ----------------- |
 | **HPC systems**     |
-| NASA                | Discover SCU17        | GCC, oneAPI        | `/gpfsm/dswdev/jcsda/spack-stack/scu17`              | JCSDA           |                   |
+| NASA                | Discover              | GCC, oneAPI        | `/discover/nobackup/projects/gmao/SIteam/spack-stack` | NASA GMAO       |                   |
 |                     | NAS                   | GCC, oneAPI        | `/nobackup/gmao_SIteam/spack-stack`                  | NASA GMAO       |                   |
 | U.S. Navy (NRL)     | Atlantis              | GCC, oneAPI, LLVM  | `/gpfs/neptune/spack-stack`                          | NRL             |                   |
 | U.S. Navy (HPCMP)   | Blueback              | GCC, oneAPI        | `/p/app/projects/NEPTUNE/spack-stack`                | NRL             |                   |
@@ -39,32 +39,41 @@ Fully supported sites for this release are listed in the order of deployment. Th
 
 The following subsections describe the necessary commands to use spack-stack-2.2.0 environments on the respective platforms.
 
-#### NASA Discover SCU17
-
-**NEEDS REVIEW**
+#### NASA Discover
 
 The following is required for using spack to build and run software with any of the compilers below. 
 
 GCC
 ```
 module purge
-module use /discover/swdev/gmao_SIteam/modulefiles-SLES15
-module use /discover/swdev/jcsda/spack-stack/scu17/modulefiles
 
-module use /gpfsm/dswdev/jcsda/spack-stack/scu17/spack-stack-2.2.0/envs/ue-gcc-13.4.0/modules/Core
-module load stack-gcc/13.4.0
-module load stack-openmpi/4.1.6
+module use /discover/swdev/gmao_SIteam/modulefiles-SLES15
+module use /discover/nobackup/projects/gmao/SIteam/spack-stack/spack-stack-2.2.0/envs/ue-gcc-15.2.0/modules/Core
+
+module load stack-gcc/15.2.0
+module load stack-openmpi/5.0.10
 ```
 
-Intel oneAPI
+Intel oneAPI 2024.2 (`ifort`)
 ```
 module purge
-module use /discover/swdev/gmao_SIteam/modulefiles-SLES15
-module use /discover/swdev/jcsda/spack-stack/scu17/modulefiles
 
-module use /gpfsm/dswdev/jcsda/spack-stack/scu17/spack-stack-2.2.0/envs/ue-oneapi-2024.2.0/modules/Core
+module use /discover/swdev/gmao_SIteam/modulefiles-SLES15
+module use /discover/nobackup/projects/gmao/SIteam/spack-stack/spack-stack-2.2.0/envs/ue-oneapi-2024.2.0/modules/Core
+
 module load stack-intel-oneapi-compilers/2024.2.0
 module load stack-intel-oneapi-mpi/2021.13
+```
+
+Intel oneAPI 2025.3 (`ifx`)
+```
+module purge
+
+module use /discover/swdev/gmao_SIteam/modulefiles-SLES15
+module use /discover/nobackup/projects/gmao/SIteam/spack-stack/spack-stack-2.2.0/envs/ue-oneapi-2025.3.0/modules/Core
+
+module load stack-intel-oneapi-compilers/2025.3.0
+module load stack-intel-oneapi-mpi/2021.17
 ```
 
 #### NASA NAS - TOSS4
@@ -78,21 +87,21 @@ GCC
 module purge
 
 module use /nobackup/gmao_SIteam/modulefiles
-module use /nobackup/gmao_SIteam/spack-stack/spack-stack-2.2.0/envs/ue-gcc-13.4.0/modules/Core
+module use /nobackup/gmao_SIteam/spack-stack/spack-stack-2.2.0/envs/toss4/ue-gcc-15.2.0/modules/Core
 
-module load stack-gcc/13.4.0
+module load stack-gcc/15.2.0
 module load stack-openmpi/4.1.8
 ```
 
-Intel oneAPI (`ifort`)
+Intel oneAPI 2024.2 (`ifort`)
 ```
 module purge
 
 module use /nobackup/gmao_SIteam/modulefiles
-module use /nobackup/gmao_SIteam/spack-stack/spack-stack-2.2.0/envs/ue-oneapi-2024.2.0/modules/Core
+module use /nobackup/gmao_SIteam/spack-stack/spack-stack-2.2.0/envs/toss4/ue-oneapi-2024.2.0/modules/Core
 
 module load stack-intel-oneapi-compilers/2024.2.0
-module load stack-mpt/2.30
+module load stack-intel-oneapi-mpi/2021.13
 ```
 
 Intel oneAPI (`ifx`)
@@ -100,7 +109,7 @@ Intel oneAPI (`ifx`)
 module purge
 
 module use /nobackup/gmao_SIteam/modulefiles
-module use /nobackup/gmao_SIteam/spack-stack/spack-stack-2.2.0/envs/ue-oneapi-2025.3.0/modules/Core
+module use /nobackup/gmao_SIteam/spack-stack/spack-stack-2.2.0/envs/toss4/ue-oneapi-2025.3.0/modules/Core
 
 module load stack-intel-oneapi-compilers/2025.3.0
 module load stack-intel-oneapi-mpi/2021.17
@@ -117,10 +126,14 @@ GCC
 module purge
 
 module use /nobackup/gmao_SIteam/modulefiles-TOSS5
-module use /nobackup/gmao_SIteam/spack-stack/spack-stack-2.2.0-TOSS5/envs/ue-gcc-14.2.1/modules/Core
+module use /nobackup/gmao_SIteam/spack-stack/spack-stack-2.2.0/envs/toss5/ue-gcc-15.3.0/modules/Core
 
 module load PrgEnv-gnu/8.6.0
-module load stack-gcc/14.2.1
+module load cray-mpich/8.1.33
+module load mpi/mpich-gfortran
+module switch gcc-native/14.2 comp-gcc/15.3.0
+
+module load stack-gcc/15.3.0
 module load stack-cray-mpich/8.1.33
 ```
 
@@ -129,11 +142,15 @@ Intel oneAPI (`ifort`)
 module purge
 
 module use /nobackup/gmao_SIteam/modulefiles-TOSS5
-module use /nobackupp28/gmao_SIteam/spack-stack/spack-stack-2.2.0-TOSS5/envs/ue-oneapi-2024.2.0/modules/Core
+module use /nobackup/gmao_SIteam/spack-stack/spack-stack-2.2.0/envs/toss5/ue-oneapi-2024.2.0/modules/Core
 
-module load comp-gcc/12.5.0
+module load comp-gcc/12.5.0-rebuild
 module load PrgEnv-intel/8.6.0
+module load comp-intel/2024.2.0
 module load cray-mpich/8.1.33
+module load mpi/mpich-ifort
+module switch intel/latest intel/2024.2.0
+
 module load stack-intel-oneapi-compilers/2024.2.0
 module load stack-cray-mpich/8.1.33
 ```
@@ -143,11 +160,15 @@ Intel oneAPI (`ifx`)
 module purge
 
 module use /nobackup/gmao_SIteam/modulefiles-TOSS5
-module use /nobackupp28/gmao_SIteam/spack-stack/spack-stack-2.2.0-TOSS5/envs/ue-oneapi-2025.3.0/modules/Core
+module use /nobackup/gmao_SIteam/spack-stack/spack-stack-2.2.0/envs/toss5/ue-oneapi-2025.3.0/modules/Core
 
-module load comp-gcc/12.5.0
+module load comp-gcc/12.5.0-rebuild
 module load PrgEnv-intel/8.6.0
+module load comp-intel/2025.3.0
 module load cray-mpich/8.1.33
+module load mpi/mpich-ifx
+module switch intel/latest intel/2025.3.0
+
 module load stack-intel-oneapi-compilers/2025.3.0
 module load stack-cray-mpich/8.1.33
 ```
