@@ -128,11 +128,6 @@ module purge
 module use /nobackup/gmao_SIteam/modulefiles-TOSS5
 module use /nobackup/gmao_SIteam/spack-stack/spack-stack-2.2.0/envs/toss5/ue-gcc-15.3.0/modules/Core
 
-module load PrgEnv-gnu/8.6.0
-module load cray-mpich/8.1.33
-module load mpi/mpich-gfortran
-module switch gcc-native/14.2 comp-gcc/15.3.0
-
 module load stack-gcc/15.3.0
 module load stack-cray-mpich/8.1.33
 ```
@@ -144,13 +139,6 @@ module purge
 module use /nobackup/gmao_SIteam/modulefiles-TOSS5
 module use /nobackup/gmao_SIteam/spack-stack/spack-stack-2.2.0/envs/toss5/ue-oneapi-2024.2.0/modules/Core
 
-module load comp-gcc/12.5.0-rebuild
-module load PrgEnv-intel/8.6.0
-module load comp-intel/2024.2.0
-module load cray-mpich/8.1.33
-module load mpi/mpich-ifort
-module switch intel/latest intel/2024.2.0
-
 module load stack-intel-oneapi-compilers/2024.2.0
 module load stack-cray-mpich/8.1.33
 ```
@@ -161,13 +149,6 @@ module purge
 
 module use /nobackup/gmao_SIteam/modulefiles-TOSS5
 module use /nobackup/gmao_SIteam/spack-stack/spack-stack-2.2.0/envs/toss5/ue-oneapi-2025.3.0/modules/Core
-
-module load comp-gcc/12.5.0-rebuild
-module load PrgEnv-intel/8.6.0
-module load comp-intel/2025.3.0
-module load cray-mpich/8.1.33
-module load mpi/mpich-ifx
-module switch intel/latest intel/2025.3.0
 
 module load stack-intel-oneapi-compilers/2025.3.0
 module load stack-cray-mpich/8.1.33
