@@ -26,8 +26,10 @@ Fully supported sites for this release are listed in the order of deployment. Th
 |                     | Narwhal               | GCC, oneAPI        | `/p/app/projects/NEPTUNE/spack-stack`                | NRL             |                   |
 |                     | Nautilus              | GCC, oneAPI        | `/p/app/projects/NEPTUNE/spack-stack`                | NRL             |                   |
 | NCAR                | Derecho               | GCC, oneAPI        | `/glade/work/epicufsrt/contrib/spack-stack/derecho`  | NCAR MMM        |                   |
-| NOAA                | Gaea-C6               | GCC, oneAPI        | `/ncrc/proj/epic/spack-stack/c6`                     | EPIC            |                   |
-|                     | Hercules              | GCC, oneAPI        | `/apps/contrib/spack-stack`                          | EPIC            |                   |
+| NOAA                | Gaea-C6               | oneAPI             | `/ncrc/proj/epic/spack-stack/c6`                     | EPIC            |                   |
+|                     | Gaea-C7               | oneAPI             | `/ncrc/proj/epic/spack-stack/c7`                     | EPIC            |                   |
+|                     | Hercules              | GCC, oneAPI        | `/apps/contrib/spack-stack`                          | EPIC            |                   
+|
 |                     | Orion                 | oneAPI             | `/apps/contrib/spack-stack`                          | EPIC            |                   |
 |                     | Ursa                  | GCC, oneAPI        | `/contrib/spack-stack`                               | EPIC            |                   |
 |                     | Acorn                 | Intel Classic, oneAPI | `/lfs/h1/emc/nceplibs/noscrub/spack-stack/`       | NOAA EMC        |                   |
@@ -375,16 +377,6 @@ module unload cray-libsci
 
 The instructions below load the unified environment.
 
-GCC
-```
-module purge
-
-module use /ncrc/proj/epic/spack-stack/c6/spack-stack-2.2.0/envs/ue-gcc-13.3.1/modules/Core
-
-module load stack-gcc/13.3.1
-module load stack-cray-mpich/8.1.32
-```
-
 Intel oneAPI
 ```
 module purge
@@ -393,6 +385,20 @@ module use /ncrc/proj/epic/spack-stack/c6/spack-stack-2.2.0/envs/ue-oneapi-2025.
 
 module load stack-intel-oneapi-compilers/2025.2.1
 module load stack-cray-mpich/8.1.32
+```
+
+#### NOAA EPIC Gaea-C7
+
+The instructions below load the unified environment.
+
+Intel oneAPI
+```
+module purge
+
+module use /ncrc/proj/epic/spack-stack/c7/spack-stack-2.2.0/envs/ue-oneapi-2025.3.1/modules/Core
+
+module load stack-intel-oneapi-compilers/2025.3.1
+module load stack-cray-mpich/9.2.0
 ```
 
 #### NOAA EPIC Orion
