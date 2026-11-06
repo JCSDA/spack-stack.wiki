@@ -19,25 +19,24 @@ Fully supported sites for this release are listed in the order of deployment. Th
 | Organization        | System                | Compilers          | Location of top-level spack-stack directory          | Maintainers     | updated for 2.2.0 |
 | ------------------- | --------------------- | ------------------ | ---------------------------------------------------- | --------------- | ----------------- |
 | **HPC systems**     |
-| NASA                | Discover              | GCC, oneAPI        | `/discover/nobackup/projects/gmao/SIteam/spack-stack` | NASA GMAO       |                   |
-|                     | NAS                   | GCC, oneAPI        | `/nobackup/gmao_SIteam/spack-stack`                  | NASA GMAO       |                   |
-| U.S. Navy (NRL)     | Atlantis              | GCC, oneAPI, LLVM  | `/gpfs/neptune/spack-stack`                          | NRL             |                   |
-| U.S. Navy (HPCMP)   | Blueback              | GCC, oneAPI        | `/p/app/projects/NEPTUNE/spack-stack`                | NRL             |                   |
-|                     | Narwhal               | GCC, oneAPI        | `/p/app/projects/NEPTUNE/spack-stack`                | NRL             |                   |
-|                     | Nautilus              | GCC, oneAPI        | `/p/app/projects/NEPTUNE/spack-stack`                | NRL             |                   |
-| NCAR                | Derecho               | GCC, oneAPI        | `/glade/work/epicufsrt/contrib/spack-stack/derecho`  | NCAR MMM        |                   |
-| NOAA                | Gaea-C6               | oneAPI             | `/ncrc/proj/epic/spack-stack/c6`                     | EPIC            |                   |
-|                     | Gaea-C7               | oneAPI             | `/ncrc/proj/epic/spack-stack/c7`                     | EPIC            |                   |
+| NASA                | Discover              | GCC, oneAPI        | `/discover/nobackup/projects/gmao/SIteam/spack-stack` | NASA GMAO      |                   
+|                     | NAS                   | GCC, oneAPI        | `/nobackup/gmao_SIteam/spack-stack`                  | NASA GMAO       |                   
+| U.S. Navy (NRL)     | Atlantis              | GCC, oneAPI, LLVM  | `/gpfs/neptune/spack-stack`                          | NRL             |                   
+| U.S. Navy (HPCMP)   | Blueback              | GCC, oneAPI        | `/p/app/projects/NEPTUNE/spack-stack`                | NRL             |                   
+|                     | Narwhal               | GCC, oneAPI        | `/p/app/projects/NEPTUNE/spack-stack`                | NRL             |                   
+|                     | Nautilus              | GCC, oneAPI        | `/p/app/projects/NEPTUNE/spack-stack`                | NRL             |                   
+| NCAR                | Derecho               | GCC, oneAPI        | `/glade/work/epicufsrt/contrib/spack-stack/derecho`  | NCAR MMM        |                   
+| NOAA                | Gaea-C6               | oneAPI             | `/ncrc/proj/epic/spack-stack/c6`                     | EPIC            |                   
+|                     | Gaea-C7               | oneAPI             | `/ncrc/proj/epic/spack-stack/c7`                     | EPIC            |                   
 |                     | Hercules              | GCC, oneAPI        | `/apps/contrib/spack-stack`                          | EPIC            |                   
-|
-|                     | Orion                 | oneAPI             | `/apps/contrib/spack-stack`                          | EPIC            |                   |
-|                     | Ursa                  | GCC, oneAPI        | `/contrib/spack-stack`                               | EPIC            |                   |
-|                     | Acorn                 | Intel Classic, oneAPI | `/lfs/h1/emc/nceplibs/noscrub/spack-stack/`       | NOAA EMC        |                   |
+|                     | Orion                 | oneAPI             | `/apps/contrib/spack-stack`                          | EPIC            |                   
+|                     | Ursa                  | GCC, oneAPI        | `/contrib/spack-stack`                               | EPIC            |                   
+|                     | Acorn                 | Intel Classic, oneAPI | `/lfs/h1/emc/nceplibs/noscrub/spack-stack/`       | NOAA EMC        |                   
 | **Cloud platforms** |
-| NOAA                | Parallel Works AWS    | GCC, oneAPI        | `/contrib/spack-stack-rocky9/`                       | EPIC            |                   |
-| NOAA                | Parallel Works Azure  | GCC, oneAPI        | `/contrib/spack-stack-rocky9/`                       | EPIC            |                   |
-| NOAA                | Parallel Works Gcloud | GCC, oneAPI        | not yet supported                                    | EPIC            |                   |
-| U.S. Navy (HPCMP)   | HPCMP Parallel Works  |                    | not yet supported                                    | NRL             |                   |
+| NOAA                | Parallel Works AWS    | GCC, oneAPI        | `/contrib/spack-stack-rocky9/`                       | EPIC            |                   
+| NOAA                | Parallel Works Azure  | GCC, oneAPI        | `/contrib/spack-stack-rocky9/`                       | EPIC            |                   
+| NOAA                | Parallel Works Gcloud | GCC, oneAPI        | not yet supported                                    | EPIC            |                   
+| U.S. Navy (HPCMP)   | HPCMP Parallel Works  |                    | not yet supported                                    | NRL             |                   
 
 The following subsections describe the necessary commands to use spack-stack-2.2.0 environments on the respective platforms.
 
@@ -158,8 +157,6 @@ module load stack-cray-mpich/8.1.33
 
 #### U.S. Navy (NRL Atlantis)
 
-**NEEDS REVIEW**
-
 The instructions below load the NEPTUNE/JEDI environment instead of the unified environment. For all compilers except LLVM, the unified environment can be loaded with the same instructions by replacing `ne-<compiler>-<version>` with `ue-<compiler>-<version>`.
 
 GCC
@@ -168,11 +165,11 @@ module purge
 module load slurm
 
 module use /gpfs/neptune/spack-stack/gcc-13.4.0/modulefiles
-module use /gpfs/neptune/spack-stack/openmpi-4.1.8/gcc-13.4.0/modulefiles
+module use /gpfs/neptune/spack-stack/openmpi-5.0.11/gcc-13.4.0/modulefiles
 module use /gpfs/neptune/spack-stack/spack-stack-2.2.0/envs/ne-gcc-13.4.0/modules/Core
 
 module load stack-gcc/13.4.0
-module load stack-openmpi/4.1.8
+module load stack-openmpi/5.0.11
 ```
 
 Intel oneAPI
@@ -181,11 +178,11 @@ module purge
 module load slurm
 module load gcc/11.2.0
 
-module use /gpfs/neptune/spack-stack/oneapi-2025.3.0/modulefiles
-module use /gpfs/neptune/spack-stack/spack-stack-2.2.0/envs/ne-oneapi-2025.3.0/modules/Core
+module use /gpfs/neptune/spack-stack/oneapi-2026.0.0/modulefiles
+module use /gpfs/neptune/spack-stack/spack-stack-2.2.0/envs/ne-oneapi-2026.0.0/modules/Core
 
-module load stack-intel-oneapi-compilers/2025.3.0
-module load stack-intel-oneapi-mpi/2021.17
+module load stack-intel-oneapi-compilers/2026.0.0
+module load stack-intel-oneapi-mpi/2021.18
 ```
 
 LLVM
@@ -193,69 +190,62 @@ LLVM
 module purge
 module load slurm
 
-module use /gpfs/neptune/spack-stack/llvm-21.1.0/modulefiles
-module use /gpfs/neptune/spack-stack/openmpi-4.1.8/llvm-21.1.0/modulefiles
-module use /gpfs/neptune/spack-stack/spack-stack-2.2.0/envs/ne-clang-21.1.0/modules/Core
+module use /gpfs/neptune/spack-stack/llvm-23.1.2/modulefiles
+module use /gpfs/neptune/spack-stack/openmpi-5.0.11/llvm-23.1.2/modulefiles
+module use /gpfs/neptune/spack-stack/spack-stack-2.2.0/envs/ne-clang-23.1.2/modules/Core
 
-module load stack-llvm/21.1.0
-module load stack-openmpi/4.1.8
+module load stack-llvm/23.1.2
+module load stack-openmpi/5.0.11
 ```
 
 The Cylc environment `ce-gcc-13.4.0` is available on this platform. See [below](Release-2.2.0#special-environments) for using it.
 
 #### U.S. Navy HPCMP Blueback
 
-**NEEDS REVIEW**
-
 The instructions below load the NEPTUNE/JEDI environment instead of the unified environment. For all compilers, the unified environment can be loaded with the same instructions by replacing `ne-<compiler>-<version>` with `ue-<compiler>-<version>`.
 
 GCC
 ```
 module unload PrgEnv-cray
-module load PrgEnv-gnu/8.6.0
+module load PrgEnv-gnu/8.7.0
 module unload gcc-native
-module load gcc-native/13.2
+module load gcc-native/14.2
 module unload craype-network-ofi
 module load craype-network-ofi
 module unload cray-mpich
 module load cray-mpich/8.1.32
-module load libfabric/1.22.0
 module unload cray-libsci
 module unload cray-pals
 module unload cray-libpals
 
-module use /p/app/projects/NEPTUNE/spack-stack/spack-stack-2.2.0/envs/ne-gcc-13.3.0/modules/Core
-
-module load stack-gcc/13.3.0
+module use /p/app/projects/NEPTUNE/spack-stack/spack-stack-2.2.0/envs/ne-gcc-14.3.0/modules/Core
+module load stack-gcc/14.3.0
 module load stack-cray-mpich/8.1.32
 ```
 
 Intel oneAPI
 ```
+module use /p/app/projects/NEPTUNE/spack-stack/oneapi-2026.0.0/modulefiles
 module unload PrgEnv-cray
-module load PrgEnv-intel/8.6.0
+module load PrgEnv-intel/8.7.0
 module unload intel
-module load intel-oneapi/2025.0
+module load intel-oneapi/2026.0.0
 module unload craype-network-ofi
 module load craype-network-ofi
 module unload cray-mpich
 module load cray-mpich/8.1.32
-module load libfabric/1.22.0
 module unload cray-libsci
 module unload cray-pals
 module unload cray-libpals
 
-module use /p/app/projects/NEPTUNE/spack-stack/spack-stack-2.2.0/envs/ne-oneapi-2025.0.4/modules/Core
-
-module load stack-intel-oneapi-compilers/2025.0.4
+module use /p/app/projects/NEPTUNE/spack-stack/spack-stack-2.2.0/envs/ne-oneapi-2026.0.0/modules/Core
+module load stack-intel-oneapi-compilers/2026.0.0
 module load stack-cray-mpich/8.1.32
 ```
 
-The Cylc environment `ce-gcc-13.3.0` is available on this platform. See [below](Release-2.2.0#special-environments) for using it.
+The Cylc environment `ce-gcc-14.3.0` is available on this platform. See [below](Release-2.2.0#special-environments) for using it.
 
 #### U.S. Navy HPCMP Narwhal
-
-**NEEDS REVIEW**
 
 The instructions below load the NEPTUNE/JEDI environment instead of the unified environment. For all compilers, the unified environment can be loaded with the same instructions by replacing `ne-<compiler>-<version>` with `ue-<compiler>-<version>`.
 
@@ -275,17 +265,17 @@ module unload cray-pals
 module unload cray-libpals
 
 module use /p/app/projects/NEPTUNE/spack-stack/spack-stack-2.2.0/envs/ne-gcc-13.3.0/modules/Core
-
 module load stack-gcc/13.3.0
 module load stack-cray-mpich/8.1.30
 ```
 
 Intel oneAPI
 ```
+module use /p/app/projects/NEPTUNE/spack-stack/oneapi-2026.1.0/modulefiles
 module unload PrgEnv-cray
 module load PrgEnv-intel/8.5.0
 module unload intel
-module load intel-oneapi/2024.2
+module load intel-oneapi/2026.1.0
 module unload craype-network-ofi
 module load craype-network-ucx
 module unload cray-mpich
@@ -295,17 +285,14 @@ module unload cray-libsci
 module unload cray-pals
 module unload cray-libpals
 
-module use /p/app/projects/NEPTUNE/spack-stack/spack-stack-2.2.0/envs/ne-oneapi-2024.2.0/modules/Core
-
-module load stack-intel-oneapi-compilers/2024.2.0
+module use /p/app/projects/NEPTUNE/spack-stack/spack-stack-2.2.0/envs/ne-oneapi-2026.1.0/modules/Core
+module load stack-intel-oneapi-compilers/2026.1.0
 module load stack-cray-mpich/8.1.30
 ```
 
-The Cylc environment `ce-gcc-12.2.0` is available on this platform. See [below](Release-2.2.0#special-environments) for using it.
+The Cylc environment `ce-gcc-13.3.0` is available on this platform. See [below](Release-2.2.0#special-environments) for using it.
 
 #### U.S. Navy HPCMP Nautilus
-
-**NEEDS REVIEW**
 
 The instructions below load the NEPTUNE/JEDI environment instead of the unified environment. For all compilers, the unified environment can be loaded with the same instructions by replacing `ne-<compiler>-<version>` with `ue-<compiler>-<version>`.
 
@@ -318,24 +305,22 @@ module unload amd/aocc/4.0.0
 module load slurm
 
 module use /p/app/projects/NEPTUNE/spack-stack/spack-stack-2.2.0/envs/ne-gcc-13.3.1/modules/Core
-
 module load stack-gcc/13.3.1
 module load stack-openmpi/5.0.8
 ```
 
 Intel oneAPI
 ```
+module use /p/app/projects/NEPTUNE/spack-stack/oneapi-2026.1.0/modulefiles
 module unload penguin/openmpi/4.1.6/aocc-4.0.0
 module unload penguin/mpi-vars/aocc
 module unload amd/aocl/aocc/4.0
 module unload amd/aocc/4.0.0
 module load slurm
 
-module use /p/app/projects/NEPTUNE/spack-stack/oneapi-2025.3.0/modulefiles
-module use /p/app/projects/NEPTUNE/spack-stack/spack-stack-2.2.0/envs/ne-oneapi-2025.3.0/modules/Core
-
-module load stack-intel-oneapi-compilers/2025.3.0
-module load stack-intel-oneapi-mpi/2021.17
+module use /p/app/projects/NEPTUNE/spack-stack/spack-stack-2.2.0/envs/ne-oneapi-2026.1.0/modules/Core
+module load stack-intel-oneapi-compilers/2026.1.0
+module load stack-intel-oneapi-mpi/2021.18
 ```
 
 The Cylc environment `ce-gcc-13.3.1` is available on this platform. See [below](Release-2.2.0#special-environments) for using it.
