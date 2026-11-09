@@ -99,6 +99,30 @@ module load stack-intel-oneapi-compilers/2025.3.1
 module load stack-cray-mpich/9.2.0
 ```
 
+**NOTE**: Since modulefiles stack-intel-oneapi-compilers/2025.3.1.lua and stack-cray-mpich/9.2.0.lua were removing MODULEPATH values while loading system installed oneapi/2025.3.1 and cray-mpich/9.2.0 we needed to make changes to modulefiles:
+
+```console
+/ncrc/proj/epic/spack-stack/c7/spack-stack-2.1.1/envs/ue-oneapi-2025.3.1/modules/Core/stack-intel-oneapi-compilers/2025.3.1.lua :
+-- load("oneapi/2025.3.1")
+-- prereq("oneapi/2025.3.1")
+if not isloaded("oneapi/2025.3.1") then
+    load("oneapi/2025.3.1")
+end
+```
+```console
+/ncrc/proj/epic/spack-stack/c7/spack-stack-2.1.1/envs/ue-oneapi-2025.3.1/modules/intel-oneapi-compilers/2025.3.1/stack-cray-mpich/9.2.0.lua :
+--load("cray-mpich/9.2.0")
+--prereq("cray-mpich/9.2.0")
+--load("libfabric/2.5.1")
+--prereq("libfabric/2.5.1")
+if not isloaded("cray-mpich/9.2.0") then
+    load("cray-mpich/9.2.0")
+end
+if not isloaded("libfabric/2.5.1") then
+    load("libfabric/2.5.1")
+end
+```
+
 #### NOAA EPIC Orion
 
 The instructions below load the unified environment.
