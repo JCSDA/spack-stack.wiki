@@ -91,7 +91,8 @@ The instructions below load the unified environment.
 
 Intel oneAPI
 ```
-module purge
+module reset
+module swap oneapi/2026.0.0 oneapi/2025.3.1
 
 module use /ncrc/proj/epic/spack-stack/c7/spack-stack-2.1.1/envs/ue-oneapi-2025.3.1/modules/Core
 
