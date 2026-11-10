@@ -19,8 +19,8 @@ Fully supported sites for this release are listed in the order of deployment. Th
 | Organization        | System                | Compilers          | Location of top-level spack-stack directory          | Maintainers     | updated for 2.2.0 |
 | ------------------- | --------------------- | ------------------ | ---------------------------------------------------- | --------------- | ----------------- |
 | **HPC systems**     |
-| NASA                | Discover              | GCC, oneAPI        | `/discover/nobackup/projects/gmao/SIteam/spack-stack` | NASA GMAO      |                   
-|                     | NAS                   | GCC, oneAPI        | `/nobackup/gmao_SIteam/spack-stack`                  | NASA GMAO       |                   
+| NASA                | Discover              | GCC, oneAPI        | `/discover/nobackup/projects/gmao/SIteam/spack-stack` | NASA GMAO      | x                 
+|                     | NAS                   | GCC, oneAPI        | `/nobackup/gmao_SIteam/spack-stack`                  | NASA GMAO       | x                 
 | U.S. Navy (NRL)     | Atlantis              | GCC, oneAPI, LLVM  | `/gpfs/neptune/spack-stack`                          | NRL             | x                 
 | U.S. Navy (HPCMP)   | Blueback              | GCC, oneAPI        | `/p/app/projects/NEPTUNE/spack-stack`                | NRL             | x                 
 |                     | Narwhal               | GCC, oneAPI        | `/p/app/projects/NEPTUNE/spack-stack`                | NRL             | x                 
@@ -79,8 +79,6 @@ module load stack-intel-oneapi-mpi/2021.17
 
 #### NASA NAS - TOSS4
 
-**NEEDS REVIEW**
-
 The instructions below are for the [NASA NAS facility](https://www.nas.nasa.gov/hecc/index.html) for use on the Electra and Aitken machines. NOTE: These modules will *NOT* work on the new TOSS5-based Athena platform (aka the AMD Turin nodes) due to the different operating system and compiler environment.
 
 GCC
@@ -117,8 +115,6 @@ module load stack-intel-oneapi-mpi/2021.17
 ```
 
 #### NASA NAS - TOSS5
-
-**NEEDS REVIEW**
 
 The instructions below are for the [NASA NAS facility](https://www.nas.nasa.gov/hecc/index.html) for use on the Athena machines. NOTE: These modules will *NOT* work on the TOSS4-based platforms due to the different operating system and compiler environment.
 
