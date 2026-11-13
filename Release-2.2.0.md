@@ -25,7 +25,7 @@ Fully supported sites for this release are listed in the order of deployment. Th
 | U.S. Navy (HPCMP)   | Blueback              | GCC, oneAPI        | `/p/app/projects/NEPTUNE/spack-stack`                | NRL             | x                 
 |                     | Narwhal               | GCC, oneAPI        | `/p/app/projects/NEPTUNE/spack-stack`                | NRL             | x                 
 |                     | Nautilus              | GCC, oneAPI        | `/p/app/projects/NEPTUNE/spack-stack`                | NRL             | x                 
-| NCAR                | Derecho               | GCC, oneAPI        | `/glade/work/epicufsrt/contrib/spack-stack/derecho`  | NCAR MMM        |                   
+| NCAR                | [Derecho](#ncar-mmm-derecho)| GCC, oneAPI        | `/glade/work/spk_stk_adm/contrib/spack-stack/derecho`  | NCAR MMM | x       |                   
 | NOAA                | Gaea-C6               | oneAPI             | `/ncrc/proj/epic/spack-stack/c6`                     | EPIC            |                   
 |                     | Gaea-C7               | oneAPI             | `/ncrc/proj/epic/spack-stack/c7`                     | EPIC            |                   
 |                     | Hercules              | GCC, oneAPI        | `/apps/contrib/spack-stack`                          | EPIC            |                   
@@ -322,8 +322,6 @@ module load stack-intel-oneapi-mpi/2021.18
 The Cylc environment `ce-gcc-13.3.1` is available on this platform. See [below](Release-2.2.0#special-environments) for using it.
 
 #### NCAR MMM Derecho
-
-**NEEDS REVIEW**
 
 The instructions below load the unified environment.
 
