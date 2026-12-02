@@ -376,15 +376,13 @@ module load stack-cray-mpich/9.2.0
 
 #### NOAA EPIC Orion
 
-**NEEDS REVIEW**
-
 The instructions below load the unified environment.
 
 Intel oneAPI
 ```
 module purge
 
-module use /apps/contrib/spack-stack/modulefiles
+module load spack-managed-x86-64_v3/v1.0
 module use /apps/contrib/spack-stack/spack-stack-2.2.0/envs/ue-oneapi-2025.3.1/modules/Core
 
 module load stack-intel-oneapi-compilers/2025.3.1
@@ -392,8 +390,6 @@ module load stack-intel-oneapi-mpi/2021.17
 ```
 
 #### NOAA EPIC Hercules
-
-**NEEDS REVIEW**
 
 The instructions below load the unified environment.
 
@@ -407,11 +403,12 @@ module load stack-gcc/12.2.0
 module load stack-openmpi/4.1.4
 ```
 
-Intel oneAPI
+Intel oneAPI 
+** TO BE UPDATED **
 ```
 module purge
 
-module use /apps/contrib/spack-stack/modulefiles
+module load spack-managed-x86-64_v3/v1.0
 module use /apps/contrib/spack-stack/spack-stack-2.2.0/envs/ue-oneapi-2025.3.1/modules/Core
 
 module load stack-intel-oneapi-compilers/2025.3.1
