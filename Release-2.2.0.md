@@ -397,14 +397,15 @@ GCC
 ```
 module purge
 
-module use /apps/contrib/spack-stack/spack-stack-2.2.0/envs/ue-gcc-12.2.0/modules/Core
+module load spack-managed-x86-64_v3/v1.0
+module use /apps/contrib/spack-stack/spack-stack-2.2.0/envs/ue-gcc-14.2.0/modules/Core
 
-module load stack-gcc/12.2.0
-module load stack-openmpi/4.1.4
+module load stack-gcc/14.2.0
+module load stack-openmpi/4.1.6
+
 ```
 
 Intel oneAPI 
-** TO BE UPDATED **
 ```
 module purge
 
