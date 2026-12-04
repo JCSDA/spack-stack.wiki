@@ -131,4 +131,4 @@ spack install [--verbose] --no-check-signature 2>&1 | tee log.install
 ```
 Note the `--no-check-signature` to install unsigned packages, and the `--force --fresh` for the concretization step. The latter ensures that the concretization of the final Spack environment is identical to the one that was used to populate the binary cache. 
 
-Users wishing to adopt Spack binary caches and integrate them in their workflows are encouraged to inspect the [GitHub actions workflows](https://github.com/JCSDA/spack-stack/blob/develop/.github/workflows) as well as the [NRL batch install script](https://github.com/JCSDA/spack-stack/blob/develop/util/nrl/batch_install.sh) in the spack-stack repository.
+Users wishing to adopt Spack binary caches and integrate them in their workflows are encouraged to inspect the [GitHub actions workflows](https://github.com/JCSDA/spack-stack/blob/develop/.github/workflows) in the spack-stack repository.
