@@ -46,15 +46,16 @@ Templates are used by the spack-stack extension to create environments or contai
 
 Each of the available templates corresponds to a specific environment in the following table. Environment names (directories) take the format `<prefix>-<compiler-name>-<compiler-version>`, for example `ue-oneapi-2025.3.0`.
 
-| Template           | Description                                                  | Prefix |
-| ------------------ | ------------------------------------------------------------ | ------ |
-| `unified-dev`      | Unified environment for all organizations/applications       | `ue`   |
-| `skylab-dev`       | JEDI/Skylab environment for JEDI, models, EWOK               | `se`   |
-| `neptune-dev`      | NEPTUNE-JEDI standalone environment                          | `ne`   |
-| `neptune-dev-llvm` | NEPTUNE-JEDI standalone environment for LLVM native compiler | `ne`   |
-| `neptune-ops`      | NEPTUNE-JEDI standalone environment for operations           | `ne`   |
-| `cylc-dev `        | Environment for running cylc (separate from other envs) \*   | `ce`   |
-| `gsi-addon-dev`    | GSI addon (chained) environment on top of unified env.       | `gsi`  |
+| Template            | Description                                                  | Prefix |
+| ------------------- | ------------------------------------------------------------ | ------ |
+| `unified-dev`       | Unified environment for all organizations/applications       | `ue`   |
+| `skylab-dev`        | JEDI/Skylab environment for JEDI, models, EWOK               | `se`   |
+| `neptune-dev`       | NEPTUNE-JEDI standalone environment                          | `ne`   |
+| `neptune-dev-llvm`  | NEPTUNE-JEDI standalone environment for LLVM native compiler | `ne`   |
+| `neptune-dev-nvhpc` | NEPTUNE-JEDI standalone environment for NVHPC compiler       | `ne`   |
+| `neptune-ops`       | NEPTUNE-JEDI standalone environment for operations           | `ne`   |
+| `cylc-dev `         | Environment for running cylc (separate from other envs) \*   | `ce`   |
+| `gsi-addon-dev`     | GSI addon (chained) environment on top of unified env.       | `gsi`  |
 
 \* The cylc environment is a special environment that is used differently. See the next section for more information.
 
