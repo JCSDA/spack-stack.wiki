@@ -25,13 +25,6 @@ or
 util/ldd_check.py $SPACK_ENV --ignore '^libfoo.+'
 ```
 
-### libirc checker (Linux only)
-
-The `util/check_libirc.sh` utility should be run for new installations with Intel oneAPI (`icx`, `icpx`, `ifort` or `ifx`). In an active environment after a successful `spack install`, execute the following command to check if any of the shared libraries or executables is linked to `libirc.so`. See https://github.com/JCSDA/spack-stack/issues/1436 for some background context and why we need to avoid `libirc.so`. If `libirc.so` is linked to a shared library or executable in a spack-stack environment, please create an issue in the spack-stack GitHub repository (https://github.com/JCSDA/spack-stack/issues). For downstream applications, see [here](https://github.com/JCSDA/spack-stack/wiki/Intel-oneAPI-compilers-and-libirc.so).
-```
-cd ${SPACK_ENV} && ../../util/check_libirc.sh
-```
-
 ### Parallel install
 
 The `util/parallel_install.sh` utility runs parallel installations by launching multiple `spack install` instances as background processes. It can be run as an executable or sourced; the latter option will cause the launched jobs to be associated with the current shell environment. It takes the number of `spack install` instances to launch and the number of threads per instance as arguments, in that order, and accepts optional arguments which are applied to each `spack install` instance. For instance, `util/parallel_install.sh 4 8 --fail-fast` will run four instances of `spack install -j8 --fail-fast &`. Output files are automatically saved under the current Spack environment directory, `$SPACK_ENV`.
@@ -45,7 +38,3 @@ The utilities `fetch_cargo_deps.py`, `install_rust.sh`, and `fetch_go_deps.py` a
 ### Acorn utilities
 
 The `util/acorn/` directory provides scripting for spack-stack builds through PBS Pro on Acorn. To use them, copy them into the directory of the Spack environment you wish to build, set the number of nodes to use (make sure `#PBS -l select=X` and `mpiexec -n X` use the same value for `X`), and run `qsub build.pbs`. Note that the temporary directory specification uses a soft link where the referent location depends on the node (this is to avoid compiling directly on LFS, which frequently fails when working with small files as when cloning git repositories). For parallel installations on Acorn, 2-6 is a reasonable range for the number of nodes (MPI proc analogs), and 6-8 is a reasonable number for the number of threads (note that for `#PBS -l ncpus=Y` in build.pbs, `Y` should match the `-j` argument for `spack install` in `spackinstall.sh`).
-
-### NRL batch install
-
-The `util/nrl/batch_install.sh` script is used to run complete spack-stack workflows for creating and maintaining mirrors, building environments, populating binary caches, and deploying environments for developpment and operational use on a number of NRL systems.
