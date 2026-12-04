@@ -4,9 +4,9 @@ The following compilers are currently supported for the `develop` version of spa
 | --------------------------------------- | --------------------------------- | ------------------------------------------ |
 | Intel classic (icc, icpc, ifort)        | 2021.3.0 to 2021.10.0 \*          | `intel` / `intel-oneapi-compilers-classic` |
 | Intel mixed (icx, icpx, ifort)          | 2024.1.2 to 2024.2.1              | `oneapi` / `intel-oneapi-compilers`        |
-| Intel LLVM (icx, icpx, ifx)             | 2025.0.0 to 2026.0.0              | `oneapi` / `intel-oneapi-compilers`        |
+| Intel LLVM (icx, icpx, ifx)             | 2025.0.0 to 2026.1.0              | `oneapi` / `intel-oneapi-compilers`        |
 | GNU (gcc, g++, gfortran)                | 9.2.0 to 14.3.0                   | `gcc`                                      |
-| LLVM (clang, clang++, flang(-new))      | 20.1.0 to 21.1.0 \*\*             | `clang` / `llvm`                           |
+| LLVM (clang, clang++, flang(-new))      | 20.1.0 to 23.1.2 \*\*             | `clang` / `llvm`                           |
 | Nvidia HPC SDK (nvcc, nvc++, nvfortran) | 12.6 (Nvidia HPC SDK 25.1) \*\*\* | `nvhpc`                                    |
 
 \* We have noted problems on some - not all - platforms with `intel@2021.5.0` in spack-stack-1.7.0. These issues went away when using a different version of the compiler (anything between 2021.3.0 and 2021.11.0). It is therefore recommended to avoid using ``intel@2021.5.0`` unless it is the only option.
