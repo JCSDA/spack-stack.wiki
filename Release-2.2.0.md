@@ -333,7 +333,7 @@ module use /glade/work/spk_stk_adm/contrib/spack-stack/derecho/spack-stack-2.2.0
 .3.2/modules/Core
 
 module load stack-intel-oneapi-compilers/2025.3.2
-module load stack-cray-mpich/8.1.32```
+module load stack-cray-mpich/8.1.32
 ```
 GCC
 ```
