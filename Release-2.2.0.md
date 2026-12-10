@@ -26,16 +26,16 @@ Fully supported sites for this release are listed in the order of deployment. Th
 |                     | Narwhal               | GCC, oneAPI        | `/p/app/projects/NEPTUNE/spack-stack`                | NRL             | x                 
 |                     | Nautilus              | GCC, oneAPI        | `/p/app/projects/NEPTUNE/spack-stack`                | NRL             | x                 
 | NCAR                | [Derecho](#ncar-mmm-derecho)| GCC, oneAPI        | `/glade/work/spk_stk_adm/contrib/spack-stack/derecho`  | NCAR MMM | x       |                   
-| NOAA                | Gaea-C6               | oneAPI             | `/ncrc/proj/epic/spack-stack/c6`                     | EPIC            |                   
-|                     | Gaea-C7               | oneAPI             | `/ncrc/proj/epic/spack-stack/c7`                     | EPIC            |                   
-|                     | Hercules              | GCC, oneAPI        | `/apps/contrib/spack-stack`                          | EPIC            |                   
-|                     | Orion                 | oneAPI             | `/apps/contrib/spack-stack`                          | EPIC            |                   
-|                     | Ursa                  | GCC, oneAPI        | `/contrib/spack-stack`                               | EPIC            |                   
+| NOAA                | Gaea-C6               | oneAPI             | `/ncrc/proj/epic/spack-stack/c6`                     | EPIC            | x       |                   
+|                     | Gaea-C7               | oneAPI             | `/ncrc/proj/epic/spack-stack/c7`                     | EPIC            | x       |                   
+|                     | Hercules              | GCC, oneAPI        | `/apps/contrib/spack-stack`                          | EPIC            | x       |                   
+|                     | Orion                 | oneAPI             | `/apps/contrib/spack-stack`                          | EPIC            | x       |                   
+|                     | Ursa                  | GCC, oneAPI        | `/contrib/spack-stack`                               | EPIC            | x       |                   
 |                     | Acorn                 | Intel Classic, oneAPI | `/lfs/h1/emc/nceplibs/noscrub/spack-stack/`       | NOAA EMC        |                   
 | **Cloud platforms** |
-| NOAA                | Parallel Works AWS    | GCC, oneAPI        | `/contrib/spack-stack-rocky9/`                       | EPIC            |                   
-| NOAA                | Parallel Works Azure  | GCC, oneAPI        | `/contrib/spack-stack-rocky9/`                       | EPIC            |                   
-| NOAA                | Parallel Works Gcloud | GCC, oneAPI        | not yet supported                                    | EPIC            |                   
+| NOAA                | Parallel Works AWS    | GCC, oneAPI        | `/contrib/spack-stack-rocky9/`                       | EPIC            | x       |                   
+| NOAA                | Parallel Works Azure  | GCC, oneAPI        | `/contrib/spack-stack-rocky9/`                       | EPIC            | x       |                   
+| NOAA                | Parallel Works Gcloud | GCC, oneAPI        | `/contrib/spack-stack-rocky9/`                       | EPIC            | x       |                  
 | U.S. Navy (HPCMP)   | HPCMP Parallel Works  |                    | not yet supported                                    | NRL             | -                 
 
 The following subsections describe the necessary commands to use spack-stack-2.2.0 environments on the respective platforms.
@@ -346,8 +346,6 @@ module load stack-cray-mpich/8.1.32
 
 #### NOAA EPIC Gaea-C6
 
-**NEEDS REVIEW**
-
 The instructions below load the unified environment.
 
 Intel oneAPI
@@ -382,7 +380,6 @@ Intel oneAPI
 ```
 module purge
 
-module load spack-managed-x86-64_v3/v1.0
 module use /apps/contrib/spack-stack/spack-stack-2.2.0/envs/ue-oneapi-2025.3.1/modules/Core
 
 module load stack-intel-oneapi-compilers/2025.3.1
@@ -397,19 +394,16 @@ GCC
 ```
 module purge
 
-module load spack-managed-x86-64_v3/v1.0
 module use /apps/contrib/spack-stack/spack-stack-2.2.0/envs/ue-gcc-14.2.0/modules/Core
 
 module load stack-gcc/14.2.0
 module load stack-openmpi/4.1.6
-
 ```
 
 Intel oneAPI 
 ```
 module purge
 
-module load spack-managed-x86-64_v3/v1.0
 module use /apps/contrib/spack-stack/spack-stack-2.2.0/envs/ue-oneapi-2025.3.1/modules/Core
 
 module load stack-intel-oneapi-compilers/2025.3.1
@@ -417,8 +411,6 @@ module load stack-intel-oneapi-mpi/2021.17
 ```
 
 #### NOAA EPIC Ursa
-
-**NEEDS REVIEW**
 
 The instructions below load the unified environment.
 
@@ -442,29 +434,16 @@ module load stack-intel-oneapi-compilers/2025.3.1
 module load stack-intel-oneapi-mpi/2021.17
 ```
 
-Intel oneAPI / HPC-X MPI
-```
-module purge
-
-module use /contrib/spack-stack/spack-stack-2.2.0/envs/ue-oneapi-2025.3.1-hpcx/modules/Core
-
-module load stack-intel-oneapi-compilers/2025.3.1
-module load stack-hpcx-mpi/2.18.1
-```
-
 #### NOAA AWS ParallelWorks 
 
-**NEEDS REVIEW**
-
-The instructions below are for loading the spack-stack unified environment and building software using Rocky9 ParallelWorks cluster, which was the Marketplace default at the moment of release of spack-stack-2.2.0. A filesystem storage _nagapenonecaepiccontrib_ needs to be attached and mounted on /contrib. 
+The instructions below are for loading the spack-stack unified environment and building software using Rocky9 ParallelWorks cluster, OS image Rocky 9.8 (x86, 2026-11-09). A filesystem storage _nagapenonecaepiccontrib_ needs to be attached and mounted on /contrib. 
 
 Intel oneAPI (`ifx`)/ oneAPI MPI
 ```
 module purge
-export MODULES_AUTO_HANDLING=1
-module use /pw/apps/modules/intel/2025.3.0
 
 module use /contrib/spack-stack-rocky9/spack-stack-2.2.0/envs/ue-oneapi-2025.3.0/modules/Core
+
 module load stack-intel-oneapi-compilers/2025.3.0
 module load stack-intel-oneapi-mpi/2021.17
 ```
@@ -474,23 +453,21 @@ GCC
 module purge
 
 module use /contrib/spack-stack-rocky9/spack-stack-2.2.0/envs/ue-gcc-12.4.0/modules/Core
+
 module load stack-gcc/12.4.0
 module load stack-openmpi/4.1.6
 ```
 
 #### NOAA Azure ParallelWorks 
 
-**NEEDS REVIEW**
-
-The instructions below are for loading the spack-stack unified environment and building software using Rocky9 ParallelWorks cluster, which was the Marketplace default at the moment of release of spack-stack-2.2.0. A filesystem storage _nfsazclusternoaav2use1_ needs to be attached and mounted on /contrib. 
+The instructions below are for loading the spack-stack unified environment and building software using Rocky9 ParallelWorks cluster, OS image Rocky 9.8 (x86, HPC, 2026-11-09). A filesystem storage _nfsazclusternoaav2use1_ needs to be attached and mounted on /contrib. 
 
 Intel oneAPI (`ifx`)/ oneAPI MPI
 ```
 module purge
-export MODULES_AUTO_HANDLING=1
-module use /pw/apps/modules/intel/2025.3.0
 
 module use /contrib/spack-stack-rocky9/spack-stack-2.2.0/envs/ue-oneapi-2025.3.0/modules/Core
+
 module load stack-intel-oneapi-compilers/2025.3.0
 module load stack-intel-oneapi-mpi/2021.17
 ```
@@ -500,9 +477,35 @@ GCC
 module purge
 
 module use /contrib/spack-stack-rocky9/spack-stack-2.2.0/envs/ue-gcc-12.4.0/modules/Core
+
 module load stack-gcc/12.4.0
 module load stack-openmpi/4.1.6
 ```
+
+#### NOAA Gcloud ParallelWorks 
+
+The instructions below are for loading the spack-stack unified environment and building software using Rocky9 ParallelWorks cluster, OS image Rocky 9.8 (x86, HPC, 2026-11-09). A filesystem storage _nfs-contrib_ needs to be attached and mounted on /contrib. 
+
+Intel oneAPI (`ifx`)/ oneAPI MPI
+```
+module purge
+
+module use /contrib/spack-stack-rocky9/spack-stack-2.2.0/envs/ue-oneapi-2025.3.0/modules/Core
+
+module load stack-intel-oneapi-compilers/2025.3.0
+module load stack-intel-oneapi-mpi/2021.17
+```
+
+GCC
+```
+module purge
+
+module use /contrib/spack-stack-rocky9/spack-stack-2.2.0/envs/ue-gcc-12.4.0/modules/Core
+
+module load stack-gcc/12.4.0
+module load stack-openmpi/4.1.6
+```
+
 
 #### U.S. Navy HPCMP ParallelWorks
 
