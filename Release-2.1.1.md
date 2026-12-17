@@ -27,8 +27,9 @@ Fully supported sites for this release are listed in the order of deployment. Th
 |                     | Ursa                  | GCC, oneAPI        | `/contrib/spack-stack`                               | EPIC            |
 |                     | Acorn                 | Intel Classic, oneAPI | `/lfs/h1/emc/nceplibs/noscrub/spack-stack/`       | NOAA EMC        |
 | **Cloud platforms** |
-| NOAA                | Parallel Works AWS    | GCC, oneAPI        | `/contrib/spack-stack-rocky9/`                       | EPIC            |
-| NOAA                | Parallel Works Azure  | GCC, oneAPI        | `/contrib/spack-stack-rocky9/`                       | EPIC            |
+| NOAA                | Parallel Works AWS    | GCC, oneAPI      | `/contrib/spack-stack-rocky9/`                       | EPIC            |
+| NOAA                | Parallel Works GCloud | GCC, oneAPI      | `/contrib/spack-stack-rocky9/`                       | EPIC            |
+| NOAA                | Parallel Works Azure  | GCC, oneAPI      | `/contrib/spack-stack-rocky9/`                       | EPIC            |
 
 The following subsections describe the necessary commands to use spack-stack-2.1.1 environments on the respective platforms.
 
@@ -91,37 +92,33 @@ The instructions below load the unified environment.
 
 Intel oneAPI
 ```
-module reset
-module swap oneapi/2026.0.0 oneapi/2025.3.1
+module purge
 
-module use /ncrc/proj/epic/spack-stack/c7/spack-stack-2.1.1/envs/ue-oneapi-2025.3.1/modules/Core
-
+module use /ncrc/proj/epic/spack-stack/c7/spack-stack-2.2.0/envs/ue-oneapi-2025.3.1/modules/Core
 module load stack-intel-oneapi-compilers/2025.3.1
 module load stack-cray-mpich/9.2.0
+module use /ncrc/proj/epic/spack-stack/c7/spack-stack-2.2.0/envs/ue-oneapi-2025.3.1/modules/intel-oneapi-compilers/2025.3.1
+module use /ncrc/proj/epic/spack-stack/c7/spack-stack-2.2.0/envs/ue-oneapi-2025.3.1/modules/cray-mpich/9.2.0/intel-oneapi-compilers/2025.3.1
 ```
 
-**NOTE**: Since modulefiles stack-intel-oneapi-compilers/2025.3.1.lua and stack-cray-mpich/9.2.0.lua were removing MODULEPATH values while loading system installed oneapi/2025.3.1 and cray-mpich/9.2.0 we needed to make changes to modulefiles:
+**NOTE**: To prioritize the order of module search in spack-stack install locations, the following approach could be used in Lua modulefiles:
 
 ```console
-/ncrc/proj/epic/spack-stack/c7/spack-stack-2.1.1/envs/ue-oneapi-2025.3.1/modules/Core/stack-intel-oneapi-compilers/2025.3.1.lua :
--- load("oneapi/2025.3.1")
--- prereq("oneapi/2025.3.1")
-if not isloaded("oneapi/2025.3.1") then
-    load("oneapi/2025.3.1")
-end
-```
-```console
-/ncrc/proj/epic/spack-stack/c7/spack-stack-2.1.1/envs/ue-oneapi-2025.3.1/modules/intel-oneapi-compilers/2025.3.1/stack-cray-mpich/9.2.0.lua :
---load("cray-mpich/9.2.0")
---prereq("cray-mpich/9.2.0")
---load("libfabric/2.5.1")
---prereq("libfabric/2.5.1")
-if not isloaded("cray-mpich/9.2.0") then
-    load("cray-mpich/9.2.0")
-end
-if not isloaded("libfabric/2.5.1") then
-    load("libfabric/2.5.1")
-end
+local root = "/ncrc/proj/epic/spack-stack/c7/spack-stack-2.1.1/envs/ue-oneapi-2025.3.1/modules"
+
+-- higher priority = searched first; all are ahead of system (unprioritized) paths
+prepend_path{"MODULEPATH", pathJoin(root, "cray-mpich/9.2.0/intel-oneapi-compilers/2025.3.1"), priority=150}
+prepend_path{"MODULEPATH", pathJoin(root, "cray-mpich/9.2.0/gcc/16.1.0"), priority=140}
+prepend_path{"MODULEPATH", pathJoin(root, "intel-oneapi-compilers/2025.3.1"), priority=130}
+prepend_path{"MODULEPATH", pathJoin(root, "gcc/16.1.0"), priority=120}
+prepend_path{"MODULEPATH", pathJoin(root, "Core"), priority=110}
+
+stack_intel_ver=os.getenv("stack_intel_ver") or "2025.3.1"
+load(pathJoin("stack-intel-oneapi-compilers", stack_intel_ver))
+
+stack_cray_mpich_ver=os.getenv("stack_cray_mpich_ver") or "9.2.0"
+load(pathJoin("stack-cray-mpich", stack_cray_mpich_ver))
+
 ```
 
 #### NOAA EPIC Orion
@@ -264,6 +261,21 @@ module use /contrib/spack-stack-rocky9/spack-stack-2.1.1/envs/ue-gcc-12.4.0/modu
 module load stack-gcc/12.4.0
 module load stack-openmpi/4.1.6
 ```
+
+#### NOAA GCloud ParallelWorks 
+
+The instructions below are for loading the spack-stack unified environment and building software using Rocky9 ParallelWorks cluster, OS image Rocky 9.8 (x86, HPC, 2026-11-09). A filesystem storage _nfs-contrib_ needs to be attached and mounted on /contrib. 
+
+Intel oneAPI (`ifx`)/ oneAPI MPI
+```
+module purge
+
+module use /contrib/spack-stack-rocky9/spack-stack-2.2.0/envs/ue-oneapi-2025.3.0/modules/Core
+
+module load stack-intel-oneapi-compilers/2025.3.0
+module load stack-intel-oneapi-mpi/2021.17
+```
+
 
 ### Post-release updates
 
